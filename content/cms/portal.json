@@ -1,0 +1,20 @@
+{
+  "galleries": [
+    {
+      "id": "arjun-keerthana-2026",
+      "title": "Arjun & Keerthana — Full Wedding Delivery",
+      "accessCode": "AVIS2026",
+      "eventDate": "February 14, 2026",
+      "venue": "Velan Hotel Greenfields, Tiruppur",
+      "expiresOn": "December 31, 2027",
+      "photos": [
+        { "id": "ak-01", "filename": "Avis-Arjun-Keerthana-01.webp", "src": "/images/gallery-wedding-1.webp", "alt": "Morning Muhurtham Portrait" },
+        { "id": "ak-02", "filename": "Avis-Arjun-Keerthana-02.webp", "src": "/images/gallery-wedding-2.webp", "alt": "Kanjeevaram Silk & Garland Details" },
+        { "id": "ak-03", "filename": "Avis-Arjun-Keerthana-03.webp", "src": "/images/gallery-wedding-3.webp", "alt": "Mangalsutra Floral Shower" },
+        { "id": "ak-04", "filename": "Avis-Arjun-Keerthana-04.webp", "src": "/images/gallery-wedding-4.webp", "alt": "Evening Reception Lawn Portrait" },
+        { "id": "ak-05", "filename": "Avis-Arjun-Keerthana-05.webp", "src": "/images/gallery-engagement-1.webp", "alt": "Pre-Wedding Golden Hour Frame" },
+        { "id": "ak-06", "filename": "Avis-Arjun-Keerthana-06.webp", "src": "/images/gallery-portrait-1.webp", "alt": "Family Group Keepsake" }
+      ]
+    }
+  ]
+}

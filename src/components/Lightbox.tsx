@@ -1,0 +1,159 @@
+"use client";
+
+import React, { useCallback, useEffect, useRef, useState } from "react";
+import Image from "next/image";
+import {
+  ChevronLeft,
+  ChevronRight,
+  Pause,
+  Play,
+  X,
+  ZoomIn,
+  ZoomOut,
+} from "lucide-react";
+import type { GalleryImage } from "@/lib/cms";
+
+export function Lightbox({
+  images,
+  initialIndex,
+  onClose,
+}: {
+  images: GalleryImage[];
+  initialIndex: number;
+  onClose: () => void;
+}) {
+  const [index, setIndex] = useState(initialIndex);
+  const [zoomed, setZoomed] = useState(false);
+  const [playing, setPlaying] = useState(false);
+  const touchStartX = useRef<number | null>(null);
+
+  const next = useCallback(() => {
+    setZoomed(false);
+    setIndex((i) => (i + 1) % images.length);
+  }, [images.length]);
+
+  const prev = useCallback(() => {
+    setZoomed(false);
+    setIndex((i) => (i - 1 + images.length) % images.length);
+  }, [images.length]);
+
+  useEffect(() => {
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key === "Escape") onClose();
+      if (e.key === "ArrowRight") next();
+      if (e.key === "ArrowLeft") prev();
+      if (e.key === "+" || e.key === "=") setZoomed(true);
+      if (e.key === "-") setZoomed(false);
+    };
+    window.addEventListener("keydown", onKey);
+    return () => window.removeEventListener("keydown", onKey);
+  }, [next, prev, onClose]);
+
+  useEffect(() => {
+    if (!playing) return;
+    const id = setInterval(next, 3500);
+    return () => clearInterval(id);
+  }, [playing, next]);
+
+  const current = images[index];
+  if (!current) return null;
+
+  return (
+    <div
+      role="dialog"
+      aria-modal="true"
+      aria-label="Gallery photo lightbox"
+      className="fixed inset-0 z-[90] bg-black/95 text-white flex flex-col justify-between p-4 sm:p-6"
+      onTouchStart={(e) => {
+        touchStartX.current = e.touches[0]?.clientX ?? null;
+      }}
+      onTouchEnd={(e) => {
+        if (touchStartX.current === null) return;
+        const endX = e.changedTouches[0]?.clientX ?? touchStartX.current;
+        const delta = endX - touchStartX.current;
+        if (delta > 50) prev();
+        if (delta < -50) next();
+        touchStartX.current = null;
+      }}
+    >
+      {/* Top Toolbar */}
+      <div className="flex items-center justify-between gap-4">
+        <span className="text-sm text-white/80">
+          {index + 1} / {images.length}
+        </span>
+
+        <div className="flex items-center gap-2">
+          <button
+            type="button"
+            onClick={() => setZoomed((z) => !z)}
+            className="inline-flex items-center gap-1.5 rounded-full bg-white/10 hover:bg-white/20 px-3.5 py-2 text-xs font-medium"
+            aria-label={zoomed ? "Zoom out" : "Zoom in"}
+          >
+            {zoomed ? <ZoomOut className="h-4 w-4" /> : <ZoomIn className="h-4 w-4" />}
+            <span className="hidden sm:inline">{zoomed ? "Reset Zoom" : "Zoom"}</span>
+          </button>
+
+          <button
+            type="button"
+            onClick={() => setPlaying((p) => !p)}
+            className="inline-flex items-center gap-1.5 rounded-full bg-white/10 hover:bg-white/20 px-3.5 py-2 text-xs font-medium"
+            aria-label={playing ? "Pause slideshow" : "Play slideshow"}
+          >
+            {playing ? <Pause className="h-4 w-4" /> : <Play className="h-4 w-4" />}
+            <span className="hidden sm:inline">{playing ? "Pause" : "Slideshow"}</span>
+          </button>
+
+          <button
+            type="button"
+            onClick={onClose}
+            className="inline-flex items-center justify-center rounded-full bg-white/15 hover:bg-white/25 p-2.5"
+            aria-label="Close lightbox"
+          >
+            <X className="h-5 w-5" />
+          </button>
+        </div>
+      </div>
+
+      {/* Main Image Frame */}
+      <div className="relative flex-1 my-4 flex items-center justify-center overflow-hidden">
+        <button
+          type="button"
+          onClick={prev}
+          aria-label="Previous photo"
+          className="absolute left-2 sm:left-4 z-10 rounded-full bg-black/55 hover:bg-black/80 p-3 text-white border border-white/20"
+        >
+          <ChevronLeft className="h-6 w-6" />
+        </button>
+
+        <div
+          className={`relative h-full w-full max-w-5xl transition-transform duration-300 ${
+            zoomed ? "scale-125 cursor-zoom-out" : "scale-100 cursor-zoom-in"
+          }`}
+          onClick={() => setZoomed((z) => !z)}
+        >
+          <Image
+            src={current.src}
+            alt={current.alt}
+            fill
+            sizes="95vw"
+            className="object-contain"
+          />
+        </div>
+
+        <button
+          type="button"
+          onClick={next}
+          aria-label="Next photo"
+          className="absolute right-2 sm:right-4 z-10 rounded-full bg-black/55 hover:bg-black/80 p-3 text-white border border-white/20"
+        >
+          <ChevronRight className="h-6 w-6" />
+        </button>
+      </div>
+
+      {/* Caption */}
+      <div className="text-center text-sm text-white/80 max-w-2xl mx-auto">
+        {current.caption || current.alt}
+      </div>
+    </div>
+  );
+}

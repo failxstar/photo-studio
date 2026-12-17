@@ -1,0 +1,67 @@
+[
+  {
+    "id": "rev-1",
+    "reviewer": "Keerthana & Arjun S.",
+    "location": "Kumar Nagar, Tiruppur",
+    "service": "Weddings",
+    "rating": 5,
+    "source": "Google Business Profile",
+    "date": "2026-03-02",
+    "quote": "Avis Studio made our 5:30 AM muhurtham feel so calm. They never blocked our relatives' view and delivered 35 gorgeous preview photos within two days. Everyone asked who shot our wedding!",
+    "photo": "/images/triptych-left.webp"
+  },
+  {
+    "id": "rev-2",
+    "reviewer": "Karthik Rajendran",
+    "location": "PN Road, Tiruppur",
+    "service": "Engagements",
+    "rating": 5,
+    "source": "Google Business Profile",
+    "date": "2026-04-20",
+    "quote": "We were super awkward in front of the camera before meeting the Avis team at 60 Feet Road. Their Pollachi pre-wedding shoot was effortless and the skin tones look completely natural.",
+    "photo": "/images/triptych-right.webp"
+  },
+  {
+    "id": "rev-3",
+    "reviewer": "Priyadharshini M.",
+    "location": "Avinashi",
+    "service": "Baby & Maternity",
+    "rating": 5,
+    "source": "Google Business Profile",
+    "date": "2026-07-24",
+    "quote": "Booked our newborn shoot and 1st-year family portrait at Avis Studio. Extremely patient with our baby, spotless wraps, and the wooden framed print in our living room looks magazine-worthy.",
+    "photo": "/images/service-portrait-clean.webp"
+  },
+  {
+    "id": "rev-4",
+    "reviewer": "Senthil Nathan",
+    "location": "RS Puram, Coimbatore",
+    "service": "Weddings",
+    "rating": 5,
+    "source": "Google Business Profile",
+    "date": "2026-07-05",
+    "quote": "Hired Avis Studio from Tiruppur for our Coimbatore reception and wedding film. Transparent pricing, punctual crew, and the highlight reel captured our parents' emotions beautifully.",
+    "photo": "/images/gallery-wedding-3.webp"
+  },
+  {
+    "id": "rev-5",
+    "reviewer": "Lakshmi Narayanan",
+    "location": "Kangeyam Road, Tiruppur",
+    "service": "Photo Editing",
+    "rating": 5,
+    "source": "Google Business Profile",
+    "date": "2026-08-12",
+    "quote": "Took my parents' damaged 1980 wedding photo to their shop near Bishop School. The restored framed print looked unbelievable—zero fake AI look, just authentic detail.",
+    "photo": "/images/edit-after.webp"
+  },
+  {
+    "id": "rev-6",
+    "reviewer": "Deepak & Swathi",
+    "location": "Perundurai, Erode",
+    "service": "Weddings",
+    "rating": 5,
+    "source": "Justdial Verified",
+    "date": "2026-09-10",
+    "quote": "Best wedding photographers around Tiruppur and Erode! They arrived the night before our early ceremony, guided our family portraits politely, and delivered our Italian album right on schedule."
+  }
+]

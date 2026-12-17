@@ -1,0 +1,83 @@
+{
+  "currency": "INR",
+  "urgencyNote": "Now booking 2026–2027 Muhurtham dates • Limited weekend slots remaining",
+  "packages": [
+    {
+      "id": "essential-story",
+      "name": "Essential Story",
+      "subtitle": "Intimate weddings, engagements & milestone ceremonies",
+      "price": "₹45,000",
+      "priceNote": "Starting price • Single-day coverage",
+      "hours": "Up to 8 Hours",
+      "popular": false,
+      "deliverables": [
+        "1 Candid Photographer + 1 Traditional Photographer",
+        "350+ individually color-graded high-res images",
+        "7-day 25-photo sneak peek delivery",
+        "Private password-protected online gallery",
+        "1 Custom 30-sheet lay-flat album"
+      ],
+      "ctaLabel": "Get an Exact Quote"
+    },
+    {
+      "id": "signature-wedding",
+      "name": "Signature Wedding",
+      "subtitle": "Our most-booked collection for full Tiruppur weddings",
+      "price": "₹85,000",
+      "priceNote": "Starting price • Engagement/Reception + Muhurtham",
+      "hours": "Up to 16 Hours (2 Events)",
+      "popular": true,
+      "deliverables": [
+        "2 Candid Photographers + 1 Traditional Photographer",
+        "1 4K Cinematographer (3–4 min Highlight Film + Full Edit)",
+        "700+ curated & retouched high-resolution photographs",
+        "Complimentary 90-min Pre-Wedding / Couple Portrait Session",
+        "2 Heirloom 40-sheet Italian albums + 2 framed wall portraits"
+      ],
+      "ctaLabel": "Check Availability for Signature"
+    },
+    {
+      "id": "royal-cinema",
+      "name": "Royal Cinema & Heirloom",
+      "subtitle": "Multi-day celebrations, drone aerials & luxury keepsakes",
+      "price": "₹1,35,000",
+      "priceNote": "Starting price • Full multi-day coverage",
+      "hours": "Up to 3 Days Unlimited Hours",
+      "popular": false,
+      "deliverables": [
+        "Senior Candid Lead + Second Candid + Traditional Photo Team",
+        "Dual-Camera 4K Cinema Crew + Licensed Drone Coverage",
+        "1,200+ editorial retouched images + same-day reception teaser",
+        "Dedicated Pre-Wedding Shoot in Pollachi / Ooty / Coimbatore",
+        "2 Parent Mini-Albums + 50-sheet Luxury Leatherette Main Album"
+      ],
+      "ctaLabel": "Request Custom Proposal"
+    }
+  ],
+  "addons": [
+    { "name": "Studio Portrait / Family Session (Kumar Nagar)", "price": "From ₹4,500" },
+    { "name": "Newborn & Baby Milestone Shoot", "price": "From ₹6,500" },
+    { "name": "Same-Day Reception Highlight Reel", "price": "₹18,000" },
+    { "name": "Licensed Drone Aerial Coverage", "price": "₹12,000" },
+    { "name": "Old Photo Restoration & Custom Framing", "price": "From ₹1,200" },
+    { "name": "Additional Heirloom Parent Album (30 sheets)", "price": "₹9,500" }
+  ],
+  "faqs": [
+    {
+      "question": "Are travel or accommodation charges included?",
+      "answer": "All Tiruppur city and Avinashi events include zero travel fees. For Coimbatore, Erode, Pollachi, or outstation destination weddings, minimal transparent travel/stay costs are quoted upfront—no hidden surprises."
+    },
+    {
+      "question": "How is payment structured when we book?",
+      "answer": "A 30% booking retainer locks your wedding date exclusively on our calendar, 50% is due on the ceremony week, and the final 20% upon album and gallery delivery."
+    },
+    {
+      "question": "Can we customize a package if we only need photography or only editing?",
+      "answer": "Absolutely. Many families book photography-only coverage or bring us raw images for high-end photo editing and album printing."
+    },
+    {
+      "question": "Do your packages include printed albums?",
+      "answer": "Yes, all three wedding collections include custom-designed lay-flat albums printed on archival matte paper, plus optional framed wall enlargements."
+    }
+  ]
+}
