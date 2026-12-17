@@ -82,16 +82,16 @@ export default async function HomePage() {
       </section>
 
       {/* 3. Overlapping About Section (matches reference sib-about: dark charcoal frame offset behind portrait + #D4CDC1 warm stone band) */}
-      <section className="relative py-20 overflow-hidden bg-white">
+      <section className="relative py-12 sm:py-16 md:py-20 overflow-hidden bg-white">
         <div
           className="hidden lg:block absolute inset-x-0 bottom-0 h-56 bg-[var(--bg-stone)]"
           aria-hidden="true"
         />
-        <RevealSection className="container-editorial relative z-10 grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+        <RevealSection className="container-editorial relative z-10 grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center">
           {/* Offset Charcoal Frame + Portrait */}
-          <div className="lg:col-span-5 relative mx-auto w-full max-w-sm group">
+          <div className="lg:col-span-5 relative mx-auto w-[86%] max-w-[300px] sm:max-w-sm group">
             <div
-              className="absolute -top-4 -left-4 w-full h-full bg-[var(--bg-charcoal)] transition-transform duration-500 ease-out group-hover:-translate-x-1 group-hover:-translate-y-1"
+              className="absolute -top-3 -left-3 sm:-top-4 sm:-left-4 w-full h-full bg-[var(--bg-charcoal)] transition-transform duration-500 ease-out group-hover:-translate-x-1 group-hover:-translate-y-1"
               aria-hidden="true"
             />
             <div className="relative aspect-[4/5] overflow-hidden bg-[var(--bg-alabaster)]">
@@ -141,12 +141,12 @@ export default async function HomePage() {
             </h2>
           </div>
 
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-7">
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-4 sm:gap-7">
             {featuredSubcategories.map((cat, idx) => (
               <RevealSection key={cat.title} delayMs={idx * 90} variant="scale">
                 <Link
                   href={cat.href}
-                  className="group relative block aspect-[2/3] overflow-hidden bg-[var(--bg-charcoal)] no-underline"
+                  className="group relative block aspect-[4/3] sm:aspect-[3/4] md:aspect-[2/3] overflow-hidden bg-[var(--bg-charcoal)] no-underline"
                 >
                   <Image
                     src={cat.image}
@@ -213,7 +213,7 @@ export default async function HomePage() {
           </div>
         </div>
 
-        <div className="container-editorial py-16 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+        <div className="container-editorial py-12 sm:py-16 grid grid-cols-2 lg:grid-cols-4 gap-3.5 sm:gap-6">
           {galleries.map((item, idx) => (
             <RevealSection key={item.slug} delayMs={idx * 70}>
               <Link

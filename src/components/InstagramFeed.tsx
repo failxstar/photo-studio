@@ -120,8 +120,8 @@ export async function InstagramFeed({
         </a>
       </div>
 
-      {/* Edge-to-edge 6-column Instagram grid matching reference sib-instagram */}
-      <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-[2px] bg-[var(--bg-alabaster)]">
+      {/* Edge-to-edge 3-up mobile / 6-col desktop Instagram grid */}
+      <div className="grid grid-cols-3 lg:grid-cols-6 gap-[2px] bg-[var(--bg-alabaster)]">
         {posts.map((post) => (
           <a
             key={post.id}
@@ -134,7 +134,7 @@ export async function InstagramFeed({
               src={post.mediaUrl}
               alt={post.caption}
               fill
-              sizes="(max-width: 640px) 50vw, 16vw"
+              sizes="(max-width: 1024px) 33vw, 16vw"
               placeholder="blur"
               blurDataURL={blur}
               className="object-cover object-top transition-transform duration-500 group-hover:scale-105"

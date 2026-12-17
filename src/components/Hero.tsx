@@ -15,9 +15,9 @@ export function Hero({
   blurDataUrl: string;
 }) {
   return (
-    <section className="pt-24 bg-white">
+    <section className="pt-16 md:pt-24 bg-white">
       {/* Upper Black Editorial Hero Band (matches reference header-1 + hero overlay) */}
-      <div className="relative min-h-[70vh] flex items-center bg-black text-white overflow-hidden">
+      <div className="relative min-h-[62svh] md:min-h-[70vh] flex items-center bg-black text-white overflow-hidden">
         {studio.hero.videoUrl ? (
           <video
             autoPlay
@@ -47,8 +47,8 @@ export function Hero({
           aria-hidden="true"
         />
 
-        <div className="container-editorial relative z-10 py-16 lg:py-20 text-center max-w-4xl mx-auto space-y-6">
-          <div className="animate-hero-stagger-1 inline-flex flex-wrap items-center justify-center gap-3 border border-white/30 bg-black/35 px-4 py-1.5 text-[11px] font-label uppercase tracking-[0.18em] text-white">
+        <div className="container-editorial relative z-10 py-12 sm:py-16 lg:py-20 text-center max-w-4xl mx-auto space-y-5 sm:space-y-6">
+          <div className="animate-hero-stagger-1 inline-flex flex-wrap items-center justify-center gap-2 sm:gap-3 border border-white/30 bg-black/40 px-3 sm:px-4 py-1.5 text-[10px] sm:text-[11px] font-label uppercase tracking-[0.14em] sm:tracking-[0.18em] text-white">
             <span className="inline-flex items-center gap-1 text-amber-300">
               <Star className="h-3.5 w-3.5 fill-amber-300" aria-hidden="true" />
               {studio.brand.googleRating} ({studio.brand.googleReviewCount}+ Reviews)
@@ -57,7 +57,7 @@ export function Hero({
             <span>{studio.hero.badge}</span>
           </div>
 
-          <h1 className="animate-hero-stagger-2 font-display text-4xl sm:text-6xl lg:text-[64px] font-normal italic text-white leading-[1.08]">
+          <h1 className="animate-hero-stagger-2 font-display text-3xl sm:text-5xl lg:text-[64px] font-normal italic text-white leading-[1.12]">
             {studio.hero.headline}
           </h1>
 
@@ -65,11 +65,11 @@ export function Hero({
             {studio.hero.subheadline}
           </p>
 
-          <div className="animate-hero-stagger-4 flex flex-wrap items-center justify-center gap-4 pt-2">
+          <div className="animate-hero-stagger-4 flex flex-col sm:flex-row items-stretch sm:items-center justify-center gap-3 sm:gap-4 pt-2">
             <Link
               href="/contact"
               onClick={() => trackEvent("cta_click", { location: "hero_primary" })}
-              className="btn-cta px-8 py-3.5"
+              className="btn-cta w-full sm:w-auto px-8 py-3.5"
             >
               <CalendarCheck className="h-4 w-4" aria-hidden="true" />
               {studio.hero.primaryCta}
@@ -78,7 +78,7 @@ export function Hero({
             <a
               href={studio.brand.phoneHref}
               onClick={() => trackEvent("click_to_call", { location: "hero" })}
-              className="inline-flex items-center gap-2 border border-white/60 bg-black/30 px-7 py-3.5 font-label text-xs uppercase tracking-[0.16em] text-white hover:bg-white hover:text-black transition-colors no-underline"
+              className="inline-flex w-full sm:w-auto items-center justify-center gap-2 border border-white/60 bg-black/35 px-7 py-3.5 font-label text-xs uppercase tracking-[0.16em] text-white hover:bg-white hover:text-black transition-colors no-underline"
             >
               <Phone className="h-3.5 w-3.5" aria-hidden="true" />
               {studio.hero.secondaryCta}
@@ -87,17 +87,17 @@ export function Hero({
         </div>
       </div>
 
-      {/* Editorial Asymmetric Collage Triptych (matches reference sib-main-images) */}
-      <div className="bg-white py-16 sm:py-24">
+      {/* Editorial Asymmetric Collage Triptych (2-up + 1-wide on mobile, 3-col on desktop) */}
+      <div className="bg-white py-10 sm:py-16 md:py-24">
         <div className="container-editorial">
-          <div className="grid grid-cols-1 md:grid-cols-12 gap-8 lg:gap-10 items-center">
-            <div className="md:col-span-4 md:translate-y-4">
+          <div className="grid grid-cols-2 md:grid-cols-12 gap-3.5 sm:gap-6 lg:gap-10 items-center">
+            <div className="col-span-1 md:col-span-4 md:translate-y-4">
               <div className="group relative aspect-[4/5] overflow-hidden bg-[var(--bg-alabaster)]">
                 <Image
                   src="/images/triptych-left.webp"
                   alt="South Indian bride in crimson Kanjeevaram silk photographed by Avis Studio Tiruppur"
                   fill
-                  sizes="(max-width: 768px) 100vw, 33vw"
+                  sizes="(max-width: 768px) 50vw, 33vw"
                   placeholder="blur"
                   blurDataURL={blurDataUrl}
                   className="object-cover object-top transition-transform duration-700 ease-out group-hover:scale-105"
@@ -105,13 +105,13 @@ export function Hero({
               </div>
             </div>
 
-            <div className="md:col-span-4">
-              <div className="group relative aspect-[3/4] overflow-hidden bg-[var(--bg-alabaster)] shadow-sm">
+            <div className="col-span-1 md:col-span-4">
+              <div className="group relative aspect-[4/5] md:aspect-[3/4] overflow-hidden bg-[var(--bg-alabaster)] shadow-sm">
                 <Image
                   src="/images/triptych-center.webp"
                   alt="Golden backlit couple silhouette portrait by Avis Studio Tiruppur"
                   fill
-                  sizes="(max-width: 768px) 100vw, 33vw"
+                  sizes="(max-width: 768px) 50vw, 33vw"
                   placeholder="blur"
                   blurDataURL={blurDataUrl}
                   className="object-cover object-center transition-transform duration-700 ease-out group-hover:scale-105"
@@ -119,7 +119,7 @@ export function Hero({
               </div>
             </div>
 
-            <div className="md:col-span-4 md:translate-y-6 space-y-5">
+            <div className="col-span-2 md:col-span-4 md:translate-y-6 space-y-3 sm:space-y-5">
               <div className="group relative aspect-[16/9] overflow-hidden bg-[var(--bg-alabaster)]">
                 <Image
                   src="/images/triptych-right.webp"
@@ -131,7 +131,7 @@ export function Hero({
                   className="object-cover object-center transition-transform duration-700 ease-out group-hover:scale-105"
                 />
               </div>
-              <p className="font-script text-3xl sm:text-4xl text-[var(--ink)] text-right pr-1">
+              <p className="font-script text-2xl sm:text-3xl md:text-4xl text-[var(--ink)] text-right pr-1">
                 Capturing your joy • Est. {studio.brand.establishedYear}
               </p>
             </div>

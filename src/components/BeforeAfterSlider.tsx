@@ -25,7 +25,7 @@ export function BeforeAfterSlider({
         alt="Color-graded final portrait edited by Avis Studio Tiruppur"
         fill
         sizes="(max-width: 1024px) 100vw, 896px"
-        className="object-cover"
+        className="object-cover object-top"
       />
 
       {/* Before Image (Clipped) */}
@@ -38,7 +38,7 @@ export function BeforeAfterSlider({
           alt="Unedited RAW image before retouching and color correction"
           fill
           sizes="(max-width: 1024px) 100vw, 896px"
-          className="object-cover"
+          className="object-cover object-top"
         />
       </div>
 
@@ -55,7 +55,7 @@ export function BeforeAfterSlider({
         className="absolute inset-y-0 w-0.5 bg-white shadow-sm pointer-events-none"
         style={{ left: `${position}%` }}
       >
-        <div className="absolute top-1/2 -translate-x-1/2 -translate-y-1/2 flex h-10 w-10 items-center justify-center rounded-full bg-white text-[var(--ink)] border border-[var(--border-hairline)]">
+        <div className="absolute top-1/2 -translate-x-1/2 -translate-y-1/2 flex h-11 w-11 items-center justify-center rounded-full bg-white text-[var(--ink)] border border-[var(--border-hairline)] shadow-md">
           <MoveHorizontal className="h-5 w-5" aria-hidden="true" />
         </div>
       </div>
@@ -71,7 +71,7 @@ export function BeforeAfterSlider({
         max={95}
         value={position}
         onChange={(e) => setPosition(Number(e.target.value))}
-        className="absolute inset-0 h-full w-full cursor-ew-resize opacity-0"
+        className="absolute inset-0 h-full w-full cursor-ew-resize opacity-0 touch-pan-y"
       />
     </div>
   );

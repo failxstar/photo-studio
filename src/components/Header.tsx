@@ -60,7 +60,7 @@ export function Header({ studio }: { studio: StudioConfig }) {
           : "bg-white/95 backdrop-blur-md text-[var(--ink)] border-b border-[var(--border-hairline)]"
       }`}
     >
-      <div className="container-editorial flex h-24 items-center justify-between gap-4">
+      <div className="container-editorial flex h-16 md:h-24 items-center justify-between gap-3">
         {/* Left Navigation */}
         <nav className="hidden lg:flex items-center gap-6" aria-label="Primary left navigation">
           {LEFT_LINKS.map((item) => {
@@ -92,11 +92,11 @@ export function Header({ studio }: { studio: StudioConfig }) {
           className="flex flex-col items-center text-center leading-none no-underline shrink-0"
           aria-label={`${studio.brand.name} Home`}
         >
-          <span className="font-display text-2xl sm:text-3xl font-semibold tracking-wide uppercase">
+          <span className="font-display text-xl sm:text-2xl md:text-3xl font-semibold tracking-wide uppercase">
             {studio.brand.name}
           </span>
           <span
-            className={`font-label text-[9px] uppercase tracking-[0.26em] mt-1 ${
+            className={`font-label text-[8px] md:text-[9px] uppercase tracking-[0.22em] md:tracking-[0.26em] mt-0.5 md:mt-1 ${
               overDarkHero ? "text-white/75" : "text-[var(--ink-muted)]"
             }`}
           >
@@ -143,19 +143,19 @@ export function Header({ studio }: { studio: StudioConfig }) {
           </Link>
         </div>
 
-        {/* Mobile Call + Drawer Toggle */}
+        {/* Mobile Call + Drawer Toggle (44px+ touch targets) */}
         <div className="flex lg:hidden items-center gap-2">
           <a
             href={studio.brand.phoneHref}
             onClick={() => trackEvent("click_to_call", { location: "mobile_header" })}
             aria-label={`Call ${studio.brand.phoneDisplay}`}
-            className="inline-flex items-center justify-center rounded-full p-2.5 border border-current/25"
+            className="inline-flex h-11 w-11 items-center justify-center rounded-full border border-current/25"
           >
             <Phone className="h-4 w-4" aria-hidden="true" />
           </a>
           <button
             type="button"
-            className="inline-flex items-center justify-center rounded-full p-2.5 border border-current/25"
+            className="inline-flex h-11 w-11 items-center justify-center rounded-full border border-current/25"
             aria-expanded={mobileOpen}
             aria-controls="mobile-nav-drawer"
             aria-label={mobileOpen ? "Close menu" : "Open menu"}
@@ -169,18 +169,18 @@ export function Header({ studio }: { studio: StudioConfig }) {
       {/* Mobile Menu */}
       <div
         id="mobile-nav-drawer"
-        className={`lg:hidden overflow-hidden transition-all duration-300 bg-white text-[var(--ink)] border-b border-[var(--border-hairline)] ${
-          mobileOpen ? "max-h-[560px] opacity-100" : "max-h-0 opacity-0 pointer-events-none"
+        className={`lg:hidden overflow-y-auto transition-all duration-300 bg-white text-[var(--ink)] border-b border-[var(--border-hairline)] ${
+          mobileOpen ? "max-h-[calc(100dvh-4rem)] opacity-100" : "max-h-0 opacity-0 pointer-events-none overflow-hidden"
         }`}
       >
-        <nav className="container-editorial py-5 flex flex-col gap-2.5" aria-label="Mobile navigation">
+        <nav className="container-editorial py-5 flex flex-col gap-1" aria-label="Mobile navigation">
           {[...LEFT_LINKS, ...RIGHT_LINKS, { href: "/portal", label: "Client Portal" }].map(
             (item) => (
               <Link
                 key={item.href}
                 href={item.href}
                 prefetch={true}
-                className="py-2 font-label text-xs uppercase tracking-[0.18em] border-b border-[var(--border-hairline)]/60 no-underline text-[var(--ink)]"
+                className="py-3 font-label text-xs uppercase tracking-[0.18em] border-b border-[var(--border-hairline)]/60 no-underline text-[var(--ink)]"
               >
                 {item.label}
               </Link>

@@ -6,7 +6,7 @@ import Script from "next/script";
 const CONSENT_KEY = "avis_cookie_consent";
 
 export function CookieConsentAndAnalytics() {
-  const [consent, setConsent] = useState<"unknown" | "accepted" | "declined">("unknown");
+  const [consent, setConsent] = useState<"loading" | "unknown" | "accepted" | "declined">("loading");
 
   useEffect(() => {
     try {
@@ -86,7 +86,7 @@ export function CookieConsentAndAnalytics() {
       {consent === "unknown" && (
         <aside
           aria-label="Cookie consent"
-          className="fixed bottom-16 md:bottom-5 left-4 right-4 md:right-auto md:max-w-md z-50 rounded-2xl border border-[var(--border-hairline)] bg-white p-4 shadow-xl space-y-3"
+          className="fixed bottom-20 md:bottom-5 left-3 right-3 md:right-auto md:max-w-md z-50 rounded-2xl border border-[var(--border-hairline)] bg-white p-4 shadow-xl space-y-3"
         >
           <p className="text-xs sm:text-sm text-[var(--ink)] leading-relaxed">
             We use essential cookies for booking security and optional analytics cookies (GA4 & Clarity) to improve our photography guides.
