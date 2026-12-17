@@ -49,9 +49,9 @@ export const viewport: Viewport = {
 export function generateMetadata(): Metadata {
   const studio = getStudioConfig();
   const siteUrl = getSiteUrl();
-  const title = `${studio.brand.name} | Wedding & Portrait Photography in Tiruppur`;
+  const title = "AVIS STUDIO | Wedding, Portrait & Photo Editing in Tiruppur";
   const description =
-    "Professional photography studio in Kumar Nagar, Tiruppur specializing in candid weddings, studio portraits, baby shoots, and high-quality photo editing since 2014.";
+    "Capturing your big day with love in Tiruppur, Coimbatore & Erode since 2014. Candid weddings, studio portraits, baby shoots & fine photo editing.";
 
   return {
     metadataBase: new URL(siteUrl),
@@ -69,10 +69,11 @@ export function generateMetadata(): Metadata {
       description,
       images: [
         {
-          url: studio.hero.fallbackImage,
-          width: 1600,
-          height: 1067,
-          alt: studio.hero.fallbackAlt,
+          url: "/images/og-preview.jpg",
+          width: 1200,
+          height: 630,
+          type: "image/jpeg",
+          alt: "Avis Studio Tiruppur — Candid Wedding & Portrait Photography",
         },
       ],
     },
@@ -80,7 +81,7 @@ export function generateMetadata(): Metadata {
       card: "summary_large_image",
       title,
       description,
-      images: [studio.hero.fallbackImage],
+      images: ["/images/og-preview.jpg"],
     },
     alternates: {
       canonical: "/",

@@ -1,7 +1,16 @@
 import { BlogPost, ReviewItem, StudioConfig } from "./cms";
 
 export function getSiteUrl(): string {
-  return process.env.NEXT_PUBLIC_SITE_URL || "https://avisstudiotirupur.com";
+  if (process.env.NEXT_PUBLIC_SITE_URL) {
+    return process.env.NEXT_PUBLIC_SITE_URL;
+  }
+  if (process.env.VERCEL_PROJECT_PRODUCTION_URL) {
+    return `https://${process.env.VERCEL_PROJECT_PRODUCTION_URL}`;
+  }
+  if (process.env.VERCEL_URL) {
+    return `https://${process.env.VERCEL_URL}`;
+  }
+  return "https://photo-studio-iiu9.vercel.app";
 }
 
 export function buildLocalBusinessSchema(studio: StudioConfig, reviews: ReviewItem[]) {
