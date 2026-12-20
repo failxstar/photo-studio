@@ -2,58 +2,120 @@
 
 import React from "react";
 import Link from "next/link";
-import { CalendarCheck, MessageCircle, Phone } from "lucide-react";
+import { usePathname } from "next/navigation";
+import { Home, LayoutGrid, Phone, Plus, SquarePlay } from "lucide-react";
 import { trackEvent } from "@/lib/analytics";
 
 export function MobileActionBar({
-  phoneHref,
   phoneDisplay,
-  whatsappNumber,
 }: {
-  phoneHref: string;
+  phoneHref?: string;
   phoneDisplay: string;
-  whatsappNumber: string;
+  whatsappNumber?: string;
 }) {
-  const whatsappUrl = `https://wa.me/${whatsappNumber}?text=${encodeURIComponent(
-    "Hi Avis Studio Tiruppur, I would like to check date availability and package pricing."
-  )}`;
+  const pathname = usePathname();
+  const isHome = pathname === "/";
+  const isServices = pathname.startsWith("/services");
+  const isPackages = pathname.startsWith("/pricing");
+  const isGallery =
+    pathname.startsWith("/portfolio") || pathname.startsWith("/weddings");
+  const isContact = pathname.startsWith("/contact");
+
+  const packageHref = isHome ? "#wedding-quotations" : "/pricing";
+
+  function handlePackageClick(e: React.MouseEvent<HTMLAnchorElement>) {
+    trackEvent("cta_click", { location: "mobile_dock_package" });
+    if (isHome) {
+      const target = document.getElementById("wedding-quotations");
+      if (target) {
+        e.preventDefault();
+        target.scrollIntoView({ behavior: "smooth", block: "start" });
+      }
+    }
+  }
 
   return (
     <div
-      className="fixed bottom-0 inset-x-0 z-40 md:hidden bg-white/95 backdrop-blur-md border-t border-[var(--border-hairline)] px-3 pt-2 pb-[max(0.5rem,env(safe-area-inset-bottom))] grid grid-cols-3 gap-2 shadow-[0_-4px_20px_rgba(0,0,0,0.06)]"
+      className="fixed bottom-[max(0.65rem,env(safe-area-inset-bottom))] inset-x-3 z-40 md:hidden pointer-events-none"
       role="region"
-      aria-label="Quick contact actions"
+      aria-label="Mobile quick navigation"
     >
-      <a
-        href={phoneHref}
-        onClick={() => trackEvent("click_to_call", { location: "mobile_sticky_bar" })}
-        className="inline-flex min-h-[44px] items-center justify-center gap-1.5 rounded-full border border-[var(--ink)] bg-white px-2 text-xs font-semibold text-[var(--ink)] no-underline"
-        aria-label={`Call ${phoneDisplay}`}
+      <nav
+        aria-label="Bottom mobile navigation"
+        className="pointer-events-auto mx-auto max-w-md rounded-[28px] bg-[#161514]/95 backdrop-blur-lg border border-white/15 p-1.5 shadow-[0_14px_36px_rgba(0,0,0,0.45)] grid grid-cols-5 items-center gap-1"
       >
-        <Phone className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
-        <span>Call</span>
-      </a>
+        <Link
+          href="/"
+          onClick={() => trackEvent("cta_click", { location: "mobile_dock_home" })}
+          className={`flex flex-col items-center justify-center min-h-[54px] rounded-[22px] px-1 text-[11px] transition-colors no-underline ${
+            isHome
+              ? "bg-white/12 text-[#f6c453] font-medium"
+              : "text-white/75 hover:text-white"
+          }`}
+          aria-current={isHome ? "page" : undefined}
+        >
+          <Home className="h-[19px] w-[19px] mb-0.5" strokeWidth={1.85} aria-hidden="true" />
+          <span className="font-display tracking-wide leading-none">Home</span>
+        </Link>
 
-      <a
-        href={whatsappUrl}
-        target="_blank"
-        rel="noopener noreferrer"
-        onClick={() => trackEvent("whatsapp_click", { location: "mobile_sticky_bar" })}
-        className="inline-flex min-h-[44px] items-center justify-center gap-1.5 rounded-full bg-[var(--ink)] px-2 text-xs font-semibold text-white no-underline"
-        aria-label="WhatsApp Avis Studio"
-      >
-        <MessageCircle className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
-        <span>WhatsApp</span>
-      </a>
+        <Link
+          href="/services"
+          onClick={() => trackEvent("cta_click", { location: "mobile_dock_services" })}
+          className={`flex flex-col items-center justify-center min-h-[54px] rounded-[22px] px-1 text-[11px] transition-colors no-underline ${
+            isServices
+              ? "bg-white/12 text-[#f6c453] font-medium"
+              : "text-white/75 hover:text-white"
+          }`}
+          aria-current={isServices ? "page" : undefined}
+        >
+          <LayoutGrid className="h-[19px] w-[19px] mb-0.5" strokeWidth={1.85} aria-hidden="true" />
+          <span className="font-display tracking-wide leading-none">Services</span>
+        </Link>
 
-      <Link
-        href="/contact"
-        onClick={() => trackEvent("cta_click", { location: "mobile_sticky_bar" })}
-        className="inline-flex min-h-[44px] items-center justify-center gap-1.5 rounded-full bg-[var(--accent-cta)] px-2 text-xs font-semibold text-white no-underline"
-      >
-        <CalendarCheck className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
-        <span>Get Quote</span>
-      </Link>
+        <Link
+          href={packageHref}
+          onClick={handlePackageClick}
+          className={`flex flex-col items-center justify-center min-h-[56px] rounded-[20px] px-1 text-[11px] font-medium transition-transform active:scale-95 no-underline bg-[#f6c453] text-[#161514] shadow-[0_6px_22px_rgba(246,196,83,0.42)] ${
+            isPackages ? "ring-2 ring-white/80" : ""
+          }`}
+          aria-current={isPackages ? "page" : undefined}
+          aria-label="View Wedding Packages"
+        >
+          <Plus className="h-5 w-5 mb-0.5 text-[#161514]" strokeWidth={2.3} aria-hidden="true" />
+          <span className="font-display tracking-wide leading-none text-[#161514]">
+            Package
+          </span>
+        </Link>
+
+        <Link
+          href="/portfolio"
+          onClick={() => trackEvent("cta_click", { location: "mobile_dock_gallery" })}
+          className={`flex flex-col items-center justify-center min-h-[54px] rounded-[22px] px-1 text-[11px] transition-colors no-underline ${
+            isGallery
+              ? "bg-white/12 text-[#f6c453] font-medium"
+              : "text-white/75 hover:text-white"
+          }`}
+          aria-current={isGallery ? "page" : undefined}
+        >
+          <SquarePlay className="h-[19px] w-[19px] mb-0.5" strokeWidth={1.85} aria-hidden="true" />
+          <span className="font-display tracking-wide leading-none">Gallery</span>
+        </Link>
+
+        <Link
+          href="/contact"
+          onClick={() => trackEvent("cta_click", { location: "mobile_dock_contact" })}
+          className={`flex flex-col items-center justify-center min-h-[54px] rounded-[22px] px-1 text-[11px] transition-colors no-underline ${
+            isContact
+              ? "bg-white/12 text-[#f6c453] font-medium"
+              : "text-white/75 hover:text-white"
+          }`}
+          aria-current={isContact ? "page" : undefined}
+          aria-label={`Contact or call ${phoneDisplay}`}
+        >
+          <Phone className="h-[19px] w-[19px] mb-0.5" strokeWidth={1.85} aria-hidden="true" />
+          <span className="font-display tracking-wide leading-none">Contact</span>
+        </Link>
+      </nav>
     </div>
   );
 }

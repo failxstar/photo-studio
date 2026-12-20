@@ -1,9 +1,11 @@
 import type { Metadata } from "next";
+import Image from "next/image";
 import Link from "next/link";
-import { CalendarCheck, Plus } from "lucide-react";
-import { getPricing } from "@/lib/cms";
+import { Plus } from "lucide-react";
+import { getPricing, getStudioConfig } from "@/lib/cms";
+import { getBlurDataUrl } from "@/lib/blur";
 import { buildFaqSchema } from "@/lib/schema";
-import { PricingCard } from "@/components/PricingCard";
+import { WeddingQuotationsSection } from "@/components/WeddingQuotationsSection";
 import { FaqAccordion } from "@/components/FaqAccordion";
 
 export const metadata: Metadata = {
@@ -12,34 +14,80 @@ export const metadata: Metadata = {
     "Transparent wedding photography, candid + cinema packages, studio portrait rates, and photo editing add-ons at Avis Studio Tiruppur.",
 };
 
+const PACKAGE_VISUALS = [
+  {
+    src: "/images/ig-bride-closeup.webp",
+    title: "Traditional & Bridal",
+    alt: "South Indian bridal jewelry close-up portrait",
+  },
+  {
+    src: "/images/ig-bride-whitegown.webp",
+    title: "Candid & Reception",
+    alt: "Embellished reception gown portrait",
+  },
+  {
+    src: "/images/ig-kids-moon.webp",
+    title: "Family & Newborn",
+    alt: "Parents smiling with newborn baby inside studio",
+  },
+  {
+    src: "/images/ig-bride-mustard.webp",
+    title: "12×36 HD Albums & Prints",
+    alt: "Calibrated silk saree portrait for album spreads",
+  },
+];
+
 export default function PricingPage() {
   const pricing = getPricing();
+  const studio = getStudioConfig();
+  const blur = getBlurDataUrl();
   const faqSchema = buildFaqSchema(pricing.faqs);
 
   return (
-    <div className="pt-28 pb-16 space-y-16">
+    <div className="pt-20 md:pt-24 pb-16 space-y-14">
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(faqSchema) }}
       />
 
-      <header className="container-editorial max-w-3xl space-y-4">
-        <span className="inline-flex items-center gap-2 rounded-full bg-[var(--bg-sand)] px-4 py-1.5 text-xs font-semibold text-[var(--accent-cta)]">
-          <CalendarCheck className="h-3.5 w-3.5" aria-hidden="true" />
-          {pricing.urgencyNote}
-        </span>
-        <h1 className="font-display text-4xl sm:text-5xl font-semibold text-[var(--ink)]">
-          Transparent Packages & Investment
-        </h1>
-        <p className="text-base text-[var(--ink-muted)] leading-relaxed">
-          Every celebration is different—use these starting packages to benchmark your budget, then request an exact quote tailored to your ritual hours and venue.
-        </p>
-      </header>
+      {/* Quotations with EN / Tamil Switch + Mobile Price Tabs + Obsidian/Gold WhatsApp CTAs */}
+      <WeddingQuotationsSection
+        packages={pricing.packages}
+        urgencyNote={pricing.urgencyNote}
+        whatsappNumber={studio.brand.whatsappNumber}
+      />
 
-      <section className="container-editorial grid grid-cols-1 md:grid-cols-2 xl:grid-cols-4 gap-6 items-stretch">
-        {pricing.packages.map((pkg) => (
-          <PricingCard key={pkg.id} pkg={pkg} />
-        ))}
+      {/* Visual Proof Strip of Deliverables */}
+      <section className="container-editorial space-y-5">
+        <div>
+          <p className="text-xs font-semibold uppercase tracking-wider text-[var(--primary)]">
+            Quality Included Across Every Plan
+          </p>
+          <h2 className="font-display text-3xl font-semibold text-[var(--ink)]">
+            Nikon Z6 II Sharpness &amp; 12×36 HD Album Finish
+          </h2>
+        </div>
+        <div className="grid grid-cols-2 lg:grid-cols-4 gap-4">
+          {PACKAGE_VISUALS.map((item) => (
+            <div
+              key={item.src}
+              className="group relative aspect-[4/5] rounded-2xl overflow-hidden border border-[var(--border-hairline)] bg-[var(--bg-sand)]"
+            >
+              <Image
+                src={item.src}
+                alt={item.alt}
+                fill
+                sizes="(max-width: 768px) 50vw, 25vw"
+                placeholder="blur"
+                blurDataURL={blur}
+                className="object-cover object-top"
+              />
+              <div className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/80 via-black/25 to-transparent p-3.5">
+                <p className="text-xs font-semibold text-white">{item.title}</p>
+              </div>
+            </div>
+          ))}
+        </div>
       </section>
 
       {/* Add-ons */}
@@ -48,10 +96,10 @@ export default function PricingPage() {
           <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
             <div>
               <p className="text-xs font-semibold uppercase tracking-wider text-[var(--primary)]">
-                Studio & Custom Add-Ons
+                Studio &amp; Custom Add-Ons
               </p>
               <h2 className="font-display text-3xl sm:text-4xl font-semibold text-[var(--ink)]">
-                À La Carte Sessions, Drone & Photo Framing
+                Studio Sessions, Commercial &amp; Framing
               </h2>
             </div>
             <Link href="/contact" className="btn-cta text-sm">
@@ -81,7 +129,7 @@ export default function PricingPage() {
       {/* Pricing FAQs */}
       <section className="container-editorial max-w-4xl space-y-6">
         <h2 className="font-display text-3xl sm:text-4xl font-semibold text-[var(--ink)]">
-          Frequently Asked Questions on Pricing
+          Common Questions About Pricing
         </h2>
         <FaqAccordion items={pricing.faqs} />
       </section>

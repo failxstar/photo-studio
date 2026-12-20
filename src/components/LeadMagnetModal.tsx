@@ -22,6 +22,9 @@ export function LeadMagnetModal({
   const [submitted, setSubmitted] = useState(false);
 
   useEffect(() => {
+    // Only trigger exit-intent on desktop viewports so mobile browsing is never interrupted mid-scroll
+    if (typeof window !== "undefined" && window.innerWidth < 768) return;
+
     try {
       if (window.localStorage.getItem(STORAGE_KEY)) return;
     } catch {
@@ -38,21 +41,12 @@ export function LeadMagnetModal({
       setOpen(true);
     };
 
-    const onScroll = () => {
-      const scrolled = window.scrollY / (document.documentElement.scrollHeight - window.innerHeight || 1);
-      if (scrolled > 0.58) {
-        triggerOnce();
-      }
-    };
-
     const onMouseLeave = (e: MouseEvent) => {
-      if (e.clientY <= 4) triggerOnce();
+      if (window.innerWidth >= 768 && e.clientY <= 4) triggerOnce();
     };
 
-    window.addEventListener("scroll", onScroll, { passive: true });
     document.addEventListener("mouseleave", onMouseLeave);
     return () => {
-      window.removeEventListener("scroll", onScroll);
       document.removeEventListener("mouseleave", onMouseLeave);
     };
   }, []);
@@ -114,7 +108,7 @@ export function LeadMagnetModal({
               className="btn-cta w-full text-center text-sm"
             >
               <Download className="h-4 w-4" aria-hidden="true" />
-              Open 2026 Price & Checklist Guide
+              Open 2026 Price &amp; Checklist Guide
             </Link>
           </div>
         ) : (

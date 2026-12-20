@@ -1,40 +1,15 @@
 "use client";
 
-import React, { useState } from "react";
+import React from "react";
 import Link from "next/link";
-import { ArrowUp, Instagram, MapPin, Phone, Star, Mail } from "lucide-react";
+import { ArrowUp, Instagram, MapPin, MessageCircle, Phone, Star } from "lucide-react";
 import type { StudioConfig } from "@/lib/cms";
 import { trackEvent } from "@/lib/analytics";
 
 export function Footer({ studio }: { studio: StudioConfig }) {
-  const [email, setEmail] = useState("");
-  const [status, setStatus] = useState<"idle" | "submitting" | "done" | "error">("idle");
-  const [message, setMessage] = useState("");
-
-  async function handleNewsletter(e: React.FormEvent) {
-    e.preventDefault();
-    if (!email.trim()) return;
-    setStatus("submitting");
-    try {
-      const res = await fetch("/api/newsletter", {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ email }),
-      });
-      const data = (await res.json()) as { message?: string };
-      if (!res.ok) throw new Error(data.message || "Unable to subscribe.");
-      setStatus("done");
-      setMessage(
-        data.message ||
-          "Please check your inbox to confirm your subscription (double opt-in)."
-      );
-      setEmail("");
-      trackEvent("email_signup", { source: "footer" });
-    } catch (err) {
-      setStatus("error");
-      setMessage(err instanceof Error ? err.message : "Something went wrong.");
-    }
-  }
+  const whatsappUrl = `https://wa.me/${studio.brand.whatsappNumber}?text=${encodeURIComponent(
+    "Hi AVIS STUDIO Tiruppur, I would like to check date availability and wedding packages."
+  )}`;
 
   return (
     <footer className="bg-black text-[var(--bg-alabaster)] font-sans">
@@ -42,9 +17,21 @@ export function Footer({ studio }: { studio: StudioConfig }) {
       <div className="container-editorial py-16 grid grid-cols-1 md:grid-cols-3 gap-10 md:gap-0 items-start">
         {/* Column 1: Brand & NAP */}
         <div className="md:pr-8 space-y-3 text-center md:text-left">
-          <h2 className="font-display text-2xl sm:text-3xl font-normal text-white">
-            {studio.brand.tagline}
-          </h2>
+          <div className="flex items-center justify-center md:justify-start gap-3">
+            <span className="h-10 w-10 rounded-full overflow-hidden border border-[#f6c453]/40 bg-[#121213] shrink-0">
+              {/* eslint-disable-next-line @next/next/no-img-element */}
+              <img
+                src="/images/avis-logo.webp"
+                alt="AVIS Studio Logo"
+                width={40}
+                height={40}
+                className="h-full w-full object-cover"
+              />
+            </span>
+            <h2 className="font-display text-2xl sm:text-3xl font-normal text-white">
+              {studio.brand.tagline}
+            </h2>
+          </div>
           <p className="text-xs text-white/75">
             {studio.brand.legalName} • {studio.brand.yearsInBusiness} Years • {studio.brand.clientsServed} Weddings Across Tamil Nadu
           </p>
@@ -91,38 +78,26 @@ export function Footer({ studio }: { studio: StudioConfig }) {
             <Link href="/areas/pollachi-avinashi" className="hover:text-white">All Tamil Nadu</Link>
           </div>
 
-          <form onSubmit={handleNewsletter} className="space-y-2.5 max-w-xs mx-auto pt-1">
-            <label htmlFor="footer-newsletter-email" className="sr-only">
-              Email address
-            </label>
-            <input
-              id="footer-newsletter-email"
-              type="email"
-              required
-              value={email}
-              onChange={(e) => setEmail(e.target.value)}
-              placeholder="Enter email for seasonal slots"
-              className="w-full border border-white/30 bg-white/5 px-4 py-2.5 text-xs text-white placeholder:text-white/55 text-center"
-            />
-            <button
-              type="submit"
-              disabled={status === "submitting"}
-              className="w-full border border-white/70 py-2.5 text-xs font-medium text-white hover:bg-white hover:text-black transition-colors inline-flex items-center justify-center gap-2 cursor-pointer"
+          <div className="space-y-2.5 max-w-xs mx-auto pt-1">
+            <a
+              href={whatsappUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              onClick={() => trackEvent("whatsapp_click", { location: "footer" })}
+              className="w-full border border-[#f6c453]/60 bg-[#1e1e1d] py-2.5 px-4 text-xs font-medium text-[#f6c453] hover:bg-[#2a2a28] transition-colors inline-flex items-center justify-center gap-2 no-underline"
             >
-              <Mail className="h-3.5 w-3.5" aria-hidden="true" />
-              {status === "submitting" ? "Sending..." : "Subscribe (Double Opt-In)"}
-            </button>
-            {message && (
-              <p
-                role="status"
-                className={`text-xs ${
-                  status === "error" ? "text-amber-300" : "text-emerald-200"
-                }`}
-              >
-                {message}
-              </p>
-            )}
-          </form>
+              <MessageCircle className="h-3.5 w-3.5" aria-hidden="true" />
+              WhatsApp for Date &amp; Quote
+            </a>
+            <a
+              href={studio.brand.phoneHref}
+              onClick={() => trackEvent("click_to_call", { location: "footer_cta" })}
+              className="w-full border border-white/60 py-2.5 px-4 text-xs font-medium text-white hover:bg-white hover:text-black transition-colors inline-flex items-center justify-center gap-2 no-underline"
+            >
+              <Phone className="h-3.5 w-3.5" aria-hidden="true" />
+              Call {studio.brand.phoneDisplay} to Confirm
+            </a>
+          </div>
         </div>
 
         {/* Column 3: Journal & Quick Links */}
@@ -136,7 +111,7 @@ export function Footer({ studio }: { studio: StudioConfig }) {
             <li><Link href="/services" className="hover:text-white">Weddings, Studio &amp; Commercial</Link></li>
             <li><Link href="/pricing" className="hover:text-white">Wedding Quotations (₹50k–₹1.8L)</Link></li>
             <li><Link href="/portfolio" className="hover:text-white">Portfolio Galleries</Link></li>
-            <li><Link href="/portal" className="hover:text-white">Client Gallery Portal</Link></li>
+            <li><Link href="/contact" className="hover:text-white">Check Availability</Link></li>
             <li>
               <a
                 href={studio.brand.instagramUrl}
@@ -152,8 +127,8 @@ export function Footer({ studio }: { studio: StudioConfig }) {
         </div>
       </div>
 
-      {/* Bottom Bar (consistent clean sans font + extra bottom clearance above floating WhatsApp button) */}
-      <div className="border-t border-white/15 pt-6 pb-16">
+      {/* Bottom Bar (consistent clean sans font + extra bottom clearance above floating mobile dock & desktop WhatsApp button) */}
+      <div className="border-t border-white/15 pt-6 pb-24 md:pb-16">
         <div className="container-editorial flex flex-col sm:flex-row items-center justify-between gap-3 text-xs text-white/75">
           <p>
             © {new Date().getFullYear()} {studio.brand.name} • Tiruppur &amp; All Over Tamil Nadu

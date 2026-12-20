@@ -1,102 +1,102 @@
 {
   "currency": "INR",
-  "urgencyNote": "Official AVIS STUDIO Wedding Quotations • 11+ Years • 1,000+ Weddings Covered",
+  "urgencyNote": "Official AVIS STUDIO Quotations • 11+ Years • 1,000+ Weddings",
   "packages": [
     {
       "id": "classic-50k",
       "name": "Essential Wedding",
-      "subtitle": "Complete traditional coverage & 50-sheet HD album",
+      "subtitle": "Traditional photo & video + 50-sheet HD album",
       "price": "₹50,000",
       "priceNote": "Total Package Cost",
-      "hours": "Full Wedding Coverage",
+      "hours": "Full Wedding Day",
       "popular": false,
       "deliverables": [
-        "Traditional Photographer – 1 No. (Full Wedding Coverage)",
-        "Traditional Videographer – 1 No. (Full Wedding Coverage)",
-        "Premium Wedding Album – 50 Sheets (12 × 36 in, HD Album)",
-        "Full Wedding Video (Complete Wedding Coverage)",
-        "Highlight Video – 1 No. (Cinematic Highlights – 3 to 5 Minutes)"
+        "1 Traditional Photographer",
+        "1 Traditional Videographer",
+        "1 HD Album (50 Sheets, 12×36 in)",
+        "Full Wedding Video",
+        "Highlight Video (3–5 Min)"
       ],
       "ctaLabel": "Book ₹50,000 Package"
     },
     {
       "id": "wedding-80k",
       "name": "Wedding + Candid",
-      "subtitle": "Traditional + Candid photography, 2 HD albums & post-wedding shoot",
+      "subtitle": "Traditional + Candid photos, 2 HD albums & post-wedding",
       "price": "₹80,000",
       "priceNote": "Total Package Cost",
-      "hours": "Full Wedding + Post-Wedding",
+      "hours": "Wedding + Post-Wedding",
       "popular": false,
       "deliverables": [
-        "Traditional Photographer – 1 No. & Traditional Videographer – 1 No.",
-        "Candid Photographer – 1 No. (Candid Photo Coverage)",
-        "Premium Wedding Albums – 2 Albums (30 + 30 = 60 Sheets, 12 × 36 in HD)",
-        "Post-Wedding Photoshoot (Cinematic Photo Session)",
-        "2 Personalized Calendars + 2 Premium Quality Photo Frames"
+        "1 Traditional Photo + 1 Video",
+        "1 Candid Photographer",
+        "2 HD Albums (60 Sheets Total)",
+        "Post-Wedding Photo Shoot",
+        "2 Frames + 2 Calendars"
       ],
       "ctaLabel": "Book ₹80,000 Package"
     },
     {
       "id": "premium-120k",
       "name": "Premium Wedding",
-      "subtitle": "Full Candid Photo + Candid Video, Teaser & 80-sheet HD albums",
+      "subtitle": "Candid photo & video, teaser + 80-sheet HD albums",
       "price": "₹1,20,000",
-      "priceNote": "Total Package Cost • Most Booked",
-      "hours": "Full Function + Post-Wedding",
+      "priceNote": "Most Booked Package",
+      "hours": "Full Event + Post-Wedding",
       "popular": true,
       "deliverables": [
-        "Traditional Photographer – 1 No. & Traditional Videographer – 1 No.",
-        "Candid Photographer – 1 No. & Candid Videographer – 1 No.",
-        "Post-Wedding Shoot (Cinematic Photo & Video)",
-        "Premium Wedding Albums – 2 Albums (40 + 40 = 80 Sheets, 12 × 36 in HD)",
-        "Candid Highlight Song (3–5 Min) + Teaser Video (30s–1m) + Full Edited Video",
-        "Unlimited High-Res Photos + 2 Calendars + 2 Premium Photo Frames"
+        "1 Traditional Photo + 1 Video",
+        "1 Candid Photo + 1 Candid Video",
+        "Post-Wedding Photo & Video",
+        "2 HD Albums (80 Sheets Total)",
+        "Teaser (30s) + Highlight Song + Full Video",
+        "Unlimited Photos + 2 Frames + 2 Calendars"
       ],
       "ctaLabel": "Book ₹1,20,000 Package"
     },
     {
       "id": "royal-180k",
       "name": "Grand Signature",
-      "subtitle": "Dual-crew coverage, Pre & Post-Wedding Cinema & 120-sheet 3 albums",
+      "subtitle": "Dual crew, Pre & Post-Wedding cinema + 3 albums",
       "price": "₹1,80,000",
-      "priceNote": "Total Package Cost • Flagship Collection",
-      "hours": "Pre-Wedding + Full Wedding + Post-Wedding",
+      "priceNote": "Flagship Collection",
+      "hours": "Pre + Wedding + Post-Wedding",
       "popular": false,
       "deliverables": [
-        "Traditional Photographer – 2 Nos. & Traditional Videographer – 2 Nos.",
-        "Candid Photographer – 1 No. & Candid Videographer – 1 No.",
-        "Pre-Wedding Shoot & Post-Wedding Shoot (Cinematic Photo & Video)",
-        "Premium Wedding Albums – 3 Albums (40 × 3 = 120 Sheets, 12 × 36 in HD)",
-        "Full Function Video + Highlight Video (3–5m) + Candid Video + Teaser (30s–1m)",
-        "2 Personalized Calendars + 2 Premium Quality Photo Frames"
+        "2 Traditional Photo + 2 Video Crew",
+        "1 Candid Photo + 1 Candid Video",
+        "Pre-Wedding & Post-Wedding Cinema",
+        "3 HD Albums (120 Sheets Total)",
+        "Full Video + Highlight + Candid + Teaser",
+        "2 Frames + 2 Calendars"
       ],
       "ctaLabel": "Book ₹1,80,000 Package"
     }
   ],
   "addons": [
-    { "name": "Individual, Family & Kids Studio Portraits", "price": "Custom Quote" },
-    { "name": "Newborn, Maternity, Baby Shower & Puberty Shoots", "price": "Custom Quote" },
-    { "name": "Commercial, Garment, Textile & Factory Photography", "price": "Project Quote" },
-    { "name": "HD Non-Tearable Albums (12 × 36 in)", "price": "Per Sheet / Album" },
-    { "name": "Photo Framing, Lamination & Large Wall Frames", "price": "In-Studio Rates" },
-    { "name": "Calendar Printing & Customized Photo Gifts", "price": "In-Studio Rates" }
+    { "name": "Studio, Family & Kids Portraits", "price": "In-Studio" },
+    { "name": "Newborn, Maternity & Puberty Shoots", "price": "Custom Quote" },
+    { "name": "Garment, Textile & Factory Shoots", "price": "Project Quote" },
+    { "name": "12×36 HD Non-Tearable Albums", "price": "Per Album" },
+    { "name": "Wall Framing & UV Lamination", "price": "In-Studio" },
+    { "name": "Personalized Calendars & Photo Gifts", "price": "In-Studio" }
   ],
   "faqs": [
     {
-      "question": "What size and quality are the wedding albums included?",
-      "answer": "All four wedding packages include 12 × 36 inch HD, premium-quality non-tearable wedding albums designed in-house."
+      "question": "What album quality is included?",
+      "answer": "All four wedding packages include 12 × 36 inch HD, non-tearable waterproof albums printed and inspected in-house."
     },
     {
-      "question": "What is the difference between the ₹80,000 and ₹1,20,000 packages?",
-      "answer": "The ₹1,20,000 Premium Wedding Package adds a dedicated Candid Videographer, Cinematic Teaser (30s–1m) + Candid Highlight Song (3–5m), Post-Wedding Video, Unlimited High-Res Photos, and upgrades your two albums from 60 total sheets to 80 total sheets."
+      "question": "What is the main difference between ₹80,000 and ₹1,20,000?",
+      "answer": "The ₹1,20,000 package adds a Candid Videographer, 30s Teaser + Highlight Song, Post-Wedding Video, Unlimited High-Res Photos, and upgrades your two albums from 60 to 80 sheets."
     },
     {
-      "question": "Can we customize coverage for engagements, puberty ceremonies, or baby showers?",
-      "answer": "Yes! Call or WhatsApp Dhanapal (Siva) on +91 95979 73182 for a custom quotation tailored to your ritual dates and album count."
+      "question": "Do you customize quotes for engagements, baby showers, or puberty ceremonies?",
+      "answer": "Yes. Call or WhatsApp +91 95979 73182 for custom event quotes across Tiruppur and Tamil Nadu."
     },
     {
-      "question": "Do you also offer commercial garment and industrial photography quotes in Tiruppur?",
-      "answer": "Yes—we provide dedicated half-day and full-day rates for Tiruppur garment, textile, showroom, product, and factory shoots."
+      "question": "Do you handle commercial garment and factory shoots in Tiruppur?",
+      "answer": "Yes — we shoot apparel, textile products, showrooms, and factory facilities across Tiruppur and surrounding industrial hubs."
     }
   ]
 }

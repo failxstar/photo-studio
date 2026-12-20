@@ -33,7 +33,7 @@ export function QuickChatWidget({
         body: JSON.stringify({
           name: "Quick Chat Visitor",
           phone: contact,
-          email: contact.includes("@") ? contact : "quickchat@avisstudiotirupur.com",
+          email: contact.includes("@") ? contact : "quickchat@avisstudio.in",
           eventType: "Quick Question",
           eventDate: "Not specified",
           city: "Tiruppur",
@@ -135,10 +135,13 @@ export function QuickChatWidget({
         onClick={toggle}
         aria-expanded={open}
         aria-label="Chat or message Avis Studio"
-        className="inline-flex items-center gap-2 rounded-full bg-[var(--primary)] hover:bg-[var(--primary-hover)] text-white px-4 py-3 text-xs sm:text-sm font-semibold shadow-lg cursor-pointer"
+        title="Ask / WhatsApp AVIS STUDIO"
+        className="group relative inline-flex h-12 w-12 items-center justify-center rounded-full bg-[var(--primary)] hover:bg-[var(--primary-hover)] text-white border border-[#f6c453]/45 shadow-lg transition-transform hover:scale-105 cursor-pointer"
       >
-        <MessageCircle className="h-4 w-4" aria-hidden="true" />
-        <span className="hidden sm:inline">WhatsApp / Quick Ask</span>
+        <MessageCircle className="h-5 w-5 text-[#f6c453]" aria-hidden="true" />
+        <span className="pointer-events-none absolute right-14 whitespace-nowrap rounded-full bg-[#161514] px-3 py-1.5 text-xs font-medium text-white opacity-0 shadow-md transition-opacity group-hover:opacity-100">
+          WhatsApp / Quick Ask
+        </span>
       </button>
     </div>
   );

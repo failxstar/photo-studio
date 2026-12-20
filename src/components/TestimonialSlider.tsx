@@ -1,22 +1,49 @@
 "use client";
 
-import React, { useState } from "react";
+import React, { useRef, useState } from "react";
 import Image from "next/image";
 import { ChevronLeft, ChevronRight, Star } from "lucide-react";
 import type { ReviewItem } from "@/lib/cms";
 
 export function TestimonialSlider({ reviews }: { reviews: ReviewItem[] }) {
   const [index, setIndex] = useState(0);
+  const [direction, setDirection] = useState<"next" | "prev">("next");
+  const touchStartX = useRef<number | null>(null);
 
-  const prev = () => setIndex((i) => (i - 1 + reviews.length) % reviews.length);
-  const next = () => setIndex((i) => (i + 1) % reviews.length);
+  const prev = () => {
+    setDirection("prev");
+    setIndex((i) => (i - 1 + reviews.length) % reviews.length);
+  };
+
+  const next = () => {
+    setDirection("next");
+    setIndex((i) => (i + 1) % reviews.length);
+  };
 
   const current = reviews[index];
   if (!current) return null;
 
   return (
-    <div className="bg-[var(--bg-alabaster)] rounded-none sm:rounded-2xl px-6 py-10 sm:px-12 sm:py-14">
-      <div key={current.id} className="animate-slide-fade grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
+    <div
+      className="bg-[var(--bg-alabaster)] rounded-none sm:rounded-2xl px-6 py-10 sm:px-12 sm:py-14 touch-pan-y"
+      onTouchStart={(e) => {
+        touchStartX.current = e.touches[0]?.clientX ?? null;
+      }}
+      onTouchEnd={(e) => {
+        if (touchStartX.current === null) return;
+        const endX = e.changedTouches[0]?.clientX ?? touchStartX.current;
+        const delta = endX - touchStartX.current;
+        if (delta < -45) next();
+        if (delta > 45) prev();
+        touchStartX.current = null;
+      }}
+    >
+      <div
+        key={`${current.id}-${direction}`}
+        className={`${
+          direction === "prev" ? "animate-slide-fade-left" : "animate-slide-fade"
+        } grid grid-cols-1 lg:grid-cols-12 gap-10 items-center`}
+      >
         {current.photo && (
           <div className="lg:col-span-5 relative aspect-[4/5] max-w-md mx-auto w-full rounded-[32px] overflow-hidden bg-[var(--bg-stone)]">
             <Image
@@ -24,7 +51,7 @@ export function TestimonialSlider({ reviews }: { reviews: ReviewItem[] }) {
               alt={`${current.reviewer} review photo`}
               fill
               sizes="(max-width: 1024px) 100vw, 448px"
-              className="object-cover object-[center_10%]"
+              className="object-cover object-[center_10%] transition-transform duration-700"
             />
           </div>
         )}
@@ -40,7 +67,7 @@ export function TestimonialSlider({ reviews }: { reviews: ReviewItem[] }) {
                 type="button"
                 onClick={prev}
                 aria-label="Previous testimonial"
-                className="rounded-full border border-[var(--border-hairline)] bg-white p-2.5 hover:bg-[var(--ink)] hover:text-white transition-colors cursor-pointer"
+                className="rounded-full border border-[var(--border-hairline)] bg-white p-2.5 hover:bg-[var(--ink)] hover:text-white transition-all active:scale-95 cursor-pointer"
               >
                 <ChevronLeft className="h-4 w-4" />
               </button>
@@ -48,7 +75,7 @@ export function TestimonialSlider({ reviews }: { reviews: ReviewItem[] }) {
                 type="button"
                 onClick={next}
                 aria-label="Next testimonial"
-                className="rounded-full border border-[var(--border-hairline)] bg-white p-2.5 hover:bg-[var(--ink)] hover:text-white transition-colors cursor-pointer"
+                className="rounded-full border border-[var(--border-hairline)] bg-white p-2.5 hover:bg-[var(--ink)] hover:text-white transition-all active:scale-95 cursor-pointer"
               >
                 <ChevronRight className="h-4 w-4" />
               </button>
@@ -68,11 +95,26 @@ export function TestimonialSlider({ reviews }: { reviews: ReviewItem[] }) {
             “{current.quote}”
           </blockquote>
 
-          <div className="flex items-center justify-between text-xs font-label uppercase tracking-[0.14em] text-[var(--ink-muted)] pt-2 border-t border-[var(--border-hairline)]">
+          <div className="flex items-center justify-between text-xs font-label uppercase tracking-[0.14em] text-[var(--ink-muted)] pt-3 border-t border-[var(--border-hairline)]">
             <span>{current.location}</span>
-            <span>
-              {index + 1} / {reviews.length}
-            </span>
+            <div className="flex items-center gap-1.5">
+              {reviews.map((rev, i) => (
+                <button
+                  key={rev.id}
+                  type="button"
+                  aria-label={`View review ${i + 1}`}
+                  onClick={() => {
+                    setDirection(i < index ? "prev" : "next");
+                    setIndex(i);
+                  }}
+                  className={`h-1.5 rounded-full transition-all duration-300 cursor-pointer ${
+                    i === index
+                      ? "w-5 bg-[var(--accent-cta)]"
+                      : "w-1.5 bg-[var(--border-hairline)] hover:bg-[var(--ink-muted)]"
+                  }`}
+                />
+              ))}
+            </div>
           </div>
         </div>
       </div>

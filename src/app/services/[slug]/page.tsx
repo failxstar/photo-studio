@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { Check, MapPin, Phone } from "lucide-react";
+import { Check, Images, MapPin, Phone } from "lucide-react";
 import {
   getLocations,
   getServiceBySlug,
@@ -12,6 +12,57 @@ import {
 import { getBlurDataUrl } from "@/lib/blur";
 import { buildBreadcrumbSchema, buildFaqSchema } from "@/lib/schema";
 import { FaqAccordion } from "@/components/FaqAccordion";
+
+const SERVICE_GALLERY_MAP: Record<
+  string,
+  { category: string; samples: Array<{ src: string; alt: string }> }
+> = {
+  "wedding-photography": {
+    category: "Wedding Events",
+    samples: [
+      { src: "/images/ig-bride-closeup.webp", alt: "Bridal emerald portrait by AVIS STUDIO" },
+      { src: "/images/triptych-center.webp", alt: "Golden backlit couple portrait" },
+      { src: "/images/ig-bride-pastel.webp", alt: "Duo pastel & gold reception gown portrait" },
+      { src: "/images/triptych-left.webp", alt: "Sunlit Kanjeevaram bridal portrait" },
+    ],
+  },
+  "portrait-studio-sessions": {
+    category: "Family & Commercial",
+    samples: [
+      { src: "/images/ig-boy-chair.webp", alt: "Expecting couple studio portrait" },
+      { src: "/images/service-portrait-clean.webp", alt: "Child traditional studio portrait" },
+      { src: "/images/ig-kid-bluegown.webp", alt: "Toddler in royal blue studio ballgown" },
+      { src: "/images/about-studio.webp", alt: "Individual studio portrait by AVIS STUDIO" },
+    ],
+  },
+  "commercial-industrial-photography": {
+    category: "Family & Commercial",
+    samples: [
+      { src: "/images/ig-bride-pastel.webp", alt: "Studio apparel & fashion duo in directional gobo lighting" },
+      { src: "/images/ig-couple-reception.webp", alt: "Corporate & formal tailored group studio portrait" },
+      { src: "/images/service-editing.webp", alt: "Monochrome executive business portrait" },
+      { src: "/images/ig-bride-moody.webp", alt: "Editorial studio gown & fabric detail lighting" },
+    ],
+  },
+  "photo-editing-restoration": {
+    category: "Albums & Printing",
+    samples: [
+      { src: "/images/edit-after.webp", alt: "Signature edited silk saree bridal portrait" },
+      { src: "/images/gallery-wedding-4.webp", alt: "Crisp evening portrait print" },
+      { src: "/images/ig-bride-moody.webp", alt: "Calibrated studio reception print" },
+      { src: "/images/hero-wedding.webp", alt: "Warm diya studio bridal print" },
+    ],
+  },
+  "baby-maternity-shoots": {
+    category: "Baby & Newborn",
+    samples: [
+      { src: "/images/ig-kid-ladder.webp", alt: "Girl in pink pavadai on studio ladder" },
+      { src: "/images/service-baby.webp", alt: "Creative lotus theme fine-art child portrait" },
+      { src: "/images/ig-bride-jhumka.webp", alt: "Temple courtyard half-saree celebration" },
+      { src: "/images/ig-maternity-bangle.webp", alt: "Bangle ceremony maternity moment" },
+    ],
+  },
+};
 
 export function generateStaticParams() {
   return getServices().map((s) => ({ slug: s.slug }));
@@ -50,6 +101,7 @@ export default async function ServiceDetailPage({
     { name: "Services", path: "/services" },
     { name: service.title, path: `/services/${service.slug}` },
   ]);
+  const sampleInfo = SERVICE_GALLERY_MAP[service.slug];
 
   return (
     <div className="pt-28 pb-16 space-y-16">
@@ -68,7 +120,7 @@ export default async function ServiceDetailPage({
           <div className="flex items-center gap-2 text-xs font-semibold uppercase tracking-wider text-[var(--primary)]">
             <Link href="/services" className="hover:underline">Services</Link>
             <span aria-hidden="true">/</span>
-            <span>Tiruppur & Nearby</span>
+            <span>Tiruppur &amp; Tamil Nadu</span>
           </div>
           <h1 className="font-display text-4xl sm:text-5xl font-semibold text-[var(--ink)]">
             {service.title} in Tiruppur
@@ -107,10 +159,52 @@ export default async function ServiceDetailPage({
             sizes="(max-width: 1024px) 100vw, 50vw"
             placeholder="blur"
             blurDataURL={blur}
-            className="object-cover object-[center_12%]"
+            className="object-cover object-[center_14%]"
           />
         </div>
       </section>
+
+      {/* 4-Photo Sample Gallery Strip */}
+      {sampleInfo && (
+        <section className="container-editorial space-y-5">
+          <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-3">
+            <div>
+              <p className="text-xs font-semibold uppercase tracking-wider text-[var(--primary)]">
+                Sample Work
+              </p>
+              <h2 className="font-display text-3xl font-semibold text-[var(--ink)]">
+                Photos From Recent {service.shortTitle} Sessions
+              </h2>
+            </div>
+            <Link
+              href={`/portfolio?category=${encodeURIComponent(sampleInfo.category)}`}
+              className="btn-outline text-xs py-2 px-4"
+            >
+              <Images className="h-4 w-4" aria-hidden="true" />
+              See All {service.shortTitle} Photos
+            </Link>
+          </div>
+
+          <div className="grid grid-cols-2 lg:grid-cols-4 gap-3.5 sm:gap-5">
+            {sampleInfo.samples.map((img) => (
+              <div
+                key={img.src}
+                className="relative aspect-[4/5] rounded-2xl overflow-hidden border border-[var(--border-hairline)] bg-[var(--bg-sand)]"
+              >
+                <Image
+                  src={img.src}
+                  alt={img.alt}
+                  fill
+                  sizes="(max-width: 768px) 50vw, 25vw"
+                  placeholder="blur"
+                  blurDataURL={blur}
+                  className="object-cover object-top"
+                />
+              </div>
+            ))}
+          </div>
+        </section>
+      )}
 
       {/* What's Included & Local Examples */}
       <section className="py-14 bg-[var(--bg-sand)]">
@@ -182,7 +276,7 @@ export default async function ServiceDetailPage({
       {/* Top 5 Service FAQs */}
       <section className="container-editorial max-w-4xl space-y-6">
         <h2 className="font-display text-3xl sm:text-4xl font-semibold text-[var(--ink)]">
-          Top 5 Questions Clients Ask About {service.shortTitle}
+          Common Questions About {service.shortTitle}
         </h2>
         <FaqAccordion items={service.faqs} />
       </section>

@@ -2,7 +2,7 @@
 
 import React from "react";
 import Link from "next/link";
-import { Check, Clock } from "lucide-react";
+import { Check, Clock, Crown, MessageCircle } from "lucide-react";
 import { trackEvent } from "@/lib/analytics";
 
 export interface PricingPackage {
@@ -17,51 +17,92 @@ export interface PricingPackage {
   ctaLabel: string;
 }
 
-export function PricingCard({ pkg }: { pkg: PricingPackage }) {
+export function PricingCard({
+  pkg,
+  whatsappNumber = "919597973182",
+}: {
+  pkg: PricingPackage;
+  whatsappNumber?: string;
+}) {
+  const isPopular = pkg.popular;
+  const isSignature = pkg.id === "royal-180k";
+
+  const whatsappMessage = `Hi AVIS STUDIO Tiruppur, I'm interested in the ${pkg.name} (${pkg.price}) wedding package. Date: ___ | City: ___`;
+  const whatsappHref = `https://wa.me/${whatsappNumber}?text=${encodeURIComponent(
+    whatsappMessage
+  )}`;
+
+  const cardClasses = isPopular
+    ? "bg-[var(--primary)] text-white border-[var(--primary)] shadow-md"
+    : isSignature
+      ? "bg-gradient-to-b from-[#fbf6ea] via-[#f6edd6] to-[#efe0bd] text-[#1a1816] border-2 border-[#c8963e] shadow-[0_14px_34px_rgba(180,130,50,0.16)]"
+      : "bg-white text-[var(--ink)] border-[var(--border-hairline)]";
+
   return (
     <div
-      className={`relative flex flex-col justify-between rounded-2xl p-7 border transition-colors ${
-        pkg.popular
-          ? "bg-[var(--primary)] text-white border-[var(--primary)]"
-          : "bg-white text-[var(--ink)] border-[var(--border-hairline)]"
-      }`}
+      className={`relative flex flex-col justify-between rounded-2xl p-6 sm:p-7 border transition-colors ${cardClasses}`}
     >
-      {pkg.popular && (
-        <span className="absolute -top-3.5 left-7 rounded-full bg-[var(--accent-cta)] px-4 py-1 text-xs font-semibold text-white">
+      {isPopular && (
+        <span className="absolute -top-3.5 left-6 rounded-full bg-[var(--accent-cta)] px-4 py-1 text-xs font-semibold text-white shadow-sm whitespace-nowrap">
           Most Popular in Tiruppur
+        </span>
+      )}
+
+      {isSignature && (
+        <span className="absolute -top-3.5 left-6 inline-flex items-center gap-1.5 rounded-full bg-[#1a1816] border border-[#c8963e] px-4 py-1 text-xs font-semibold text-[#f6c453] shadow-sm whitespace-nowrap">
+          <Crown className="h-3.5 w-3.5 text-[#f6c453]" aria-hidden="true" />
+          Flagship Luxury • All-Inclusive
         </span>
       )}
 
       <div className="space-y-4">
         <div>
           <h3
-            className={`font-display text-3xl font-semibold ${
-              pkg.popular ? "text-white" : "text-[var(--ink)]"
+            className={`font-display text-2xl sm:text-3xl font-semibold ${
+              isPopular ? "text-white" : "text-[var(--ink)]"
             }`}
           >
             {pkg.name}
           </h3>
           <p
             className={`mt-1 text-sm ${
-              pkg.popular ? "text-white/80" : "text-[var(--ink-muted)]"
+              isPopular
+                ? "text-white/80"
+                : isSignature
+                  ? "text-[#4c3e26]"
+                  : "text-[var(--ink-muted)]"
             }`}
           >
             {pkg.subtitle}
           </p>
         </div>
 
-        <div className="pt-2 border-t border-current/15">
-          <p className="font-display text-4xl font-semibold">{pkg.price}</p>
+        <div
+          className={`pt-2 border-t ${
+            isSignature ? "border-[#c8963e]/35" : "border-current/15"
+          }`}
+        >
+          <p className="font-display text-3xl sm:text-4xl font-semibold">
+            {pkg.price}
+          </p>
           <p
             className={`text-xs mt-1 ${
-              pkg.popular ? "text-white/75" : "text-[var(--ink-muted)]"
+              isPopular
+                ? "text-white/75"
+                : isSignature
+                  ? "text-[#6e5221] font-semibold"
+                  : "text-[var(--ink-muted)]"
             }`}
           >
             {pkg.priceNote}
           </p>
           <p
             className={`inline-flex items-center gap-1.5 mt-2 text-xs font-medium ${
-              pkg.popular ? "text-amber-200" : "text-[var(--primary)]"
+              isPopular
+                ? "text-amber-200"
+                : isSignature
+                  ? "text-[#8a5d17]"
+                  : "text-[var(--primary)]"
             }`}
           >
             <Clock className="h-3.5 w-3.5" aria-hidden="true" />
@@ -69,16 +110,28 @@ export function PricingCard({ pkg }: { pkg: PricingPackage }) {
           </p>
         </div>
 
-        <ul className="space-y-2.5 pt-2 text-sm">
+        <ul className="space-y-2 pt-2 text-sm">
           {pkg.deliverables.map((item) => (
             <li key={item} className="flex items-start gap-2.5">
               <Check
                 className={`h-4 w-4 mt-1 shrink-0 ${
-                  pkg.popular ? "text-amber-300" : "text-[var(--primary)]"
+                  isPopular
+                    ? "text-[#f6c453]"
+                    : isSignature
+                      ? "text-[#9c6b19]"
+                      : "text-[var(--accent-cta)]"
                 }`}
                 aria-hidden="true"
               />
-              <span className={pkg.popular ? "text-white/90" : "text-[var(--ink-muted)]"}>
+              <span
+                className={
+                  isPopular
+                    ? "text-white/90"
+                    : isSignature
+                      ? "text-[#2c2519]"
+                      : "text-[var(--ink-muted)]"
+                }
+              >
                 {item}
               </span>
             </li>
@@ -86,7 +139,34 @@ export function PricingCard({ pkg }: { pkg: PricingPackage }) {
         </ul>
       </div>
 
-      <div className="pt-7">
+      <div className="pt-6 space-y-2.5">
+        <a
+          href={whatsappHref}
+          target="_blank"
+          rel="noopener noreferrer"
+          onClick={() =>
+            trackEvent("whatsapp_click", {
+              location: "pricing_card",
+              package_name: pkg.name,
+            })
+          }
+          className={`inline-flex w-full items-center justify-center gap-2 rounded-full py-3 px-4 text-xs font-semibold transition-colors no-underline ${
+            isPopular
+              ? "bg-[#f6c453] text-[#161514] hover:bg-[#e5b340]"
+              : isSignature
+                ? "bg-[#1a1816] text-[#f6c453] border border-[#c8963e]/70 hover:bg-black"
+                : "bg-[var(--ink)] text-white hover:bg-black"
+          }`}
+        >
+          <MessageCircle
+            className={`h-4 w-4 shrink-0 ${
+              isPopular ? "text-[#161514]" : "text-[#f6c453]"
+            }`}
+            aria-hidden="true"
+          />
+          <span>WhatsApp {pkg.price} Quote</span>
+        </a>
+
         <Link
           href={`/contact?package=${encodeURIComponent(pkg.name)}`}
           onClick={() =>
@@ -94,11 +174,13 @@ export function PricingCard({ pkg }: { pkg: PricingPackage }) {
               package_name: pkg.name,
             })
           }
-          className={`w-full text-center no-underline ${
-            pkg.popular
-              ? "btn-cta"
-              : "btn-outline"
-          }`}
+          className={
+            isPopular
+              ? "btn-cta w-full text-center text-xs py-3 px-4 no-underline whitespace-nowrap"
+              : isSignature
+                ? "inline-flex w-full items-center justify-center rounded-full border border-[#8a5d17] bg-white/75 px-4 py-3 text-xs font-semibold text-[#1a1816] hover:bg-[#8a5d17] hover:text-white transition-colors no-underline whitespace-nowrap"
+                : "btn-outline w-full text-center text-xs py-3 px-4 no-underline whitespace-nowrap"
+          }
         >
           {pkg.ctaLabel}
         </Link>

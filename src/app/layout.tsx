@@ -7,6 +7,7 @@ import { Header } from "@/components/Header";
 import { Footer } from "@/components/Footer";
 import { MobileActionBar } from "@/components/MobileActionBar";
 import { CookieConsentAndAnalytics } from "@/components/CookieConsentAndAnalytics";
+import { LogoSplashIntro } from "@/components/LogoSplashIntro";
 import { QuickChatWidget } from "@/components/QuickChatWidget";
 import { LeadMagnetModal } from "@/components/LeadMagnetModal";
 import { PageTransition } from "@/components/PageTransition";
@@ -101,9 +102,18 @@ export default function RootLayout({
   return (
     <html
       lang="en"
+      suppressHydrationWarning
       className={`${displayFont.variable} ${labelFont.variable} ${sansFont.variable} ${scriptFont.variable}`}
     >
+      <head>
+        <script
+          dangerouslySetInnerHTML={{
+            __html: `try{if(window.location.pathname!=='/'||window.sessionStorage.getItem('avis_splash_shown')==='1'){document.documentElement.classList.add('avis-splash-skip');}}catch(e){}`,
+          }}
+        />
+      </head>
       <body className="min-h-screen flex flex-col bg-[var(--bg-ivory)] text-[var(--ink)]">
+        <LogoSplashIntro />
         <a
           href="#main-content"
           className="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-[100] focus:rounded-full focus:bg-[var(--ink)] focus:px-4 focus:py-2 focus:text-white"
@@ -118,7 +128,7 @@ export default function RootLayout({
 
         <Header studio={studio} />
 
-        <main id="main-content" className="flex-1 pb-20 md:pb-0">
+        <main id="main-content" className="flex-1 pb-24 md:pb-0">
           <PageTransition>{children}</PageTransition>
         </main>
 

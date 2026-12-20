@@ -178,21 +178,6 @@ export interface BlogPost {
   content: string;
 }
 
-export interface PortalGallery {
-  id: string;
-  title: string;
-  accessCode: string;
-  eventDate: string;
-  venue: string;
-  expiresOn: string;
-  photos: {
-    id: string;
-    filename: string;
-    src: string;
-    alt: string;
-  }[];
-}
-
 function readJson<T>(filename: string): T {
   const fullPath = path.join(CMS_DIR, filename);
   const raw = fs.readFileSync(fullPath, "utf8");
@@ -238,11 +223,6 @@ export function getReviews(): ReviewItem[] {
 export function getBookedDates(): string[] {
   const data = readJson<{ bookedDates: string[] }>("availability.json");
   return data.bookedDates;
-}
-
-export function getPortalGalleries(): PortalGallery[] {
-  const data = readJson<{ galleries: PortalGallery[] }>("portal.json");
-  return data.galleries;
 }
 
 function computeReadingTime(markdown: string): string {

@@ -1,0 +1,203 @@
+"use client";
+
+import React, { useRef, useState } from "react";
+import Link from "next/link";
+import { ChevronDown, ChevronUp } from "lucide-react";
+import { PricingCard, type PricingPackage } from "@/components/PricingCard";
+
+const SHORT_LABELS: Record<string, string> = {
+  "classic-50k": "₹50K",
+  "wedding-80k": "₹80K",
+  "premium-120k": "₹1.2L ★",
+  "royal-180k": "₹1.8L ♛",
+};
+
+const SHORT_SUBS: Record<string, string> = {
+  "classic-50k": "Essential",
+  "wedding-80k": "+ Candid",
+  "premium-120k": "Popular",
+  "royal-180k": "Flagship",
+};
+
+export function WeddingQuotationsSection({
+  packages,
+  urgencyNote,
+  whatsappNumber,
+}: {
+  packages: PricingPackage[];
+  urgencyNote: string;
+  whatsappNumber: string;
+}) {
+  const defaultIdx = Math.max(
+    0,
+    packages.findIndex((p) => p.popular)
+  );
+  const [selectedIdx, setSelectedIdx] = useState(defaultIdx);
+  const [direction, setDirection] = useState<"next" | "prev">("next");
+  const [showAllMobile, setShowAllMobile] = useState(false);
+  const touchStartX = useRef<number | null>(null);
+
+  const activePackage = packages[selectedIdx] ?? packages[0];
+
+  function selectIndex(nextIdx: number) {
+    setDirection(nextIdx < selectedIdx ? "prev" : "next");
+    setSelectedIdx(nextIdx);
+  }
+
+  return (
+    <section
+      id="wedding-quotations"
+      className="py-14 sm:py-18 bg-[var(--bg-alabaster)] border-y border-[var(--border-hairline)] scroll-mt-20"
+    >
+      <div className="container-editorial space-y-8 sm:space-y-10">
+        <div className="text-center space-y-2.5 max-w-2xl mx-auto">
+          <p className="font-label text-[11px] uppercase tracking-[0.22em] text-[var(--accent-cta)]">
+            Transparent Packages • {urgencyNote}
+          </p>
+
+          <h2 className="font-display text-3xl sm:text-5xl italic font-normal text-[var(--ink)]">
+            Wedding Packages
+          </h2>
+
+          <p className="text-sm sm:text-base text-[var(--ink-muted)]">
+            Pick or swipe a plan below. All 4 include 12×36 HD non-tearable albums.
+          </p>
+        </div>
+
+        {/* Mobile Compact Price Tabs + Touch Swipe Card (< 768px) */}
+        <div className="md:hidden space-y-5">
+          {!showAllMobile && (
+            <>
+              <div
+                role="tablist"
+                aria-label="Select wedding quotation package"
+                className="grid grid-cols-4 gap-1.5 rounded-2xl border border-[var(--border-hairline)] bg-white p-1.5 shadow-sm"
+              >
+                {packages.map((pkg, idx) => {
+                  const selected = idx === selectedIdx;
+                  const shortPrice = SHORT_LABELS[pkg.id] || pkg.price;
+                  const sub = SHORT_SUBS[pkg.id] || pkg.name;
+                  const isSignature = pkg.id === "royal-180k";
+                  return (
+                    <button
+                      key={pkg.id}
+                      type="button"
+                      role="tab"
+                      aria-selected={selected}
+                      onClick={() => selectIndex(idx)}
+                      className={`flex flex-col items-center justify-center rounded-xl py-2.5 px-1 text-center transition-all duration-200 active:scale-95 cursor-pointer ${
+                        selected
+                          ? pkg.popular
+                            ? "bg-[var(--accent-cta)] text-white shadow-sm"
+                            : isSignature
+                              ? "bg-[#1a1816] text-[#f6c453] border border-[#c8963e] shadow-sm"
+                              : "bg-[var(--ink)] text-white shadow-sm"
+                          : "text-[var(--ink)] hover:bg-[var(--bg-alabaster)]"
+                      }`}
+                    >
+                      <span className="font-display text-base font-semibold leading-tight">
+                        {shortPrice}
+                      </span>
+                      <span
+                        className={`text-[10px] leading-tight mt-0.5 ${
+                          selected
+                            ? isSignature
+                              ? "text-[#f6c453]/85"
+                              : "text-white/85"
+                            : "text-[var(--ink-muted)]"
+                        }`}
+                      >
+                        {sub}
+                      </span>
+                    </button>
+                  );
+                })}
+              </div>
+
+              {activePackage && (
+                <div
+                  className="pt-2 touch-pan-y"
+                  onTouchStart={(e) => {
+                    touchStartX.current = e.touches[0]?.clientX ?? null;
+                  }}
+                  onTouchEnd={(e) => {
+                    if (touchStartX.current === null) return;
+                    const endX = e.changedTouches[0]?.clientX ?? touchStartX.current;
+                    const delta = endX - touchStartX.current;
+                    if (delta < -45 && selectedIdx < packages.length - 1) {
+                      selectIndex(selectedIdx + 1);
+                    } else if (delta > 45 && selectedIdx > 0) {
+                      selectIndex(selectedIdx - 1);
+                    }
+                    touchStartX.current = null;
+                  }}
+                >
+                  <div
+                    key={`${activePackage.id}-${direction}`}
+                    className={
+                      direction === "prev" ? "animate-slide-fade-left" : "animate-slide-fade"
+                    }
+                  >
+                    <PricingCard
+                      pkg={activePackage}
+                      whatsappNumber={whatsappNumber}
+                    />
+                  </div>
+                </div>
+              )}
+            </>
+          )}
+
+          {showAllMobile && (
+            <div className="grid grid-cols-1 gap-6 pt-2">
+              {packages.map((pkg) => (
+                <PricingCard
+                  key={pkg.id}
+                  pkg={pkg}
+                  whatsappNumber={whatsappNumber}
+                />
+              ))}
+            </div>
+          )}
+
+          <div className="flex justify-center">
+            <button
+              type="button"
+              onClick={() => setShowAllMobile((v) => !v)}
+              className="inline-flex items-center gap-1.5 rounded-full border border-[var(--border-hairline)] bg-white px-4 py-2 text-xs font-medium text-[var(--ink)] transition-colors hover:border-[var(--ink)] cursor-pointer"
+            >
+              {showAllMobile ? (
+                <>
+                  <ChevronUp className="h-3.5 w-3.5" aria-hidden="true" />
+                  Switch Back to Compact Tabs
+                </>
+              ) : (
+                <>
+                  <ChevronDown className="h-3.5 w-3.5" aria-hidden="true" />
+                  Compare All 4 Packages Stacked
+                </>
+              )}
+            </button>
+          </div>
+        </div>
+
+        {/* Desktop & Tablet Full 4-Column Comparison */}
+        <div className="hidden md:grid md:grid-cols-2 xl:grid-cols-4 gap-6 items-stretch pt-2">
+          {packages.map((pkg) => (
+            <PricingCard
+              key={pkg.id}
+              pkg={pkg}
+              whatsappNumber={whatsappNumber}
+            />
+          ))}
+        </div>
+
+        <div className="text-center">
+          <Link href="/pricing" className="btn-editorial-square">
+            View Full Package Add-Ons &amp; FAQs
+          </Link>
+        </div>
+      </div>
+    </section>
+  );
+}

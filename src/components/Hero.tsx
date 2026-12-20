@@ -17,7 +17,7 @@ export function Hero({
   return (
     <section className="pt-16 md:pt-24 bg-white">
       {/* Upper Black Editorial Hero Band (matches reference header-1 + hero overlay) */}
-      <div className="relative min-h-[62svh] md:min-h-[70vh] flex items-center bg-black text-white overflow-hidden">
+      <div className="relative min-h-[70svh] md:min-h-[min(84svh,780px)] flex items-end bg-[#090706] text-white overflow-hidden">
         {studio.hero.videoUrl ? (
           <video
             autoPlay
@@ -25,7 +25,7 @@ export function Hero({
             loop
             playsInline
             poster={studio.hero.fallbackImage}
-            className="absolute inset-0 h-full w-full object-cover opacity-75"
+            className="absolute inset-0 h-full w-full object-cover object-top md:object-contain opacity-85"
           >
             <source src={studio.hero.videoUrl} type="video/mp4" />
           </video>
@@ -38,16 +38,16 @@ export function Hero({
             sizes="100vw"
             placeholder="blur"
             blurDataURL={blurDataUrl}
-            className="object-cover object-center opacity-75"
+            className="object-cover object-[50%_12%] md:object-contain md:object-center md:[mask-image:linear-gradient(to_right,transparent,black_8%,black_92%,transparent)] opacity-85"
           />
         )}
 
         <div
-          className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/40 to-black/55"
+          className="absolute inset-0 bg-gradient-to-t from-black/85 via-black/35 to-black/15"
           aria-hidden="true"
         />
 
-        <div className="container-editorial relative z-10 py-12 sm:py-16 lg:py-20 text-center max-w-4xl mx-auto space-y-5 sm:space-y-6">
+        <div className="container-editorial relative z-10 pt-44 pb-8 sm:pt-48 sm:pb-12 md:pt-56 md:pb-14 text-center max-w-4xl mx-auto space-y-4 sm:space-y-5">
           <div className="animate-hero-stagger-1 inline-flex flex-wrap items-center justify-center gap-2 sm:gap-3 border border-white/30 bg-black/40 px-3 sm:px-4 py-1.5 text-[10px] sm:text-[11px] font-label uppercase tracking-[0.14em] sm:tracking-[0.18em] text-white">
             <span className="inline-flex items-center gap-1 text-amber-300">
               <Star className="h-3.5 w-3.5 fill-amber-300" aria-hidden="true" />
@@ -87,8 +87,8 @@ export function Hero({
         </div>
       </div>
 
-      {/* Editorial Asymmetric Collage Triptych (2-up + 1-wide on mobile, 3-col on desktop) */}
-      <div className="bg-white py-10 sm:py-16 md:py-24">
+      {/* Editorial Asymmetric Collage Triptych */}
+      <div className="bg-white py-8 sm:py-14 md:py-18">
         <div className="container-editorial">
           <div className="grid grid-cols-2 md:grid-cols-12 gap-3.5 sm:gap-6 lg:gap-10 items-center">
             <div className="col-span-1 md:col-span-4 md:translate-y-4">

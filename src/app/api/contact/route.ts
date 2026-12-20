@@ -12,124 +12,100 @@ interface InquiryPayload {
   budget?: string;
   message?: string;
   websiteTrap?: string;
-  recaptchaToken?: string;
 }
 
 export async function POST(request: Request) {
   try {
     const body = (await request.json()) as InquiryPayload;
 
-    // 1. Honeypot check (bots fill hidden field)
+    // Honeypot check (bots fill hidden field)
     if (body.websiteTrap && body.websiteTrap.trim().length > 0) {
-      return NextResponse.json({ ok: true });
+      return NextResponse.json({ ok: true, emailSent: false });
     }
 
-    if (!body.name?.trim() || !body.phone?.trim() || !body.email?.trim()) {
+    if (!body.name?.trim() || !body.phone?.trim()) {
       return NextResponse.json(
-        { error: "Name, phone, and email are required." },
+        { error: "Name and phone number are required." },
         { status: 400 }
       );
     }
 
-    // 2. Optional Google reCAPTCHA v3 verification
-    const recaptchaSecret = process.env.RECAPTCHA_SECRET_KEY;
-    if (recaptchaSecret && body.recaptchaToken) {
-      const verifyRes = await fetch(
-        "https://www.google.com/recaptcha/api/siteverify",
-        {
+    let emailSent = false;
+
+    const summaryLines = [
+      `New Inquiry from AVIS STUDIO Website`,
+      `Name: ${body.name}`,
+      `Phone / WhatsApp: ${body.phone}`,
+      `Email: ${body.email || "-"}`,
+      `Service: ${body.eventType || "-"}`,
+      `Date: ${body.eventDate || "-"}`,
+      `City: ${body.city || "-"}`,
+      `Venue: ${body.venue || "-"}`,
+      `Guests: ${body.guestCount || "-"}`,
+      `Package: ${body.budget || "-"}`,
+      `Notes: ${body.message || "-"}`,
+    ].join("\n");
+
+    // Optional Resend server-side email alert + auto-reply
+    const resendKey = process.env.RESEND_API_KEY;
+    const ownerEmail =
+      process.env.STUDIO_NOTIFICATION_EMAIL || "bookings@avisstudio.in";
+    const fromEmail =
+      process.env.STUDIO_NOTIFICATION_FROM ||
+      "AVIS STUDIO <bookings@avisstudio.in>";
+
+    if (resendKey) {
+      const sends: Promise<Response>[] = [
+        fetch("https://api.resend.com/emails", {
           method: "POST",
-          headers: { "Content-Type": "application/x-www-form-urlencoded" },
-          body: new URLSearchParams({
-            secret: recaptchaSecret,
-            response: body.recaptchaToken,
+          headers: {
+            Authorization: `Bearer ${resendKey}`,
+            "Content-Type": "application/json",
+          },
+          body: JSON.stringify({
+            from: fromEmail,
+            to: [ownerEmail],
+            subject: `New Inquiry: ${body.eventType || "Photography"} (${body.eventDate || "Flexible"}) — ${body.name}`,
+            text: summaryLines,
           }),
-        }
-      );
-      const verifyData = (await verifyRes.json()) as {
-        success?: boolean;
-        score?: number;
-      };
-      if (!verifyData.success || (verifyData.score ?? 1) < 0.4) {
-        return NextResponse.json(
-          { error: "Spam verification failed. Please call +91 95979 73182." },
-          { status: 403 }
+        }),
+      ];
+
+      if (body.email && body.email.includes("@") && !body.email.endsWith("@avisstudio.in")) {
+        sends.push(
+          fetch("https://api.resend.com/emails", {
+            method: "POST",
+            headers: {
+              Authorization: `Bearer ${resendKey}`,
+              "Content-Type": "application/json",
+            },
+            body: JSON.stringify({
+              from: fromEmail,
+              to: [body.email],
+              subject: "We received your inquiry — AVIS STUDIO Tiruppur",
+              text: [
+                `Hi ${body.name},`,
+                ``,
+                `Thank you for contacting AVIS STUDIO (60 Feet Road, Kumar Nagar East, Tiruppur 641602).`,
+                `We received your inquiry for ${body.eventType || "your session"} (${body.eventDate || "flexible date"}).`,
+                ``,
+                `Open all 7 days (9:30 AM – 8:30 PM). Call +91 95979 73182 or reply on WhatsApp to confirm your date.`,
+                ``,
+                `Warmly,`,
+                `AVIS STUDIO Tiruppur`,
+              ].join("\n"),
+            }),
+          })
         );
+      }
+
+      const results = await Promise.allSettled(sends);
+      if (results.some((r) => r.status === "fulfilled" && r.value.ok)) {
+        emailSent = true;
       }
     }
 
-    // 3. Forward to Formspree if configured
-    const formspreeEndpoint = process.env.FORMSPREE_ENDPOINT;
-    if (formspreeEndpoint) {
-      await fetch(formspreeEndpoint, {
-        method: "POST",
-        headers: { "Content-Type": "application/json", Accept: "application/json" },
-        body: JSON.stringify(body),
-      });
-    }
-
-    // 4. Send instant studio notification + client auto-reply via Resend if configured
-    const resendKey = process.env.RESEND_API_KEY;
-    const ownerEmail =
-      process.env.STUDIO_NOTIFICATION_EMAIL || "bookings@avisstudiotirupur.com";
-    const fromEmail =
-      process.env.STUDIO_NOTIFICATION_FROM ||
-      "Avis Studio Tiruppur <bookings@avisstudiotirupur.com>";
-
-    if (resendKey) {
-      const ownerNotification = fetch("https://api.resend.com/emails", {
-        method: "POST",
-        headers: {
-          Authorization: `Bearer ${resendKey}`,
-          "Content-Type": "application/json",
-        },
-        body: JSON.stringify({
-          from: fromEmail,
-          to: [ownerEmail],
-          subject: `New Inquiry: ${body.eventType || "Photography"} (${body.eventDate || "Flexible"}) — ${body.name}`,
-          text: [
-            `New Lead from Avis Studio Website`,
-            `Name: ${body.name}`,
-            `Phone: ${body.phone}`,
-            `Email: ${body.email}`,
-            `Service: ${body.eventType || "-"}`,
-            `Date: ${body.eventDate || "-"}`,
-            `City: ${body.city || "-"}`,
-            `Venue: ${body.venue || "-"}`,
-            `Guests: ${body.guestCount || "-"}`,
-            `Budget: ${body.budget || "-"}`,
-            `Message: ${body.message || "-"}`,
-          ].join("\n"),
-        }),
-      });
-
-      const autoReply = fetch("https://api.resend.com/emails", {
-        method: "POST",
-        headers: {
-          Authorization: `Bearer ${resendKey}`,
-          "Content-Type": "application/json",
-        },
-        body: JSON.stringify({
-          from: fromEmail,
-          to: [body.email],
-          subject: "We received your inquiry — Avis Studio Tiruppur",
-          text: [
-            `Hi ${body.name},`,
-            ``,
-            `Thank you for reaching out to Avis Studio (60 Feet Road, Kumar Nagar East, Tiruppur 641602).`,
-            `We have received your inquiry for ${body.eventType || "your session"} on ${body.eventDate || "your preferred date"}.`,
-            ``,
-            `We are open all 7 days (9:30 AM – 8:30 PM). Call +91 95979 73182 to confirm your date immediately.`,
-            ``,
-            `Warmly,`,
-            `Avis Studio Tiruppur`,
-          ].join("\n"),
-        }),
-      });
-
-      await Promise.allSettled([ownerNotification, autoReply]);
-    }
-
-    return NextResponse.json({ ok: true });
+    return NextResponse.json({ ok: true, emailSent });
   } catch {
     return NextResponse.json(
       { error: "Unable to process your request right now." },

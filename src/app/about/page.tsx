@@ -4,12 +4,40 @@ import Link from "next/link";
 import { Award, Camera, Heart, MapPin, ShieldCheck } from "lucide-react";
 import { getStudioConfig } from "@/lib/cms";
 import { getBlurDataUrl } from "@/lib/blur";
+import { StudioMapCard } from "@/components/StudioMapCard";
 
 export const metadata: Metadata = {
   title: "About AVIS STUDIO Tiruppur | Dhanapal (Siva) • 11+ Years, 1,000+ Weddings",
   description:
     "Meet Dhanapal (Siva) and AVIS Photography & Digital Studio in Tiruppur. 11+ years experience, 1,000+ weddings covered with Nikon Z6 II full-frame cameras.",
 };
+
+const STUDIO_PHOTOS = [
+  {
+    src: "/images/ig-bride-goldgown.webp",
+    alt: "Controlled LED studio lighting setup at AVIS STUDIO Tiruppur",
+    label: "Studio Lighting Rig",
+    pos: "object-top",
+  },
+  {
+    src: "/images/gallery-portrait-3.webp",
+    alt: "Studio group portrait session on dark slate backdrop",
+    label: "Studio Group Portraits",
+    pos: "object-center",
+  },
+  {
+    src: "/images/ig-bride-closeup.webp",
+    alt: "Close-up Nikon Z6 II bridal portrait with true skin and jewelry tone",
+    label: "Nikon Z6 II Sharpness",
+    pos: "object-top",
+  },
+  {
+    src: "/images/triptych-center.webp",
+    alt: "Golden backlit couple rim lighting photography",
+    label: "Creative Couple Cinema",
+    pos: "object-center",
+  },
+];
 
 export default function AboutPage() {
   const studio = getStudioConfig();
@@ -19,7 +47,9 @@ export default function AboutPage() {
     {
       icon: Heart,
       title: "Our Vision",
-      body: studio.brand.vision || "To deliver timeless memories through creative photography, professional service and premium-quality products.",
+      body:
+        studio.brand.vision ||
+        "To deliver timeless memories through creative photography, professional service and premium-quality products.",
     },
     {
       icon: Camera,
@@ -41,13 +71,10 @@ export default function AboutPage() {
             {studio.brand.legalName} • Led by {studio.brand.owner}
           </p>
           <h1 className="font-display text-4xl sm:text-5xl font-semibold text-[var(--ink)]">
-            Clear View, Clear Click — 11+ Years &amp; 1,000+ Weddings in Tiruppur
+            11+ Years, 1,000+ Weddings in Tiruppur &amp; Tamil Nadu
           </h1>
           <p className="text-base text-[var(--ink-muted)] leading-relaxed">
-            AVIS STUDIO is a professional photography and digital studio based in Tiruppur, Tamil Nadu, with 11 years of experience in photography and videography.
-          </p>
-          <p className="text-base text-[var(--ink-muted)] leading-relaxed">
-            Led by <strong>{studio.brand.owner}</strong>, we have covered more than {studio.brand.clientsServed} wedding functions and continue to deliver wedding, candid, studio portrait, commercial &amp; garment photography, and HD non-tearable album production with personalized service.
+            Led by <strong>{studio.brand.owner}</strong>, AVIS STUDIO shoots with Nikon Z6 II cameras—handling weddings, candid films, studio portraits, baby shoots, garment photography, and 12×36 HD albums. Open all 7 days (call to confirm).
           </p>
           <div className="flex flex-wrap gap-3 pt-2">
             <Link href="/contact" className="btn-cta">
@@ -62,7 +89,7 @@ export default function AboutPage() {
         <div className="lg:col-span-6 relative aspect-[4/5] max-w-md mx-auto w-full rounded-2xl overflow-hidden border border-[var(--border-hairline)] bg-[var(--bg-sand)]">
           <Image
             src="/images/about-studio.webp"
-            alt="Avis Studio lead photographer behind the camera in Tiruppur"
+            alt="Dhanapal (Siva), owner of AVIS STUDIO Tiruppur"
             fill
             priority
             sizes="(max-width: 1024px) 100vw, 448px"
@@ -70,6 +97,41 @@ export default function AboutPage() {
             blurDataURL={blur}
             className="object-cover object-[center_12%]"
           />
+        </div>
+      </section>
+
+      {/* Studio, Lighting & Craft Photo Strip */}
+      <section className="container-editorial space-y-6">
+        <div className="flex items-end justify-between gap-4">
+          <div>
+            <p className="text-xs font-semibold uppercase tracking-wider text-[var(--primary)]">
+              Studio &amp; Behind The Lens
+            </p>
+            <h2 className="font-display text-3xl sm:text-4xl font-semibold text-[var(--ink)]">
+              In-Studio Lighting, Portraits &amp; Color Craft
+            </h2>
+          </div>
+        </div>
+        <div className="grid grid-cols-2 lg:grid-cols-4 gap-4">
+          {STUDIO_PHOTOS.map((photo) => (
+            <div
+              key={photo.src}
+              className="group relative aspect-[4/5] rounded-2xl overflow-hidden border border-[var(--border-hairline)] bg-[var(--bg-sand)]"
+            >
+              <Image
+                src={photo.src}
+                alt={photo.alt}
+                fill
+                sizes="(max-width: 768px) 50vw, 25vw"
+                placeholder="blur"
+                blurDataURL={blur}
+                className={`object-cover ${photo.pos} transition-transform duration-500 group-hover:scale-105`}
+              />
+              <div className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/80 via-black/25 to-transparent p-3.5">
+                <p className="text-xs font-semibold text-white">{photo.label}</p>
+              </div>
+            </div>
+          ))}
         </div>
       </section>
 
@@ -96,8 +158,8 @@ export default function AboutPage() {
         </div>
       </section>
 
-      {/* Credentials & Local Recognition */}
-      <section className="container-editorial grid grid-cols-1 md:grid-cols-2 gap-8 items-center">
+      {/* Credentials & Walk-In Studio Location */}
+      <section className="container-editorial grid grid-cols-1 md:grid-cols-2 gap-8 items-start">
         <div className="rounded-2xl border border-[var(--border-hairline)] bg-white p-7 space-y-4">
           <div className="flex items-center gap-2 text-[var(--primary)]">
             <Award className="h-5 w-5" aria-hidden="true" />
@@ -113,33 +175,42 @@ export default function AboutPage() {
           </ul>
         </div>
 
-        <div className="rounded-2xl border border-[var(--border-hairline)] bg-[var(--bg-ivory)] p-7 space-y-3">
-          <div className="flex items-center gap-2 text-[var(--primary)]">
-            <MapPin className="h-5 w-5" aria-hidden="true" />
-            <h2 className="font-display text-2xl font-semibold text-[var(--ink)]">
-              Visit Our Kumar Nagar Studio
-            </h2>
+        <div className="space-y-4">
+          <div className="rounded-2xl border border-[var(--border-hairline)] bg-[var(--bg-ivory)] p-6 sm:p-7 space-y-3">
+            <div className="flex items-center gap-2 text-[var(--primary)]">
+              <MapPin className="h-5 w-5" aria-hidden="true" />
+              <h2 className="font-display text-2xl font-semibold text-[var(--ink)]">
+                Visit Our Kumar Nagar Studio
+              </h2>
+            </div>
+            <p className="text-sm text-[var(--ink-muted)]">
+              {studio.brand.address.street}, {studio.brand.address.city}, {studio.brand.address.state}{" "}
+              {studio.brand.address.postalCode}
+            </p>
+            <p className="text-xs text-[var(--ink-muted)]">
+              Open All 7 Days (9:30 AM – 8:30 PM) • {studio.brand.address.landmark}
+            </p>
+            <div className="pt-1 flex flex-wrap gap-3">
+              <a
+                href={studio.brand.address.directionsUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="btn-outline py-2 px-4 text-xs"
+              >
+                Open Google Maps
+              </a>
+              <Link href="/contact" className="btn-cta py-2 px-4 text-xs">
+                Schedule Visit
+              </Link>
+            </div>
           </div>
-          <p className="text-sm text-[var(--ink-muted)]">
-            {studio.brand.address.street}, {studio.brand.address.city}, {studio.brand.address.state}{" "}
-            {studio.brand.address.postalCode}
-          </p>
-          <p className="text-xs text-[var(--ink-muted)]">
-            Landmark: {studio.brand.address.landmark}
-          </p>
-          <div className="pt-2 flex flex-wrap gap-3">
-            <a
-              href={studio.brand.address.directionsUrl}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="btn-outline py-2 px-4 text-xs"
-            >
-              Open Google Maps
-            </a>
-            <Link href="/contact" className="btn-cta py-2 px-4 text-xs">
-              Schedule Consultation
-            </Link>
-          </div>
+
+          <StudioMapCard
+            directionsUrl={studio.brand.address.directionsUrl}
+            street={studio.brand.address.street}
+            landmark={studio.brand.address.landmark}
+            cityLine={`${studio.brand.address.city} ${studio.brand.address.postalCode}`}
+          />
         </div>
       </section>
     </div>

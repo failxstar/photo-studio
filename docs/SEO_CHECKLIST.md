@@ -27,9 +27,9 @@ Keep Name, Address, and Phone identical across:
 ---
 
 ## 3. Deployment Checklist (Vercel)
-1. **Domain & SSL:** Connect `avisstudiotirupur.com` in Vercel Dashboard -> Domains (auto-provisioned TLS/SSL).
+1. **Domain & SSL:** Connect `www.avisstudio.in` in Vercel Dashboard -> Domains (auto-provisioned TLS/SSL).
 2. **Environment Variables:** Add all production keys from `.env.example` in Vercel -> Project Settings.
-3. **Google Search Console:** Verify domain ownership via DNS TXT record and submit `https://avisstudiotirupur.com/sitemap.xml`.
+3. **Google Search Console:** Verify domain ownership via DNS TXT record and submit `https://www.avisstudio.in/sitemap.xml`.
 4. **Form & Email Testing:**
    - Submit a live test inquiry on `/contact`
    - Verify owner receives notification email (`STUDIO_NOTIFICATION_EMAIL`)

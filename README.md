@@ -23,21 +23,11 @@ npm run build
 
 ## 2. Environment Variables
 
-Copy `.env.example` to `.env.local` and configure:
+Copy `.env.example` to `.env.local` if you want to override the canonical site URL:
 
 | Variable | Purpose |
 | --- | --- |
-| `NEXT_PUBLIC_SITE_URL` | Canonical production domain (`https://avisstudiotirupur.com`) |
-| `NEXT_PUBLIC_GA4_ID` | Google Analytics 4 Measurement ID (loaded only after cookie consent) |
-| `NEXT_PUBLIC_META_PIXEL_ID` | Optional Meta Pixel ID (loaded only after cookie consent) |
-| `NEXT_PUBLIC_CLARITY_ID` | Optional Microsoft Clarity ID (heatmaps & session recordings) |
-| `RESEND_API_KEY` | Sends instant owner lead alerts + customer auto-reply emails |
-| `FORMSPREE_ENDPOINT` | Optional Formspree endpoint for contact form submissions |
-| `STUDIO_NOTIFICATION_EMAIL` | Owner email that receives new leads immediately |
-| `NEXT_PUBLIC_RECAPTCHA_SITE_KEY` / `RECAPTCHA_SECRET_KEY` | Optional Google reCAPTCHA v3 spam verification |
-| `MAILCHIMP_*` / `CONVERTKIT_*` | Double opt-in newsletter & lead-magnet email delivery |
-| `INSTAGRAM_ACCESS_TOKEN` | Optional Meta Graph API token for live `@avisstudiotirupur` feed |
-| `GOOGLE_CALENDAR_ICAL_URL` | Optional Google Calendar secret iCal URL to gray out booked dates |
+| `NEXT_PUBLIC_SITE_URL` | Canonical production domain (`https://www.avisstudio.in`) |
 
 ---
 
@@ -52,7 +42,6 @@ All studio copy, services, pricing, reviews, galleries, blocked dates, and blog 
 - **Portfolio Galleries (`/portfolio` & `/portfolio/[slug]`):** `content/cms/galleries.json`
 - **Testimonials & Google Reviews (`/reviews`):** `content/cms/reviews.json`
 - **Unavailable / Booked Calendar Dates:** `content/cms/availability.json`
-- **Client Portal Passcodes & Deliveries (`/portal`):** `content/cms/portal.json`
 - **Blog / Planning Guides (`/blog/[slug]`):** Add `.mdx` files inside `content/blog/`
 
 ### Adding a New Location Page
@@ -62,6 +51,16 @@ All studio copy, services, pricing, reviews, galleries, blocked dates, and blog 
 
 ### Replacing Placeholder Images
 Replace the `.webp` files in `public/images/` (keeping exact filenames or updating paths in `content/cms/*.json`). Always include descriptive `alt` text inside the CMS JSON for WCAG 2.1 AA and Google Image SEO.
+
+#### Client Photo Swap Checklist (For Dhanapal / Siva)
+When real photos or video testimonials are ready from the studio, drop them into `public/images/` or `public/videos/` and update the matching file paths:
+
+| Shot Needed | Target File / Slot |
+| --- | --- |
+| 3–4 Tiruppur Garment, Textile & Factory shoots | `content/cms/services.json` (`commercial-industrial-photography`) & `src/app/services/[slug]/page.tsx` |
+| 2 Printed `12 × 36` HD Album & Wall Frame close-ups | `src/app/pricing/page.tsx` (`PACKAGE_VISUALS`) & `content/cms/services.json` (`photo-editing-restoration`) |
+| 1 Outside Storefront + 1 Studio Interior (60 Feet Road) | `src/app/about/page.tsx` (`STUDIO_PHOTOS`) & `src/app/contact/page.tsx` (`STUDIO_THUMBS`) |
+| 1–2 Short Couple Testimonial Clips (10–15 sec MP4) | `src/components/WeddingReelsShowcase.tsx` (`REEL_ITEMS`) |
 
 ---
 

@@ -1,15 +1,4 @@
 {
-  "note": "Dates listed in bookedDates appear greyed out on the interactive booking calendar. Sync with GOOGLE_CALENDAR_ICAL_URL when configured.",
-  "bookedDates": [
-    "2026-12-20",
-    "2026-12-21",
-    "2026-12-27",
-    "2027-01-14",
-    "2027-01-15",
-    "2027-01-24",
-    "2027-01-25",
-    "2027-02-07",
-    "2027-02-14",
-    "2027-02-21"
-  ]
+  "note": "All dates remain open for inquiry so customers can select any date and call +91 95979 73182 to confirm availability.",
+  "bookedDates": []
 }

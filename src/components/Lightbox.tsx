@@ -13,12 +13,16 @@ import {
 } from "lucide-react";
 import type { GalleryImage } from "@/lib/cms";
 
+export interface LightboxImage extends GalleryImage {
+  permalink?: string;
+}
+
 export function Lightbox({
   images,
   initialIndex,
   onClose,
 }: {
-  images: GalleryImage[];
+  images: LightboxImage[];
   initialIndex: number;
   onClose: () => void;
 }) {
@@ -63,7 +67,7 @@ export function Lightbox({
       role="dialog"
       aria-modal="true"
       aria-label="Gallery photo lightbox"
-      className="fixed inset-0 z-[90] bg-black/95 text-white flex flex-col justify-between p-4 sm:p-6"
+      className="fixed inset-0 z-[90] bg-black/95 text-white flex flex-col justify-between p-4 sm:p-6 animate-page-enter"
       onTouchStart={(e) => {
         touchStartX.current = e.touches[0]?.clientX ?? null;
       }}
@@ -150,9 +154,19 @@ export function Lightbox({
         </button>
       </div>
 
-      {/* Caption */}
-      <div className="text-center text-sm text-white/80 max-w-2xl mx-auto">
-        {current.caption || current.alt}
+      {/* Caption & optional Instagram link */}
+      <div className="flex flex-col sm:flex-row items-center justify-center gap-3 text-center text-sm text-white/80 max-w-2xl mx-auto">
+        <span>{current.caption || current.alt}</span>
+        {current.permalink && (
+          <a
+            href={current.permalink}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="inline-flex items-center rounded-full border border-white/30 px-3.5 py-1 text-xs font-medium text-[#f6c453] hover:bg-white hover:text-black transition-colors no-underline shrink-0"
+          >
+            View on Instagram →
+          </a>
+        )}
       </div>
     </div>
   );

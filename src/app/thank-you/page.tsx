@@ -20,6 +20,7 @@ export default function ThankYouPage() {
             phoneHref={studio.brand.phoneHref}
             phoneDisplay={studio.brand.phoneDisplay}
             responsePromise={studio.brand.responsePromise}
+            whatsappNumber={studio.brand.whatsappNumber}
           />
         </Suspense>
       </div>

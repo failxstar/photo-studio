@@ -1,6 +1,8 @@
 import type { Metadata } from "next";
+import Image from "next/image";
 import Link from "next/link";
 import { getReviews, getStudioConfig } from "@/lib/cms";
+import { getBlurDataUrl } from "@/lib/blur";
 import { GoogleReviewsWidget } from "@/components/GoogleReviewsWidget";
 import { ReviewsDirectory } from "@/components/ReviewsDirectory";
 
@@ -10,9 +12,17 @@ export const metadata: Metadata = {
     "Read verified 4.9★ Google reviews from wedding couples, families, and portrait clients in Tiruppur, Coimbatore, and Erode.",
 };
 
+const HAPPY_CLIENT_FACES = [
+  { src: "/images/ig-kids-moon.webp", alt: "Happy parents with newborn at AVIS STUDIO" },
+  { src: "/images/ig-boy-chair.webp", alt: "Happy expecting couple at AVIS STUDIO" },
+  { src: "/images/ig-couple-reception.webp", alt: "Reception family & friends celebration" },
+  { src: "/images/ig-kid-ladder.webp", alt: "Smiling child at AVIS STUDIO Tiruppur" },
+];
+
 export default function ReviewsPage() {
   const studio = getStudioConfig();
   const reviews = getReviews();
+  const blur = getBlurDataUrl();
 
   return (
     <div className="pt-28 pb-16 space-y-10">
@@ -22,12 +32,31 @@ export default function ReviewsPage() {
             Verified Client Feedback
           </p>
           <h1 className="font-display text-4xl sm:text-5xl font-semibold text-[var(--ink)]">
-            Trusted by {studio.brand.clientsServed} Families Across Tiruppur & Kongu Nadu
+            Trusted by {studio.brand.clientsServed} Families Across Tamil Nadu
           </h1>
           <p className="text-base text-[var(--ink-muted)]">
             Filter client reviews by wedding, engagement, newborn, or photo restoration below.
           </p>
         </header>
+
+        <div className="grid grid-cols-2 lg:grid-cols-4 gap-3.5 sm:gap-5">
+          {HAPPY_CLIENT_FACES.map((item) => (
+            <div
+              key={item.src}
+              className="relative aspect-[4/5] rounded-2xl overflow-hidden border border-[var(--border-hairline)] bg-[var(--bg-sand)]"
+            >
+              <Image
+                src={item.src}
+                alt={item.alt}
+                fill
+                sizes="(max-width: 768px) 50vw, 25vw"
+                placeholder="blur"
+                blurDataURL={blur}
+                className="object-cover object-top"
+              />
+            </div>
+          ))}
+        </div>
 
         <GoogleReviewsWidget
           rating={studio.brand.googleRating}

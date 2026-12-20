@@ -20,6 +20,7 @@
   html {
     background-color: var(--bg-ivory);
     color: var(--ink);
+    scroll-behavior: smooth;
   }
 
   body {
@@ -205,7 +206,18 @@
 @keyframes avisSlideFade {
   from {
     opacity: 0;
-    transform: translateX(12px);
+    transform: translateX(14px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+@keyframes avisSlideFadeLeft {
+  from {
+    opacity: 0;
+    transform: translateX(-14px);
   }
   to {
     opacity: 1;
@@ -214,11 +226,15 @@
 }
 
 .animate-page-enter {
-  animation: avisPageEnter 200ms cubic-bezier(0.22, 1, 0.36, 1) both;
+  animation: avisPageEnter 240ms cubic-bezier(0.22, 1, 0.36, 1) both;
 }
 
 .animate-slide-fade {
-  animation: avisSlideFade 360ms cubic-bezier(0.22, 1, 0.36, 1) both;
+  animation: avisSlideFade 340ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.animate-slide-fade-left {
+  animation: avisSlideFadeLeft 340ms cubic-bezier(0.22, 1, 0.36, 1) both;
 }
 
 .animate-hero-stagger-1 {
@@ -232,6 +248,38 @@
 }
 .animate-hero-stagger-4 {
   animation: avisPageEnter 560ms cubic-bezier(0.22, 1, 0.36, 1) 280ms both;
+}
+
+@keyframes avisLogoReveal {
+  from {
+    opacity: 0;
+    transform: scale(0.92);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+@keyframes avisSplashBar {
+  from {
+    width: 0%;
+  }
+  to {
+    width: 100%;
+  }
+}
+
+.animate-avis-logo-reveal {
+  animation: avisLogoReveal 520ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.animate-avis-splash-bar {
+  animation: avisSplashBar 1600ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.avis-splash-skip #avis-logo-splash {
+  display: none !important;
 }
 
 @media (prefers-reduced-motion: reduce) {

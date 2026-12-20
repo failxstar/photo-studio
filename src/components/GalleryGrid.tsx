@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useMemo, useState } from "react";
+import React, { useEffect, useMemo, useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import { Expand, MapPin } from "lucide-react";
@@ -21,6 +21,13 @@ export function GalleryGrid({
   );
 
   const [activeCategory, setActiveCategory] = useState("All");
+
+  useEffect(() => {
+    const param = new URLSearchParams(window.location.search).get("category");
+    if (param && categories.includes(param)) {
+      setActiveCategory(param);
+    }
+  }, [categories]);
   const [lightboxState, setLightboxState] = useState<{
     images: GalleryImage[];
     index: number;

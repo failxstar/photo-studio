@@ -10,7 +10,7 @@ export function getSiteUrl(): string {
   if (process.env.VERCEL_URL) {
     return `https://${process.env.VERCEL_URL}`;
   }
-  return "https://photo-studio-iiu9.vercel.app";
+  return "https://www.avisstudio.in";
 }
 
 export function buildLocalBusinessSchema(studio: StudioConfig, reviews: ReviewItem[]) {

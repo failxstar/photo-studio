@@ -3,21 +3,24 @@
 import React, { useEffect } from "react";
 import Link from "next/link";
 import { useSearchParams } from "next/navigation";
-import { CheckCircle2, Phone } from "lucide-react";
+import { CheckCircle2, MessageCircle, Phone } from "lucide-react";
 import { trackEvent } from "@/lib/analytics";
 
 export function ThankYouContent({
   phoneHref,
   phoneDisplay,
   responsePromise,
+  whatsappNumber = "919597973182",
 }: {
   phoneHref: string;
   phoneDisplay: string;
   responsePromise: string;
+  whatsappNumber?: string;
 }) {
   const params = useSearchParams();
   const name = params.get("name") || "";
   const service = params.get("service") || "inquiry";
+  const emailSent = params.get("emailSent") === "1";
 
   useEffect(() => {
     trackEvent("quote_request", {
@@ -25,6 +28,10 @@ export function ThankYouContent({
       service,
     });
   }, [service]);
+
+  const whatsappUrl = `https://wa.me/${whatsappNumber}?text=${encodeURIComponent(
+    `Hi AVIS STUDIO Tiruppur, I just submitted a booking inquiry${name ? ` (${name})` : ""} for ${service}. Please confirm availability.`
+  )}`;
 
   return (
     <div className="rounded-3xl border border-[var(--border-hairline)] bg-white p-8 sm:p-12 space-y-6 text-center">
@@ -37,7 +44,9 @@ export function ThankYouContent({
       </h1>
 
       <p className="text-base text-[var(--ink-muted)] leading-relaxed">
-        Your inquiry{service !== "inquiry" ? ` for ${service}` : ""} has been sent to our Kumar Nagar studio desk, and an instant confirmation email is on its way to you.
+        {emailSent
+          ? `Your inquiry${service !== "inquiry" ? ` for ${service}` : ""} has been emailed to our Kumar Nagar studio desk and opened in WhatsApp for instant confirmation.`
+          : `Your inquiry${service !== "inquiry" ? ` for ${service}` : ""} is ready. Please send the pre-filled WhatsApp message or call us directly to lock your date.`}
       </p>
 
       <div className="rounded-2xl bg-[var(--bg-sand)] p-5 text-left space-y-2 text-sm text-[var(--ink)]">
@@ -50,9 +59,18 @@ export function ThankYouContent({
       </div>
 
       <div className="flex flex-wrap items-center justify-center gap-3 pt-2">
+        <a
+          href={whatsappUrl}
+          target="_blank"
+          rel="noopener noreferrer"
+          className="inline-flex items-center justify-center gap-2 rounded-full bg-[var(--ink)] px-6 py-3 text-sm font-semibold text-white hover:bg-black transition-colors no-underline"
+        >
+          <MessageCircle className="h-4 w-4 text-[#f6c453]" aria-hidden="true" />
+          Open WhatsApp Chat
+        </a>
         <a href={phoneHref} className="btn-cta text-sm">
           <Phone className="h-4 w-4" aria-hidden="true" />
-          Need Urgent Confirmation? Call {phoneDisplay}
+          Call {phoneDisplay} to Confirm
         </a>
         <Link href="/portfolio" className="btn-outline text-sm">
           Browse Portfolio Galleries

@@ -33,6 +33,7 @@ export function CookieConsentAndAnalytics() {
   const ga4Id = process.env.NEXT_PUBLIC_GA4_ID;
   const clarityId = process.env.NEXT_PUBLIC_CLARITY_ID;
   const metaPixelId = process.env.NEXT_PUBLIC_META_PIXEL_ID;
+  const hasOptionalAnalytics = Boolean(ga4Id || clarityId || metaPixelId);
 
   return (
     <>
@@ -83,28 +84,31 @@ export function CookieConsentAndAnalytics() {
         </Script>
       )}
 
-      {consent === "unknown" && (
+      {hasOptionalAnalytics && consent === "unknown" && (
         <aside
           aria-label="Cookie consent"
-          className="fixed bottom-20 md:bottom-5 left-3 right-3 md:right-auto md:max-w-md z-50 rounded-2xl border border-[var(--border-hairline)] bg-white p-4 shadow-xl space-y-3"
+          className="fixed bottom-[5.25rem] md:bottom-5 left-3 right-3 md:right-auto md:max-w-md z-30 rounded-full md:rounded-2xl border border-[var(--border-hairline)] bg-white/95 backdrop-blur-md px-3.5 py-2 md:p-4 shadow-lg flex md:block items-center justify-between gap-2 md:space-y-3"
         >
-          <p className="text-xs sm:text-sm text-[var(--ink)] leading-relaxed">
-            We use essential cookies for booking security and optional analytics cookies (GA4 & Clarity) to improve our photography guides.
+          <p className="text-[11px] sm:text-xs text-[var(--ink)] leading-tight md:leading-relaxed">
+            <span className="md:hidden">Cookies help improve site guides.</span>
+            <span className="hidden md:inline">
+              We use essential cookies for booking security and optional analytics cookies (GA4 &amp; Clarity) to improve our photography guides.
+            </span>
           </p>
-          <div className="flex flex-wrap items-center gap-2">
+          <div className="flex items-center gap-1.5 md:gap-2 shrink-0">
             <button
               type="button"
               onClick={() => choose("accepted")}
-              className="btn-cta py-2 px-4 text-xs"
+              className="rounded-full bg-[var(--accent-cta)] text-white px-3 py-1.5 md:py-2 md:px-4 text-[11px] md:text-xs font-medium cursor-pointer hover:bg-[var(--accent-cta-hover)] transition-colors"
             >
-              Accept Analytics
+              Accept
             </button>
             <button
               type="button"
               onClick={() => choose("declined")}
-              className="btn-outline py-2 px-4 text-xs"
+              className="rounded-full border border-[var(--border-hairline)] bg-white text-[var(--ink)] px-2.5 py-1.5 md:py-2 md:px-4 text-[11px] md:text-xs font-medium cursor-pointer hover:bg-[var(--bg-alabaster)] transition-colors"
             >
-              Essential Only
+              Essential
             </button>
           </div>
         </aside>

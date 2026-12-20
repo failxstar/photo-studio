@@ -3,7 +3,7 @@
 import React, { useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { Menu, Phone, X } from "lucide-react";
+import { Menu, MessageCircle, Phone, X } from "lucide-react";
 import type { StudioConfig } from "@/lib/cms";
 import { trackEvent } from "@/lib/analytics";
 
@@ -86,21 +86,33 @@ export function Header({ studio }: { studio: StudioConfig }) {
           })}
         </nav>
 
-        {/* Centered Editorial Brand Mark (matches reference split-center header) */}
+        {/* Brand Mark with subtle logo emblem (min-w-0 prevents right-edge icon clipping on 320px-375px screens) */}
         <Link
           href="/"
-          className="flex flex-col items-center text-center leading-none no-underline shrink-0"
+          className="flex items-center gap-2 sm:gap-2.5 leading-none no-underline min-w-0 flex-1 lg:flex-initial"
           aria-label={`${studio.brand.name} Home`}
         >
-          <span className="font-display text-xl sm:text-2xl md:text-3xl font-semibold tracking-wide uppercase">
-            {studio.brand.name}
+          <span className="h-7 w-7 sm:h-9 sm:w-9 rounded-full overflow-hidden border border-[#f6c453]/45 bg-[#121213] shrink-0">
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img
+              src="/images/avis-logo.webp"
+              alt=""
+              width={36}
+              height={36}
+              className="h-full w-full object-cover"
+            />
           </span>
-          <span
-            className={`font-label text-[8px] md:text-[9px] uppercase tracking-[0.22em] md:tracking-[0.26em] mt-0.5 md:mt-1 ${
-              overDarkHero ? "text-white/75" : "text-[var(--ink-muted)]"
-            }`}
-          >
-            Tiruppur • {studio.brand.tagline}
+          <span className="min-w-0 flex flex-col items-start lg:items-center text-left lg:text-center">
+            <span className="font-display text-base sm:text-2xl lg:text-3xl font-semibold tracking-wide uppercase truncate max-w-full">
+              {studio.brand.name}
+            </span>
+            <span
+              className={`font-label text-[6.5px] sm:text-[8.5px] lg:text-[9px] uppercase tracking-[0.12em] sm:tracking-[0.22em] mt-0.5 truncate max-w-full ${
+                overDarkHero ? "text-white/75" : "text-[var(--ink-muted)]"
+              }`}
+            >
+              Tiruppur • {studio.brand.tagline}
+            </span>
           </span>
         </Link>
 
@@ -143,19 +155,31 @@ export function Header({ studio }: { studio: StudioConfig }) {
           </Link>
         </div>
 
-        {/* Mobile Call + Drawer Toggle (44px+ touch targets) */}
-        <div className="flex lg:hidden items-center gap-2">
+        {/* Mobile WhatsApp + Call + Drawer Toggle */}
+        <div className="flex lg:hidden items-center gap-1.5 shrink-0">
+          <a
+            href={`https://wa.me/${studio.brand.whatsappNumber}?text=${encodeURIComponent(
+              "Hi AVIS STUDIO Tiruppur, I would like to check availability and package pricing."
+            )}`}
+            target="_blank"
+            rel="noopener noreferrer"
+            onClick={() => trackEvent("whatsapp_click", { location: "mobile_header" })}
+            aria-label="Message AVIS STUDIO on WhatsApp"
+            className="inline-flex h-9 w-9 sm:h-10 sm:w-10 items-center justify-center rounded-full border border-current/25"
+          >
+            <MessageCircle className="h-4 w-4" aria-hidden="true" />
+          </a>
           <a
             href={studio.brand.phoneHref}
             onClick={() => trackEvent("click_to_call", { location: "mobile_header" })}
             aria-label={`Call ${studio.brand.phoneDisplay}`}
-            className="inline-flex h-11 w-11 items-center justify-center rounded-full border border-current/25"
+            className="inline-flex h-9 w-9 sm:h-10 sm:w-10 items-center justify-center rounded-full border border-current/25"
           >
             <Phone className="h-4 w-4" aria-hidden="true" />
           </a>
           <button
             type="button"
-            className="inline-flex h-11 w-11 items-center justify-center rounded-full border border-current/25"
+            className="inline-flex h-9 w-9 sm:h-10 sm:w-10 items-center justify-center rounded-full border border-current/25"
             aria-expanded={mobileOpen}
             aria-controls="mobile-nav-drawer"
             aria-label={mobileOpen ? "Close menu" : "Open menu"}
@@ -174,7 +198,7 @@ export function Header({ studio }: { studio: StudioConfig }) {
         }`}
       >
         <nav className="container-editorial py-5 flex flex-col gap-1" aria-label="Mobile navigation">
-          {[...LEFT_LINKS, ...RIGHT_LINKS, { href: "/portal", label: "Client Portal" }].map(
+          {[...LEFT_LINKS, ...RIGHT_LINKS].map(
             (item) => (
               <Link
                 key={item.href}

@@ -31,7 +31,7 @@ export function RevealSection({
           obs.disconnect();
         }
       },
-      { threshold: 0.06, rootMargin: "0px 0px -30px 0px" }
+      { threshold: 0.08, rootMargin: "0px 0px -24px 0px" }
     );
     obs.observe(el);
     return () => obs.disconnect();
@@ -39,10 +39,10 @@ export function RevealSection({
 
   const hiddenClass =
     variant === "scale"
-      ? "opacity-0 scale-[0.97]"
+      ? "opacity-0 scale-[0.96]"
       : variant === "fade"
         ? "opacity-0"
-        : "opacity-0 translate-y-5";
+        : "opacity-0 translate-y-6";
 
   const visibleClass =
     variant === "scale"
@@ -55,7 +55,7 @@ export function RevealSection({
     <div
       ref={ref}
       style={{ transitionDelay: `${delayMs}ms` }}
-      className={`transition-[opacity,transform] duration-600 ease-[cubic-bezier(0.22,1,0.36,1)] ${
+      className={`will-change-[opacity,transform] transition-[opacity,transform] duration-[650ms] ease-[cubic-bezier(0.22,1,0.36,1)] ${
         visible ? visibleClass : hiddenClass
       } ${className}`}
     >

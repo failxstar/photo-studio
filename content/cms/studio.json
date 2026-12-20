@@ -28,7 +28,7 @@
       "country": "IN",
       "landmark": "Near Bishop School & LG Showroom, 60 Feet Road",
       "mapEmbedQuery": "Avis+Studio+60+Feet+Road+Kumar+Nagar+Tiruppur+Tamil+Nadu+641602",
-      "directionsUrl": "https://www.google.com/maps/search/?api=1&query=60+Feet+Road+Kumar+Nagar+Tiruppur+Tamil+Nadu+641602"
+      "directionsUrl": "https://www.google.com/maps?cid=1264672705673502575"
     },
     "hours": [
       "Open All 7 Days (Mon – Sun): 9:30 AM – 8:30 PM",
@@ -48,9 +48,9 @@
     "priceRange": "₹₹"
   },
   "hero": {
-    "badge": "Clear View, Clear Click • Serving All Over Tamil Nadu",
-    "headline": "Wedding, Portrait & Commercial Photography Across Tamil Nadu",
-    "subheadline": "Based in Tiruppur with 11+ years & 1,000+ weddings covered across Tamil Nadu using Nikon Z6 II full-frame optics—traditional, candid, studio, commercial & HD albums.",
+    "badge": "Clear View, Clear Click • All Over Tamil Nadu",
+    "headline": "Weddings, Portraits & Studio Shoots",
+    "subheadline": "11+ Years • 1,000+ Weddings • Nikon Z6 II Full-Frame • Tiruppur & Across Tamil Nadu",
     "primaryCta": "Check Date Availability",
     "secondaryCta": "Call +91 95979 73182",
     "videoUrl": "",
@@ -89,12 +89,12 @@
     }
   ],
   "beforeAfter": {
-    "title": "Professional Photo Editing & Color Grading",
-    "subtitle": "Drag the handle to compare a straight-from-camera RAW frame against AVIS STUDIO's skin-tone preservation, silk color accuracy, and editorial finish.",
+    "title": "Before & After Photo Editing",
+    "subtitle": "Slide to compare a straight-from-camera RAW shot with our signature color edit.",
     "beforeImage": "/images/edit-before.webp",
     "afterImage": "/images/edit-after.webp",
-    "beforeLabel": "Original RAW",
-    "afterLabel": "AVIS Signature Edit"
+    "beforeLabel": "Original",
+    "afterLabel": "Final Edit"
   },
   "credentials": [
     "Led by Dhanapal (Siva) • 11+ Years",
