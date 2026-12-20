@@ -6,6 +6,7 @@ import {
   getBlogPosts,
   getGalleries,
   getLocations,
+  getPricing,
   getReviews,
   getServices,
   getStudioConfig,
@@ -13,6 +14,7 @@ import {
 import { getBlurDataUrl } from "@/lib/blur";
 import { buildFaqSchema } from "@/lib/schema";
 import { Hero } from "@/components/Hero";
+import { PricingCard } from "@/components/PricingCard";
 import { BeforeAfterSlider } from "@/components/BeforeAfterSlider";
 import { TestimonialSlider } from "@/components/TestimonialSlider";
 import { GoogleReviewsWidget } from "@/components/GoogleReviewsWidget";
@@ -23,6 +25,7 @@ import { RevealSection } from "@/components/RevealSection";
 
 export default async function HomePage() {
   const studio = getStudioConfig();
+  const pricing = getPricing();
   const services = getServices();
   const galleries = getGalleries().filter((g) => g.featured);
   const reviews = getReviews();
@@ -137,6 +140,35 @@ export default async function HomePage() {
             </div>
           </div>
         </RevealSection>
+      </section>
+
+      {/* 4. Official Wedding Quotations (High Visibility Near Top of Home Page) */}
+      <section id="wedding-quotations" className="py-14 sm:py-18 bg-[var(--bg-alabaster)] border-y border-[var(--border-hairline)]">
+        <div className="container-editorial space-y-10">
+          <div className="text-center space-y-2.5 max-w-2xl mx-auto">
+            <p className="font-label text-[11px] uppercase tracking-[0.22em] text-[var(--accent-cta)]">
+              Transparent Packages • {pricing.urgencyNote}
+            </p>
+            <h2 className="font-display text-3xl sm:text-5xl italic font-normal text-[var(--ink)]">
+              Wedding Photography &amp; Videography Quotations
+            </h2>
+            <p className="text-sm sm:text-base text-[var(--ink-muted)]">
+              Compare all four official AVIS STUDIO packages with 12×36 HD non-tearable albums, candid coverage, and cinematic videos.
+            </p>
+          </div>
+
+          <div className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-4 gap-6 items-stretch pt-2">
+            {pricing.packages.map((pkg) => (
+              <PricingCard key={pkg.id} pkg={pkg} />
+            ))}
+          </div>
+
+          <div className="text-center">
+            <Link href="/pricing" className="btn-editorial-square">
+              View Full Package Add-Ons &amp; FAQs
+            </Link>
+          </div>
+        </div>
       </section>
 
       {/* 4. Three Tall Portrait Subcategory Cards (matches reference sib-subcategories) */}
