@@ -18,37 +18,39 @@
     "phoneHref": "tel:+919597973182",
     "whatsappNumber": "919597973182",
     "email": "bookings@avisstudio.in",
-    "responsePromise": "We reply within 2 hours on weekdays (9 AM – 8 PM IST).",
-    "availabilityNotice": "Now booking 2026–2027 Wedding & Muhurtham dates • Limited slots remaining",
+    "responsePromise": "Open all 7 days (9:30 AM – 8:30 PM). Call +91 95979 73182 to confirm your booking.",
+    "availabilityNotice": "Now booking 2026–2027 Weddings All Over Tamil Nadu • Call +91 95979 73182 to confirm",
     "address": {
-      "street": "LG Shop, Near Old 60 Feet Rd, near Bishop School, Kumar Nagar East",
+      "street": "LG Shop, 60 Feet Road, near Bishop School, Kumar Nagar East",
       "city": "Tiruppur",
       "state": "Tamil Nadu",
-      "postalCode": "641603",
+      "postalCode": "641602",
       "country": "IN",
-      "landmark": "Near Bishop School & LG Showroom, Old 60 Feet Road",
-      "mapEmbedQuery": "Avis+Studio+60+Feet+Rd+Kumar+Nagar+Tiruppur+Tamil+Nadu+641603",
-      "directionsUrl": "https://www.google.com/maps/search/?api=1&query=60+Feet+Rd+Kumar+Nagar+Tiruppur+Tamil+Nadu+641603"
+      "landmark": "Near Bishop School & LG Showroom, 60 Feet Road",
+      "mapEmbedQuery": "Avis+Studio+60+Feet+Road+Kumar+Nagar+Tiruppur+Tamil+Nadu+641602",
+      "directionsUrl": "https://www.google.com/maps/search/?api=1&query=60+Feet+Road+Kumar+Nagar+Tiruppur+Tamil+Nadu+641602"
     },
     "hours": [
-      "Monday – Saturday: 9:30 AM – 8:30 PM",
-      "Sunday: By Appointment & Event Coverage"
+      "Open All 7 Days (Mon – Sun): 9:30 AM – 8:30 PM",
+      "Call +91 95979 73182 to confirm your appointment or event date"
     ],
     "serviceAreas": [
+      "All Over Tamil Nadu",
       "Tiruppur",
       "Coimbatore",
       "Erode",
+      "Salem",
+      "Madurai",
+      "Chennai",
       "Avinashi",
-      "Pollachi",
-      "Palladam",
-      "Kangeyam"
+      "Pollachi"
     ],
     "priceRange": "₹₹"
   },
   "hero": {
-    "badge": "Clear View, Clear Click • 11+ Years in Tiruppur",
-    "headline": "Wedding, Portrait & Commercial Photography in Tiruppur",
-    "subheadline": "1,000+ weddings covered with Nikon Z6 II full-frame optics—capturing traditional ceremonies, candid films, studio portraits, garment/industrial shoots & HD albums.",
+    "badge": "Clear View, Clear Click • Serving All Over Tamil Nadu",
+    "headline": "Wedding, Portrait & Commercial Photography Across Tamil Nadu",
+    "subheadline": "Based in Tiruppur with 11+ years & 1,000+ weddings covered across Tamil Nadu using Nikon Z6 II full-frame optics—traditional, candid, studio, commercial & HD albums.",
     "primaryCta": "Check Date Availability",
     "secondaryCta": "Call +91 95979 73182",
     "videoUrl": "",
@@ -111,7 +113,7 @@
     },
     {
       "question": "Can we walk in for passport photos, family portraits, framing, or customized gifts?",
-      "answer": "Yes. Visit our Kumar Nagar studio on Old 60 Feet Road (near Bishop School) Monday to Saturday for individual & family portraits, kids/newborn sessions, instant passport/ID photos, photo lamination, large frames, calendars, and customized photo gifts."
+      "answer": "Yes. Visit our Kumar Nagar studio on 60 Feet Road (near Bishop School) any day of the week—we are open all 7 days—or call +91 95979 73182 to confirm before coming."
     },
     {
       "question": "What cameras and album quality do you use?",

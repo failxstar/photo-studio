@@ -115,11 +115,10 @@ export async function POST(request: Request) {
           text: [
             `Hi ${body.name},`,
             ``,
-            `Thank you for reaching out to Avis Studio (Old 60 Feet Road, Kumar Nagar East, Tiruppur).`,
+            `Thank you for reaching out to Avis Studio (60 Feet Road, Kumar Nagar East, Tiruppur 641602).`,
             `We have received your inquiry for ${body.eventType || "your session"} on ${body.eventDate || "your preferred date"}.`,
             ``,
-            `Our team is checking date availability and will reply within 2 hours on weekdays (9 AM – 8 PM IST).`,
-            `Need an immediate answer? Call or WhatsApp us on +91 95979 73182.`,
+            `We are open all 7 days (9:30 AM – 8:30 PM). Call +91 95979 73182 to confirm your date immediately.`,
             ``,
             `Warmly,`,
             `Avis Studio Tiruppur`,

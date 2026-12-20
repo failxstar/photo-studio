@@ -64,7 +64,7 @@ export function QuickChatWidget({
                 Ask Avis Studio
               </p>
               <p className="text-xs text-[var(--ink-muted)]">
-                Replies in under 2 hours on weekdays ({phoneDisplay})
+                Open all 7 days • Call {phoneDisplay} to confirm
               </p>
             </div>
             <button

@@ -107,7 +107,7 @@ export default async function HomePage() {
             <div className="relative aspect-[4/5] overflow-hidden bg-[var(--bg-alabaster)]">
               <Image
                 src="/images/about-studio.webp"
-                alt="Avis Studio photography team in action at Old 60 Feet Road, Tiruppur"
+                alt="Avis Studio photography team at 60 Feet Road, Tiruppur"
                 fill
                 sizes="(max-width: 1024px) 90vw, 380px"
                 placeholder="blur"
@@ -400,10 +400,10 @@ export default async function HomePage() {
           <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-3">
             <div>
               <p className="font-label text-[11px] uppercase tracking-[0.22em] text-[var(--ink-muted)]">
-                Local Coverage
+                Statewide Coverage
               </p>
               <h2 className="font-display text-3xl italic font-normal text-[var(--ink)]">
-                Serving Tiruppur &amp; Kongu Nadu
+                Serving Tiruppur &amp; All Over Tamil Nadu
               </h2>
             </div>
             <p className="text-xs sm:text-sm text-[var(--ink-muted)]">
@@ -491,7 +491,7 @@ export default async function HomePage() {
                 {studio.brand.availabilityNotice}
               </p>
               <h2 className="font-display text-3xl sm:text-5xl italic font-normal text-white">
-                Planning a Wedding, Studio Portrait, or Photo Restoration in Tiruppur?
+                Planning a Wedding, Studio Portrait, or Commercial Shoot Across Tamil Nadu?
               </h2>
               <p className="text-white/80 text-sm sm:text-base max-w-2xl">
                 Check your date in 60 seconds or visit us at {studio.brand.address.street}. {studio.brand.responsePromise}

@@ -29,7 +29,7 @@ export function GoogleReviewsWidget({
             </span>
           </div>
           <p className="text-xs text-[var(--ink-muted)]">
-            Avis Studio • Old 60 Feet Rd, Kumar Nagar East, Tiruppur
+            AVIS STUDIO • 60 Feet Road, Kumar Nagar East, Tiruppur 641602
           </p>
         </div>
       </div>

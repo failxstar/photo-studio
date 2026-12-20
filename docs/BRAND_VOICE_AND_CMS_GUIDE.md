@@ -10,7 +10,7 @@
 
 ### Email 1 — Instant Confirmation (Within 1 Minute — automated in `/api/contact`)
 - **Subject:** We received your inquiry — Avis Studio Tiruppur
-- **Goal:** Reassure speed-to-lead ("We reply within 2 hours on weekdays") and give direct phone/WhatsApp access (`+91 95979 73182`).
+- **Goal:** Reassure speed-to-lead ("Open all 7 days — call +91 95979 73182 to confirm your booking") and give direct phone/WhatsApp access (`+91 95979 73182`).
 
 ### Email 2 — 24-Hour Check-In (If consultation not yet booked)
 - **Subject:** Sample full wedding gallery + available slots for [Event Date]

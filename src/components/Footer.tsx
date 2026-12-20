@@ -37,19 +37,19 @@ export function Footer({ studio }: { studio: StudioConfig }) {
   }
 
   return (
-    <footer className="bg-black text-[var(--bg-alabaster)]">
-      {/* 3-Column Editorial Connect Band with vertical hairlines (matches sib-connect) */}
+    <footer className="bg-black text-[var(--bg-alabaster)] font-sans">
+      {/* 3-Column Footer with unified typography (1 display serif for headings + 1 clean body font) */}
       <div className="container-editorial py-16 grid grid-cols-1 md:grid-cols-3 gap-10 md:gap-0 items-start">
         {/* Column 1: Brand & NAP */}
         <div className="md:pr-8 space-y-3 text-center md:text-left">
-          <p className="font-display text-2xl italic text-white">
+          <h2 className="font-display text-2xl sm:text-3xl font-normal text-white">
             {studio.brand.tagline}
-          </p>
-          <p className="font-label text-[10px] uppercase tracking-[0.2em] text-white/70">
-            {studio.brand.legalName} • {studio.brand.yearsInBusiness} Years • {studio.brand.clientsServed} Weddings
+          </h2>
+          <p className="text-xs text-white/75">
+            {studio.brand.legalName} • {studio.brand.yearsInBusiness} Years • {studio.brand.clientsServed} Weddings Across Tamil Nadu
           </p>
           {studio.brand.owner && (
-            <p className="text-xs text-white/80">
+            <p className="text-xs text-white/85">
               Proprietor: {studio.brand.owner} • {studio.brand.websiteDisplay || "www.avisstudio.in"}
             </p>
           )}
@@ -65,30 +65,33 @@ export function Footer({ studio }: { studio: StudioConfig }) {
               {studio.brand.address.street}, {studio.brand.address.city} {studio.brand.address.postalCode}
             </span>
           </p>
-          <p className="text-xs text-white/85 flex items-center justify-center md:justify-start gap-2">
+          <p className="text-xs text-white/80">
+            Open All 7 Days (9:30 AM – 8:30 PM) • Call to confirm
+          </p>
+          <p className="text-xs text-white/90 flex items-center justify-center md:justify-start gap-2">
             <Phone className="h-3.5 w-3.5 shrink-0 text-white/60" aria-hidden="true" />
             <a
               href={studio.brand.phoneHref}
               onClick={() => trackEvent("click_to_call", { location: "footer" })}
-              className="underline decoration-white/30 hover:decoration-white text-white"
+              className="underline decoration-white/35 hover:decoration-white text-white"
             >
               {studio.brand.phoneDisplay}
             </a>
           </p>
         </div>
 
-        {/* Column 2: Connect + Newsletter (with vertical hairlines on desktop) */}
-        <div className="md:px-8 md:border-x md:border-white/25 space-y-4 text-center">
-          <h2 className="font-display text-3xl italic text-white">Connect</h2>
-          <div className="flex flex-wrap justify-center gap-4 font-label text-[10px] uppercase tracking-[0.18em] text-white/80">
-            <Link href="/contact" className="hover:text-white">Inquire</Link>
+        {/* Column 2: Connect + Newsletter */}
+        <div className="md:px-8 md:border-x md:border-white/20 space-y-4 text-center">
+          <h2 className="font-display text-2xl sm:text-3xl font-normal text-white">Connect</h2>
+          <div className="flex flex-wrap justify-center gap-x-4 gap-y-1.5 text-xs text-white/80">
+            <Link href="/contact" className="hover:text-white">Book / Call</Link>
             <Link href="/areas/tiruppur" className="hover:text-white">Tiruppur</Link>
             <Link href="/areas/coimbatore" className="hover:text-white">Coimbatore</Link>
             <Link href="/areas/erode" className="hover:text-white">Erode</Link>
-            <Link href="/areas/pollachi-avinashi" className="hover:text-white">Pollachi</Link>
+            <Link href="/areas/pollachi-avinashi" className="hover:text-white">All Tamil Nadu</Link>
           </div>
 
-          <form onSubmit={handleNewsletter} className="space-y-2 max-w-xs mx-auto pt-2">
+          <form onSubmit={handleNewsletter} className="space-y-2.5 max-w-xs mx-auto pt-1">
             <label htmlFor="footer-newsletter-email" className="sr-only">
               Email address
             </label>
@@ -98,13 +101,13 @@ export function Footer({ studio }: { studio: StudioConfig }) {
               required
               value={email}
               onChange={(e) => setEmail(e.target.value)}
-              placeholder="Join newsletter for seasonal slots"
+              placeholder="Enter email for seasonal slots"
               className="w-full border border-white/30 bg-white/5 px-4 py-2.5 text-xs text-white placeholder:text-white/55 text-center"
             />
             <button
               type="submit"
               disabled={status === "submitting"}
-              className="w-full border border-white/70 py-2.5 font-label text-[10px] uppercase tracking-[0.2em] text-white hover:bg-white hover:text-black transition-colors inline-flex items-center justify-center gap-2 cursor-pointer"
+              className="w-full border border-white/70 py-2.5 text-xs font-medium text-white hover:bg-white hover:text-black transition-colors inline-flex items-center justify-center gap-2 cursor-pointer"
             >
               <Mail className="h-3.5 w-3.5" aria-hidden="true" />
               {status === "submitting" ? "Sending..." : "Subscribe (Double Opt-In)"}
@@ -112,7 +115,7 @@ export function Footer({ studio }: { studio: StudioConfig }) {
             {message && (
               <p
                 role="status"
-                className={`text-[11px] ${
+                className={`text-xs ${
                   status === "error" ? "text-amber-300" : "text-emerald-200"
                 }`}
               >
@@ -122,17 +125,14 @@ export function Footer({ studio }: { studio: StudioConfig }) {
           </form>
         </div>
 
-        {/* Column 3: Read the Journal & Quick Links */}
+        {/* Column 3: Journal & Quick Links */}
         <div className="md:pl-8 space-y-3 text-center md:text-right">
-          <p className="font-label text-[10px] uppercase tracking-[0.2em] text-white/70">
-            Read the
-          </p>
-          <h3 className="font-display text-3xl italic text-white">
+          <h2 className="font-display text-2xl sm:text-3xl font-normal text-white">
             <Link href="/blog" className="hover:underline text-white no-underline">
-              Journal
+              Journal &amp; Links
             </Link>
-          </h3>
-          <ul className="space-y-1.5 text-xs text-white/80">
+          </h2>
+          <ul className="space-y-2 text-xs text-white/80">
             <li><Link href="/services" className="hover:text-white">Weddings, Studio &amp; Commercial</Link></li>
             <li><Link href="/pricing" className="hover:text-white">Wedding Quotations (₹50k–₹1.8L)</Link></li>
             <li><Link href="/portfolio" className="hover:text-white">Portfolio Galleries</Link></li>
@@ -152,23 +152,23 @@ export function Footer({ studio }: { studio: StudioConfig }) {
         </div>
       </div>
 
-      {/* Bottom Bar matching sib-footer */}
-      <div className="border-t border-white/15 py-6">
-        <div className="container-editorial flex flex-col sm:flex-row items-center justify-between gap-3">
-          <p className="font-label text-[10px] uppercase tracking-[0.18em] text-white/70">
-            © {new Date().getFullYear()} {studio.brand.name} Tiruppur
+      {/* Bottom Bar (consistent clean sans font + extra bottom clearance above floating WhatsApp button) */}
+      <div className="border-t border-white/15 pt-6 pb-16">
+        <div className="container-editorial flex flex-col sm:flex-row items-center justify-between gap-3 text-xs text-white/75">
+          <p>
+            © {new Date().getFullYear()} {studio.brand.name} • Tiruppur &amp; All Over Tamil Nadu
           </p>
 
           <button
             type="button"
             onClick={() => window.scrollTo({ top: 0, behavior: "smooth" })}
-            className="inline-flex items-center gap-1.5 font-display text-base italic text-white/90 hover:text-white cursor-pointer"
+            className="inline-flex items-center gap-1.5 text-xs font-medium text-white/90 hover:text-white cursor-pointer"
           >
-            back to top
+            Back to top
             <ArrowUp className="h-3.5 w-3.5" aria-hidden="true" />
           </button>
 
-          <div className="flex items-center gap-4 font-label text-[10px] uppercase tracking-[0.16em] text-white/70">
+          <div className="flex items-center gap-4">
             <a
               href={studio.brand.address.directionsUrl}
               target="_blank"

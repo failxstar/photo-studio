@@ -266,7 +266,7 @@ export function BookingForm({
                   type="text"
                   value={city}
                   onChange={(e) => setCity(e.target.value)}
-                  placeholder="Tiruppur, Coimbatore, Erode..."
+                  placeholder="Tiruppur, Coimbatore, Chennai, Madurai, or anywhere in Tamil Nadu"
                   className="w-full rounded-xl border border-[var(--border-hairline)] bg-[var(--bg-ivory)] px-3.5 py-2.5 text-sm"
                 />
               </div>

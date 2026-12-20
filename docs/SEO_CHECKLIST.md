@@ -5,7 +5,7 @@
 - **Secondary Categories:** `Portrait Studio`, `Video Production Service`, `Photo Restoration Service`, `Commercial Photographer`
 - **Exact NAP (must match website footer & citations):**
   - **Name:** Avis Studio
-  - **Address:** LG Shop, Near Old 60 Feet Rd, near Bishop School, Kumar Nagar East, Tiruppur, Tamil Nadu 641603
+  - **Address:** LG Shop, 60 Feet Road, near Bishop School, Kumar Nagar East, Tiruppur, Tamil Nadu 641602
   - **Phone:** +91 95979 73182
 - **Service Areas:** Tiruppur, Avinashi, Palladam, Coimbatore, Erode, Pollachi, Kangeyam
 - **Weekly Posting Schedule:**

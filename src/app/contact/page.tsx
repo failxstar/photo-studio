@@ -7,7 +7,7 @@ import { BookingForm } from "@/components/BookingForm";
 export const metadata: Metadata = {
   title: "Contact & Check Availability | Avis Studio Tiruppur",
   description:
-    "Check wedding and portrait availability, request a custom photography quote, or visit Avis Studio at Old 60 Feet Rd, Kumar Nagar East, Tiruppur 641603.",
+    "Check wedding and portrait availability across Tamil Nadu, request a custom photography quote, or visit AVIS STUDIO at 60 Feet Road, Kumar Nagar East, Tiruppur 641602. Open all 7 days.",
 };
 
 export default function ContactPage() {
@@ -106,7 +106,7 @@ export default function ContactPage() {
 
             <div className="rounded-2xl border border-[var(--border-hairline)] bg-white overflow-hidden">
               <iframe
-                title="Avis Studio Location on Old 60 Feet Road, Kumar Nagar, Tiruppur"
+                title="Avis Studio Location on 60 Feet Road, Kumar Nagar, Tiruppur"
                 src={`https://maps.google.com/maps?q=${studio.brand.address.mapEmbedQuery}&t=&z=15&ie=UTF8&iwloc=&output=embed`}
                 loading="lazy"
                 className="w-full h-64 border-0"
