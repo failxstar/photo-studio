@@ -91,7 +91,7 @@ export default async function HomePage() {
       {/* 3. Overlapping About Section (matches reference sib-about: dark charcoal frame offset behind portrait + #D4CDC1 warm stone band) */}
       <section className="relative py-12 sm:py-16 md:py-20 overflow-hidden bg-white">
         <div
-          className="hidden lg:block absolute inset-x-0 bottom-0 h-56 bg-[var(--bg-stone)]"
+          className="hidden lg:block absolute inset-x-0 bottom-0 h-24 bg-[var(--bg-stone)]"
           aria-hidden="true"
         />
         <RevealSection className="container-editorial relative z-10 grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center">
@@ -109,12 +109,12 @@ export default async function HomePage() {
                 sizes="(max-width: 1024px) 90vw, 380px"
                 placeholder="blur"
                 blurDataURL={blur}
-                className="object-cover object-top transition-transform duration-700 ease-out group-hover:scale-[1.03]"
+                className="object-cover object-[center_12%] transition-transform duration-700 ease-out group-hover:scale-[1.03]"
               />
             </div>
           </div>
 
-          <div className="lg:col-span-7 space-y-5 lg:pb-8">
+          <div className="lg:col-span-7 space-y-5 lg:pb-16">
             <p className="font-label text-[11px] uppercase tracking-[0.22em] text-[var(--ink-muted)]">
               {studio.brand.legalName} • Led by {studio.brand.owner}
             </p>
@@ -122,9 +122,12 @@ export default async function HomePage() {
               Clear View, Clear Click
             </h2>
             <p className="text-base text-[var(--ink-muted)] leading-relaxed max-w-xl">
-              With {studio.brand.yearsInBusiness} years of experience and over {studio.brand.clientsServed} wedding functions covered across Tiruppur and Tamil Nadu, {studio.brand.name} blends Nikon Z6 II full-frame precision with warm hospitality—delivering wedding films, studio portraits, garment &amp; industrial shoots, and 12×36 HD non-tearable albums.
+              <strong className="font-bold">
+                With {studio.brand.yearsInBusiness} years of experience and over {studio.brand.clientsServed} wedding functions covered across Tiruppur and Tamil Nadu,
+              </strong>{" "}
+              {studio.brand.name} blends Nikon Z6 II full-frame precision with warm hospitality—delivering wedding films, studio portraits, garment &amp; industrial shoots, and 12×36 HD non-tearable albums.
             </p>
-            <div className="flex flex-wrap items-center gap-4 pt-2">
+            <div className="flex flex-wrap items-center justify-center lg:justify-start gap-4 pt-2">
               <Link href="/about" className="btn-editorial-square">
                 More About Us
               </Link>

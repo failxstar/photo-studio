@@ -107,7 +107,7 @@ export default async function ServiceDetailPage({
             sizes="(max-width: 1024px) 100vw, 50vw"
             placeholder="blur"
             blurDataURL={blur}
-            className="object-cover"
+            className="object-cover object-[center_12%]"
           />
         </div>
       </section>

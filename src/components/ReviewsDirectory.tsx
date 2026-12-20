@@ -46,13 +46,13 @@ export function ReviewsDirectory({ reviews }: { reviews: ReviewItem[] }) {
           >
             <div className="space-y-3">
               {rev.photo && (
-                <div className="relative aspect-[16/10] rounded-xl overflow-hidden bg-[var(--bg-sand)]">
+                <div className="relative aspect-square rounded-xl overflow-hidden bg-[var(--bg-sand)]">
                   <Image
                     src={rev.photo}
                     alt={`${rev.reviewer} session highlight`}
                     fill
                     sizes="(max-width: 768px) 100vw, 33vw"
-                    className="object-cover"
+                    className="object-cover object-[center_12%]"
                   />
                 </div>
               )}

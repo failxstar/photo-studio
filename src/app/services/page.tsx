@@ -45,7 +45,7 @@ export default function ServicesIndexPage() {
                   sizes="(max-width: 1024px) 100vw, 40vw"
                   placeholder="blur"
                   blurDataURL={blur}
-                  className="object-cover"
+                  className="object-cover object-[center_12%]"
                 />
               </div>
               <div className="lg:col-span-7 space-y-4">

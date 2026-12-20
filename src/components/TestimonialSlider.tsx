@@ -18,13 +18,13 @@ export function TestimonialSlider({ reviews }: { reviews: ReviewItem[] }) {
     <div className="bg-[var(--bg-alabaster)] rounded-none sm:rounded-2xl px-6 py-10 sm:px-12 sm:py-14">
       <div key={current.id} className="animate-slide-fade grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
         {current.photo && (
-          <div className="lg:col-span-5 relative aspect-[7/6] rounded-[32px] overflow-hidden bg-[var(--bg-stone)]">
+          <div className="lg:col-span-5 relative aspect-[4/5] max-w-md mx-auto w-full rounded-[32px] overflow-hidden bg-[var(--bg-stone)]">
             <Image
               src={current.photo}
               alt={`${current.reviewer} review photo`}
               fill
-              sizes="(max-width: 1024px) 100vw, 460px"
-              className="object-cover object-top"
+              sizes="(max-width: 1024px) 100vw, 448px"
+              className="object-cover object-[center_10%]"
             />
           </div>
         )}

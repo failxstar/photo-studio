@@ -59,16 +59,16 @@ export default function AboutPage() {
           </div>
         </div>
 
-        <div className="lg:col-span-6 relative aspect-[4/3] rounded-2xl overflow-hidden border border-[var(--border-hairline)] bg-[var(--bg-sand)]">
+        <div className="lg:col-span-6 relative aspect-[4/5] max-w-md mx-auto w-full rounded-2xl overflow-hidden border border-[var(--border-hairline)] bg-[var(--bg-sand)]">
           <Image
             src="/images/about-studio.webp"
             alt="Avis Studio lead photographer behind the camera in Tiruppur"
             fill
             priority
-            sizes="(max-width: 1024px) 100vw, 50vw"
+            sizes="(max-width: 1024px) 100vw, 448px"
             placeholder="blur"
             blurDataURL={blur}
-            className="object-cover"
+            className="object-cover object-[center_12%]"
           />
         </div>
       </section>
