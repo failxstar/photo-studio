@@ -33,25 +33,32 @@ export default async function HomePage() {
 
   const featuredSubcategories = [
     {
-      title: "WEDDINGS",
-      subtitle: "Candid & Muhurtham • From ₹45,000",
+      title: "WEDDING & VIDEO",
+      subtitle: "Traditional & Candid • From ₹50,000",
       href: "/services/wedding-photography",
       image: services[0]?.heroImage || "/images/service-wedding.webp",
       alt: services[0]?.heroAlt || "Tiruppur wedding photography",
     },
     {
-      title: "PORTRAITS & BABY",
-      subtitle: "Studio & Family • From ₹4,500",
+      title: "STUDIO & NEWBORN",
+      subtitle: "Portraits, Kids, Maternity & ID",
       href: "/services/portrait-studio-sessions",
       image: "/images/service-portrait-clean.webp",
-      alt: "Fine-art studio child portrait photographed by Avis Studio Tiruppur",
+      alt: "Fine-art studio child portrait photographed by AVIS STUDIO Tiruppur",
     },
     {
-      title: "PHOTO EDITING",
-      subtitle: "Retouching & Restoration • From ₹1,200",
+      title: "COMMERCIAL",
+      subtitle: "Garment, Textile, Product & Factory",
+      href: "/services/commercial-industrial-photography",
+      image: "/images/gallery-portrait-3.webp",
+      alt: "Commercial and corporate photography by AVIS STUDIO Tiruppur",
+    },
+    {
+      title: "ALBUMS & PRINTING",
+      subtitle: "12×36 HD Non-Tearable, Framing & Gifts",
       href: "/services/photo-editing-restoration",
-      image: services[2]?.heroImage || "/images/service-editing.webp",
-      alt: services[2]?.heroAlt || "Photo editing and restoration",
+      image: "/images/service-editing.webp",
+      alt: "Photo printing, framing, and retouching by AVIS STUDIO Tiruppur",
     },
   ];
 
@@ -109,13 +116,13 @@ export default async function HomePage() {
 
           <div className="lg:col-span-7 space-y-5 lg:pb-8">
             <p className="font-label text-[11px] uppercase tracking-[0.22em] text-[var(--ink-muted)]">
-              Avis Studio • Kumar Nagar East, Tiruppur
+              {studio.brand.legalName} • Led by {studio.brand.owner}
             </p>
             <h2 className="font-display text-4xl sm:text-5xl italic font-normal text-[var(--ink)]">
-              Here to capture your joy
+              Clear View, Clear Click
             </h2>
             <p className="text-base text-[var(--ink-muted)] leading-relaxed max-w-xl">
-              Since {studio.brand.establishedYear}, families across Tiruppur, Coimbatore, and Erode have trusted our 60 Feet Road studio for candid weddings, gentle newborn portraits, and meticulous in-house photo editing. We blend warm hospitality with unscripted storytelling so every frame still feels alive decades later.
+              With {studio.brand.yearsInBusiness} years of experience and over {studio.brand.clientsServed} wedding functions covered across Tiruppur and Tamil Nadu, {studio.brand.name} blends Nikon Z6 II full-frame precision with warm hospitality—delivering wedding films, studio portraits, garment &amp; industrial shoots, and 12×36 HD non-tearable albums.
             </p>
             <div className="flex flex-wrap items-center gap-4 pt-2">
               <Link href="/about" className="btn-editorial-square">
@@ -141,31 +148,31 @@ export default async function HomePage() {
             </h2>
           </div>
 
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-4 sm:gap-7">
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-6">
             {featuredSubcategories.map((cat, idx) => (
-              <RevealSection key={cat.title} delayMs={idx * 90} variant="scale">
+              <RevealSection key={cat.title} delayMs={idx * 80} variant="scale">
                 <Link
                   href={cat.href}
-                  className="group relative block aspect-[4/3] sm:aspect-[3/4] md:aspect-[2/3] overflow-hidden bg-[var(--bg-charcoal)] no-underline"
+                  className="group relative block aspect-[4/3] sm:aspect-[3/4] overflow-hidden bg-[var(--bg-charcoal)] no-underline"
                 >
                   <Image
                     src={cat.image}
                     alt={cat.alt}
                     fill
-                    sizes="(max-width: 768px) 100vw, 33vw"
+                    sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 25vw"
                     placeholder="blur"
                     blurDataURL={blur}
                     className="object-cover object-top transition-transform duration-700 group-hover:scale-105 opacity-90"
                   />
                   <div
-                    className="absolute inset-0 bg-gradient-to-t from-black/75 via-black/20 to-black/15 transition-opacity group-hover:opacity-90"
+                    className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/25 to-black/15 transition-opacity group-hover:opacity-90"
                     aria-hidden="true"
                   />
-                  <div className="absolute inset-x-0 bottom-8 px-6 text-center text-white space-y-2">
-                    <h3 className="font-display text-3xl tracking-[0.06em] font-normal text-white">
+                  <div className="absolute inset-x-0 bottom-6 px-4 text-center text-white space-y-1.5">
+                    <h3 className="font-display text-2xl tracking-[0.06em] font-normal text-white">
                       {cat.title}
                     </h3>
-                    <p className="font-label text-[10px] uppercase tracking-[0.18em] text-white/85">
+                    <p className="font-label text-[9px] uppercase tracking-[0.16em] text-white/85">
                       {cat.subtitle}
                     </p>
                   </div>
@@ -174,9 +181,12 @@ export default async function HomePage() {
             ))}
           </div>
 
-          <div className="text-center pt-2">
+          <div className="text-center pt-2 flex flex-wrap justify-center gap-3">
             <Link href="/services" className="btn-editorial-square">
-              View All 4 Services &amp; Baby Shoots
+              Explore All Services
+            </Link>
+            <Link href="/pricing" className="btn-cta">
+              View Wedding Quotations (₹50k – ₹1.8L)
             </Link>
           </div>
         </div>

@@ -6,9 +6,9 @@ import { getStudioConfig } from "@/lib/cms";
 import { getBlurDataUrl } from "@/lib/blur";
 
 export const metadata: Metadata = {
-  title: "About Avis Studio Tiruppur | Story, Studio & Craft Since 2014",
+  title: "About AVIS STUDIO Tiruppur | Dhanapal (Siva) • 11+ Years, 1,000+ Weddings",
   description:
-    "Meet Avis Studio in Kumar Nagar East, Tiruppur. Over 12 years documenting weddings, portraits, baby milestones, and fine photo restoration across Tamil Nadu.",
+    "Meet Dhanapal (Siva) and AVIS Photography & Digital Studio in Tiruppur. 11+ years experience, 1,000+ weddings covered with Nikon Z6 II full-frame cameras.",
 };
 
 export default function AboutPage() {
@@ -18,18 +18,18 @@ export default function AboutPage() {
   const values = [
     {
       icon: Heart,
-      title: "Unrushed Human Presence",
-      body: "Whether it is a 5 AM temple muhurtham or a sleepy 10-day newborn, we match your family's pace—never barking orders or blocking relatives.",
+      title: "Our Vision",
+      body: studio.brand.vision || "To deliver timeless memories through creative photography, professional service and premium-quality products.",
     },
     {
       icon: Camera,
-      title: "True-to-Life Silk & Skin Tones",
-      body: "We calibrate every gallery by hand in our Kumar Nagar digital lab so Kanjeevaram colors and natural skin textures look timeless years from now.",
+      title: "Nikon Z6 II Full-Frame Precision",
+      body: "Equipped with Nikon Z6 II full-frame cameras, professional Nikon lenses, gimbal stabilization, and dedicated studio lighting for crisp results in any venue.",
     },
     {
       icon: ShieldCheck,
-      title: "Dual-Card & Cloud Redundancy",
-      body: "Every camera records to dual cards simultaneously, backed up onto mirrored studio drives the very evening of your celebration.",
+      title: "11+ Years & 1,000+ Weddings",
+      body: "Led by Dhanapal (Siva), AVIS Photography & Digital Studio pairs personalized customer service with in-house photo/video editing and 12×36 HD non-tearable album craft.",
     },
   ];
 
@@ -38,16 +38,16 @@ export default function AboutPage() {
       <section className="container-editorial grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
         <div className="lg:col-span-6 space-y-5">
           <p className="text-xs font-semibold uppercase tracking-wider text-[var(--primary)]">
-            Established {studio.brand.establishedYear} • Kumar Nagar East, Tiruppur
+            {studio.brand.legalName} • Led by {studio.brand.owner}
           </p>
           <h1 className="font-display text-4xl sm:text-5xl font-semibold text-[var(--ink)]">
-            Twelve Years of Quietly Preserving Tiruppur’s Milestones
+            Clear View, Clear Click — 11+ Years &amp; 1,000+ Weddings in Tiruppur
           </h1>
           <p className="text-base text-[var(--ink-muted)] leading-relaxed">
-            Founded in Tiruppur in {studio.brand.establishedYear}, Avis Studio began with a simple belief: wedding and family photographs should feel like the day actually felt—warm, unhurried, and true to your people.
+            AVIS STUDIO is a professional photography and digital studio based in Tiruppur, Tamil Nadu, with 11 years of experience in photography and videography.
           </p>
           <p className="text-base text-[var(--ink-muted)] leading-relaxed">
-            From our studio on Old 60 Feet Road near Bishop School, we pair candid storytelling with an in-house retouching and framing lab, serving over {studio.brand.clientsServed} families across Tiruppur, Coimbatore, Erode, and Pollachi.
+            Led by <strong>{studio.brand.owner}</strong>, we have covered more than {studio.brand.clientsServed} wedding functions and continue to deliver wedding, candid, studio portrait, commercial &amp; garment photography, and HD non-tearable album production with personalized service.
           </p>
           <div className="flex flex-wrap gap-3 pt-2">
             <Link href="/contact" className="btn-cta">
@@ -102,15 +102,14 @@ export default function AboutPage() {
           <div className="flex items-center gap-2 text-[var(--primary)]">
             <Award className="h-5 w-5" aria-hidden="true" />
             <h2 className="font-display text-2xl font-semibold text-[var(--ink)]">
-              Credentials & Featured Recognition
+              Equipment &amp; Technology
             </h2>
           </div>
           <ul className="space-y-2.5 text-sm text-[var(--ink-muted)]">
-            {studio.credentials.map((c) => (
-              <li key={c}>• {c}</li>
+            {(studio.equipment || studio.credentials).map((item) => (
+              <li key={item}>• {item}</li>
             ))}
-            <li>• Rated {studio.brand.googleRating}★ across {studio.brand.googleReviewCount}+ local client reviews</li>
-            <li>• Consistently listed among top-rated wedding & portrait studios in Tiruppur</li>
+            <li>• Rated {studio.brand.googleRating}★ across {studio.brand.googleReviewCount}+ local reviews</li>
           </ul>
         </div>
 

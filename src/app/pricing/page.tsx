@@ -36,7 +36,7 @@ export default function PricingPage() {
         </p>
       </header>
 
-      <section className="container-editorial grid grid-cols-1 lg:grid-cols-3 gap-7 items-stretch">
+      <section className="container-editorial grid grid-cols-1 md:grid-cols-2 xl:grid-cols-4 gap-6 items-stretch">
         {pricing.packages.map((pkg) => (
           <PricingCard key={pkg.id} pkg={pkg} />
         ))}

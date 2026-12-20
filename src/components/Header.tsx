@@ -9,9 +9,9 @@ import { trackEvent } from "@/lib/analytics";
 
 const LEFT_LINKS = [
   { href: "/services/wedding-photography", label: "Weddings" },
-  { href: "/services/portrait-studio-sessions", label: "Portraits" },
-  { href: "/services/photo-editing-restoration", label: "Editing" },
-  { href: "/pricing", label: "Investment" },
+  { href: "/services/portrait-studio-sessions", label: "Studio" },
+  { href: "/services/commercial-industrial-photography", label: "Commercial" },
+  { href: "/pricing", label: "Packages" },
 ];
 
 const RIGHT_LINKS = [
@@ -100,7 +100,7 @@ export function Header({ studio }: { studio: StudioConfig }) {
               overDarkHero ? "text-white/75" : "text-[var(--ink-muted)]"
             }`}
           >
-            Tiruppur • est. {studio.brand.establishedYear}
+            Tiruppur • {studio.brand.tagline}
           </span>
         </Link>
 

@@ -1,206 +1,265 @@
 [
   {
     "slug": "wedding-photography",
-    "title": "Wedding & Candid Photography",
-    "shortTitle": "Weddings & Candid",
-    "seoTitle": "Wedding & Candid Photography in Tiruppur | Avis Studio",
-    "seoDescription": "Candid wedding photography, traditional coverage, and 4K wedding films in Tiruppur, Kumar Nagar, Coimbatore & Erode. Rated 4.9★ since 2014.",
-    "primaryKeyword": "wedding photography in Tiruppur",
-    "startingPrice": "₹45,000",
+    "title": "Wedding Photography & Videography",
+    "shortTitle": "Wedding & Video",
+    "seoTitle": "Wedding Photography & Videography in Tiruppur | AVIS STUDIO",
+    "seoDescription": "Traditional & candid wedding photography, candid videography, highlight & full wedding videos, engagements, and receptions in Tiruppur. Packages from ₹50,000.",
+    "primaryKeyword": "wedding photography and videography in Tiruppur",
+    "startingPrice": "₹50,000",
     "heroImage": "/images/service-wedding.webp",
-    "heroAlt": "Traditional South Indian bride portrait photographed by Avis Studio Tiruppur",
-    "summary": "Unscripted emotions, crisp muhurtham rituals, and true-to-life silk & gold color grading across Tiruppur and Kongu Nadu.",
-    "whoItsFor": "Couples planning intimate temple weddings, multi-day Kongu or traditional ceremonies, and grand mandapam receptions who want authentic storytelling without awkward posing.",
+    "heroAlt": "Traditional South Indian bride portrait photographed by AVIS STUDIO Tiruppur",
+    "summary": "Traditional & candid wedding photography, cinematic videography, highlight & teaser films, engagement, and reception coverage.",
+    "whoItsFor": "Couples and families celebrating engagements, muhurthams, receptions, pre-wedding, and post-wedding shoots across Tiruppur and Tamil Nadu.",
     "whatsIncluded": [
-      "Pre-wedding timeline & lighting consultation at our Kumar Nagar studio",
-      "Lead candid photographer + traditional photographer + 4K cinematographer options",
-      "Same-week 30-image sneak peek ready for WhatsApp & Instagram",
-      "Color-calibrated private online gallery with print-ready high-resolution files",
-      "Hand-crafted Italian lay-flat wedding album with archival matte pages"
+      "Traditional Wedding Photography & Traditional Videography",
+      "Candid Wedding Photography & Candid Videography",
+      "Wedding Highlight Videos (3–5 min), Teasers (30s–1m) & Full Wedding Videos",
+      "Engagement Photography & Reception Photography",
+      "Pre-Wedding & Post-Wedding Cinematic Photo & Video Shoots",
+      "12 × 36 in HD Non-Tearable Premium Wedding Albums (50 to 120 sheets)"
     ],
     "process": [
-      { "title": "Timeline & Mandapam Walk-Through", "detail": "We coordinate with your family, makeup artist, and decorator so golden-hour couple portraits never feel rushed." },
-      { "title": "Discreet Ceremony Coverage", "detail": "Dual-camera redundancy and fast prime lenses capture low-light temple and mandapam rituals without harsh flash." },
-      { "title": "Editorial Curation & Album Design", "detail": "Every selected frame receives individual skin-tone and color balancing before album printing." }
+      { "title": "Choose Your Quotation Tier", "detail": "Compare our ₹50k, ₹80k, ₹1.2L, and ₹1.8L packages at our Kumar Nagar studio or over WhatsApp (+91 95979 73182)." },
+      { "title": "Nikon Z6 II & Gimbal Coverage", "detail": "Full-frame Nikon Z6 II cameras, Nikon prime/zoom lenses, and stabilized gimbals capture every ritual smoothly." },
+      { "title": "In-House Editing & HD Albums", "detail": "Teasers, highlight songs, full function videos, calendars, framed portraits, and 12×36 HD albums delivered on schedule." }
     ],
     "localExamples": [
-      "Morning muhurtham & evening reception at Velan Hotel Greenfields, Tiruppur",
-      "Intimate family ceremony near Avinashi Temple & outdoor couple session",
-      "Two-day celebration across Kumar Nagar & Palladam Road mandapams"
+      "Full traditional + candid wedding coverage in Tiruppur & Avinashi",
+      "Multi-crew engagement, muhurtham & reception films in Coimbatore & Erode",
+      "Pre-wedding & post-wedding cinematic shoots in Pollachi & Ooty"
     ],
     "faqs": [
       {
-        "question": "What is the starting price for wedding photography in Tiruppur?",
-        "answer": "Single-day wedding photography packages start at ₹45,000, while full multi-event candid + cinematic film collections start at ₹85,000."
+        "question": "What are your wedding package prices?",
+        "answer": "Packages start at ₹50,000 (Traditional Photo & Video + 50-sheet HD album), ₹80,000, ₹1,20,000 (Most Popular), and ₹1,80,000 (Grand Signature with Pre & Post-Wedding Photo & Video and 120-sheet 3 albums)."
       },
       {
-        "question": "How do you handle bright mandapam lights and mixed LED stage lighting?",
-        "answer": "We shoot RAW on full-frame sensors and custom color-correct every frame in-house so Kanjeevaram silk colors and natural skin tones stay accurate."
+        "question": "Do you cover both engagement and reception functions?",
+        "answer": "Yes—our teams cover Engagement Photography, Muhurtham, Reception Photography, Pre-Wedding, and Post-Wedding shoots."
       },
       {
-        "question": "Do we get raw/unedited photos as well?",
-        "answer": "All delivered images are professionally culled and color-graded in high resolution. Unedited archival backups can also be provided on a hard drive upon request."
+        "question": "What cameras do you use for weddings?",
+        "answer": "We shoot on Nikon Z6 II professional full-frame cameras with Nikon lenses and professional gimbal stabilization."
       },
       {
-        "question": "Can we customize hours for engagement + muhurtham + reception?",
-        "answer": "Yes. Every wedding quote is tailored to your exact ritual schedule, venue count, and album preferences."
+        "question": "Are photo frames and calendars included?",
+        "answer": "Yes! Our ₹80,000, ₹1,20,000, and ₹1,80,000 packages include 2 personalized calendars and 2 premium-quality photo frames."
       },
       {
-        "question": "What happens if our wedding date shifts?",
-        "answer": "Your booking retainer transfers freely to your revised date subject to studio availability."
+        "question": "How many weddings has AVIS STUDIO covered?",
+        "answer": "With 11+ years of experience in Tiruppur, AVIS STUDIO has covered more than 1,000 wedding functions."
       }
     ]
   },
   {
     "slug": "portrait-studio-sessions",
-    "title": "Portrait & Family Studio Sessions",
-    "shortTitle": "Portraits & Family",
-    "seoTitle": "Portrait Photography Studio in Tiruppur | Avis Studio 60 Feet Rd",
-    "seoDescription": "Studio portraits, couple portraits, graduation, and executive headshots at Avis Studio, Kumar Nagar East, Tiruppur.",
-    "primaryKeyword": "portrait photographer in Tiruppur",
-    "startingPrice": "₹4,500",
+    "title": "Studio Photography",
+    "shortTitle": "Studio & Portraits",
+    "seoTitle": "Studio, Family, Kids, Newborn & Passport Photography in Tiruppur | AVIS STUDIO",
+    "seoDescription": "Individual portraits, family photography, kids, newborn, maternity, and instant passport & ID photos at AVIS STUDIO Tiruppur.",
+    "primaryKeyword": "portrait and newborn studio in Tiruppur",
+    "startingPrice": "In-Studio Quote",
     "heroImage": "/images/service-portrait-clean.webp",
-    "heroAlt": "Editorial portrait photographed by Avis Studio Tiruppur",
-    "summary": "Guided, comfortable portrait sessions at our Kumar Nagar studio or scenic outdoor spots around Tiruppur.",
-    "whoItsFor": "Families celebrating milestones, professionals needing confident headshots, couples wanting timeless pre-wedding portraits, and students marking graduations.",
+    "heroAlt": "Fine-art studio child portrait photographed by AVIS STUDIO Tiruppur",
+    "summary": "Individual portraits, multi-generation family sessions, kids, newborn, maternity, and crisp passport & ID photos under controlled studio lighting.",
+    "whoItsFor": "Individuals, expectant mothers, new parents, kids, and families visiting our Kumar Nagar studio on 60 Feet Road.",
     "whatsIncluded": [
-      "45- to 90-minute guided session with gentle posing direction",
-      "Controlled studio lighting backdrops in our 60 Feet Rd studio",
-      "15 to 30 retouched high-resolution digital portraits",
-      "Optional museum-grade wall framing & gift prints"
+      "Individual Portrait Photography",
+      "Family Photography",
+      "Kids Photography & Milestone Themes",
+      "Newborn Photography (gentle studio setup)",
+      "Maternity Photography",
+      "Passport & ID Photos (instant studio prints)"
     ],
     "process": [
-      { "title": "Wardrobe & Mood Guidance", "detail": "Quick WhatsApp guide on colors and textures that photograph beautifully against our studio backdrops." },
-      { "title": "Relaxed Studio Shoot", "detail": "Our studio near Bishop School is climate-controlled, private, and welcoming for elders and kids alike." },
-      { "title": "Natural Skin Retouching", "detail": "Clean blemish and flyaway cleanup without artificial plastic skin textures." }
+      { "title": "Studio Lighting Setup", "detail": "Dedicated studio lighting equipment and clean backdrops for flattering skin tones." },
+      { "title": "Guided Posing", "detail": "Comfortable direction for kids, elders, and individuals—never rushed." },
+      { "title": "Retouching & Prints", "detail": "Digital delivery plus optional framing, lamination, and large wall prints." }
     ],
     "localExamples": [
-      "Multi-generation family portrait session at our Kumar Nagar East studio",
-      "Golden-hour engagement portraits near Noyyal & Pollachi coconut groves",
-      "Founder & textile exporter headshots for Tiruppur brand profiles"
+      "Fine-art kids & birthday studio portraits at 60 Feet Road, Tiruppur",
+      "Multi-generation family portraits with framing & lamination",
+      "Same-day passport, visa & ID photos in Kumar Nagar East"
     ],
     "faqs": [
       {
-        "question": "Where is your portrait studio located in Tiruppur?",
-        "answer": "We are at LG Shop, Old 60 Feet Road, near Bishop School and LG Showroom in Kumar Nagar East, Tiruppur 641603."
+        "question": "Do you take instant passport and visa ID photos?",
+        "answer": "Yes! Walk into our Kumar Nagar studio Monday through Saturday for fast, standard-compliant passport & ID photos."
       },
       {
-        "question": "How many outfit changes are allowed during a portrait shoot?",
-        "answer": "Standard sessions include 2 outfit changes; extended family or pre-wedding sessions allow up to 3."
+        "question": "Do you photograph newborns, kids, and maternity sessions?",
+        "answer": "Yes—we offer dedicated Newborn, Kids, Maternity, Baby Shower, and Family photography in-studio and on location."
       },
       {
-        "question": "Do you provide framed prints?",
-        "answer": "Yes, we offer custom wooden, gallery-wrap canvas, and acrylic digital photo framing directly at our studio."
+        "question": "What studio lighting do you use?",
+        "answer": "Our studio is equipped with soft diffused professional studio lighting equipment tailored for portraits and kids."
       },
       {
-        "question": "Can we bring elderly grandparents or pets?",
-        "answer": "Yes, our ground/lower-ground access studio comfortably accommodates multi-generation families."
+        "question": "Can we order framed prints directly after our shoot?",
+        "answer": "Yes, we handle photo framing, lamination, large frames, and customized gifts in-house."
       },
       {
-        "question": "How soon are studio portraits ready?",
-        "answer": "Online proofing opens within 48 hours and final retouched files are delivered within 5 business days."
+        "question": "Where is the studio located?",
+        "answer": "Old 60 Feet Rd, near Bishop School, Kumar Nagar East, Tiruppur, Tamil Nadu 641603."
+      }
+    ]
+  },
+  {
+    "slug": "commercial-industrial-photography",
+    "title": "Commercial & Industrial Photography",
+    "shortTitle": "Commercial & Garment",
+    "seoTitle": "Garment, Textile, Product & Industrial Photography in Tiruppur | AVIS STUDIO",
+    "seoDescription": "Professional garment, textile, product, showroom, factory, corporate event, and branding photography in Tiruppur by AVIS STUDIO.",
+    "primaryKeyword": "garment and industrial photography in Tiruppur",
+    "startingPrice": "Custom Quote",
+    "heroImage": "/images/gallery-portrait-3.webp",
+    "heroAlt": "Corporate and commercial studio photography by AVIS STUDIO Tiruppur",
+    "summary": "Product, garment, textile, showroom, factory, corporate events, and branding photography tailored for Tiruppur businesses and exporters.",
+    "whoItsFor": "Tiruppur apparel manufacturers, textile exporters, retail showrooms, factories, and corporate teams needing sharp visual branding.",
+    "whatsIncluded": [
+      "Garment Photography & Textile Photography",
+      "Product Photography (e-commerce & catalog ready)",
+      "Showroom Photography",
+      "Industrial & Factory Photography",
+      "Corporate Events Photography",
+      "Branding & Advertising Photography"
+    ],
+    "process": [
+      { "title": "Brief & Color Accuracy Check", "detail": "We align lighting so knitwear, fabric weaves, and brand colors stay true." },
+      { "title": "On-Site or Studio Shoot", "detail": "Nikon Z6 II full-frame capture at your factory, showroom, or our studio." },
+      { "title": "Commercial Retouching", "detail": "Clean background prep, color calibration, and high-resolution delivery for print and web." }
+    ],
+    "localExamples": [
+      "Knitwear & garment catalog photography for Tiruppur exporters",
+      "Industrial facility & machinery documentation across Avinashi & Perundurai",
+      "Showroom launch & corporate event coverage in Tiruppur & Coimbatore"
+    ],
+    "faqs": [
+      {
+        "question": "Do you shoot garment and textile products in Tiruppur?",
+        "answer": "Yes! Garment, textile, and product photography are core commercial services at AVIS STUDIO."
+      },
+      {
+        "question": "Can you visit our factory or showroom on-site?",
+        "answer": "Yes, our team brings portable studio lighting equipment and gimbals to your factory, showroom, or corporate venue."
+      },
+      {
+        "question": "Do you cover corporate events and branding campaigns?",
+        "answer": "Yes—we cover annual events, showroom openings, executive portraits, and advertising campaigns."
+      },
+      {
+        "question": "How are commercial images edited and delivered?",
+        "answer": "Images are color-calibrated on our professional editing systems and delivered in print-ready and web-optimized formats."
+      },
+      {
+        "question": "How do we book a commercial shoot?",
+        "answer": "Call or WhatsApp +91 95979 73182 or send your requirements via our Contact page for a tailored quote."
       }
     ]
   },
   {
     "slug": "photo-editing-restoration",
-    "title": "High-Quality Photo Editing & Restoration",
-    "shortTitle": "Photo Editing & Framing",
-    "seoTitle": "Photo Editing, Retouching & Restoration in Tiruppur | Avis Studio",
-    "seoDescription": "High-end portrait retouching, old family photo restoration, color grading, and custom photo framing in Tiruppur.",
-    "primaryKeyword": "photo editing studio in Tiruppur",
-    "startingPrice": "₹1,200",
+    "title": "Photo Printing, Framing & Album Services",
+    "shortTitle": "Albums & Printing",
+    "seoTitle": "HD Wedding Albums, Photo Framing, Lamination & Calendars in Tiruppur | AVIS STUDIO",
+    "seoDescription": "Premium 12x36 HD non-tearable wedding albums, photo framing, lamination, large frames, calendar printing, customized photo gifts & retouching in Tiruppur.",
+    "primaryKeyword": "wedding albums and photo framing in Tiruppur",
+    "startingPrice": "In-Studio Quote",
     "heroImage": "/images/service-editing.webp",
-    "heroAlt": "Monochrome editorial portrait retouched by Avis Studio Tiruppur",
-    "summary": "Precision color grading, natural portrait retouching, old print restoration, and custom digital photo framing.",
-    "whoItsFor": "Families restoring treasured damaged photographs, couples wanting raw wedding images color-graded properly, and apparel/product brands in Tiruppur needing crisp editorial imagery.",
+    "heroAlt": "Monochrome editorial portrait retouched and printed by AVIS STUDIO Tiruppur",
+    "summary": "Premium 12×36 HD non-tearable wedding albums, photo framing, lamination, large wall frames, calendar printing, customized photo gifts, and retouching.",
+    "whoItsFor": "Wedding couples, families preserving old portraits, and businesses ordering customized calendars, frames, and photo gifts.",
     "whatsIncluded": [
-      "Scratch, tear, and fade restoration for vintage family prints",
-      "Frequency-separation skin retouching that preserves real texture",
-      "Custom wedding album layout & color correction for RAW sets",
-      "High-DPI print preparation & custom lamination or framing"
+      "Premium Wedding Albums & HD Non-Tearable Albums (12 × 36 in)",
+      "Photo Framing & Large Photo Frames",
+      "Photo Lamination & Old Print Restoration",
+      "Calendar Printing (Personalized & Corporate)",
+      "Customized Photo Gifts",
+      "Professional Photo & Video Editing Systems"
     ],
     "process": [
-      { "title": "High-Resolution Drum/Flatbed Scan", "detail": "Bring physical prints to our Kumar Nagar studio or send RAW files via cloud link." },
-      { "title": "Pixel-Level Craftsmanship", "detail": "Manual reconstruction, color harmony, and natural contrast tuning—never one-click filters." },
-      { "title": "Proof Approval & Archival Print", "detail": "Review a side-by-side before/after proof before we print or deliver your master files." }
+      { "title": "Bring Prints or Digital Files", "detail": "Visit our Kumar Nagar studio or share your image selection online." },
+      { "title": "Custom Layout & Retouching", "detail": "Skin-tone balancing, print restoration, and clean editorial album spreads." },
+      { "title": "HD Printing & Framing", "detail": "Printed on non-tearable HD stock and finished with durable lamination or frames." }
     ],
     "localExamples": [
-      "1970s black-and-white grandparent wedding portrait restored & framed for an anniversary gift",
-      "Color-matching 600 raw ceremony photos for a Tiruppur family",
-      "Lookbook retouching for Tiruppur knitwear and boutique clothing labels"
+      "12×36 inch 50-to-120 sheet HD non-tearable wedding albums",
+      "Custom personalized calendars & large family wall frames",
+      "Damaged vintage photo restoration & lamination in Tiruppur"
     ],
     "faqs": [
       {
-        "question": "Can you restore torn, faded, or water-damaged old photographs?",
-        "answer": "Yes. Bring the physical print to our 60 Feet Road studio—we scan it safely without harming the original and restore missing details digitally."
+        "question": "What makes your HD non-tearable albums special?",
+        "answer": "Our 12 × 36 inch HD non-tearable albums resist moisture, creases, and fading so wedding memories last for generations."
       },
       {
-        "question": "Do you edit photos shot by another photographer or on a phone?",
-        "answer": "Yes! We regularly color-grade and retouch travel photos, phone portraits, and external wedding sets."
+        "question": "Do you make customized photo gifts and calendars?",
+        "answer": "Yes—we design and print personalized calendars, customized photo gifts, and large wall photo frames."
       },
       {
-        "question": "Can you edit apparel or product photos for Tiruppur garment brands?",
-        "answer": "Yes, we support catalog cleanup, background consistency, and color-accurate knitwear retouching."
+        "question": "Can you edit and design albums for photos we already have?",
+        "answer": "Yes! Bring your wedding or family digital files to our Kumar Nagar studio for editing, album designing, and HD printing."
       },
       {
-        "question": "How do you price photo editing?",
-        "answer": "Single portrait retouching or restoration starts at ₹1,200; bulk event color grading and album design are quoted per batch."
+        "question": "Do you offer photo lamination and large wall frames?",
+        "answer": "Yes, we offer custom wooden, laminated, and large-format photo framing in-house."
       },
       {
-        "question": "Will the retouched faces look airbrushed or fake?",
-        "answer": "Never. We retain natural pores, hair strands, and fabric weave while removing distractions and balancing light."
+        "question": "What is the turnaround time for albums and frames?",
+        "answer": "Frames and gifts are typically ready within a few days, and wedding albums within 2–3 weeks of final sheet approval."
       }
     ]
   },
   {
     "slug": "baby-maternity-shoots",
-    "title": "Newborn, Baby & Maternity Shoots",
+    "title": "Newborn, Baby Shower & Maternity Shoots",
     "shortTitle": "Baby & Maternity",
-    "seoTitle": "Newborn, Baby & Maternity Photography in Tiruppur | Avis Studio",
-    "seoDescription": "Gentle newborn photography, baby milestone themes, and maternity portraits in Tiruppur by Avis Studio.",
-    "primaryKeyword": "baby photography in Tiruppur",
-    "startingPrice": "₹6,500",
+    "seoTitle": "Newborn, Baby Shower & Maternity Photography in Tiruppur | AVIS STUDIO",
+    "seoDescription": "Newborn photography, baby showers, puberty ceremonies, kids shoots, and maternity portraits in Tiruppur by AVIS STUDIO.",
+    "primaryKeyword": "newborn and maternity photography in Tiruppur",
+    "startingPrice": "Custom Quote",
     "heroImage": "/images/service-baby.webp",
-    "heroAlt": "Baby shower and maternity celebration photographed by Avis Studio Tiruppur",
-    "summary": "Calm, baby-led newborn sessions, joyful 1st-birthday cake smashes, and warm maternity portraits.",
-    "whoItsFor": "Expecting parents in Tiruppur & Avinashi, new parents capturing the first 14 days, and families celebrating 6-month sitter or 1st birthday milestones.",
+    "heroAlt": "Creative kids and newborn fine-art portrait photographed by AVIS STUDIO Tiruppur",
+    "summary": "Calm newborn sessions, joyful baby showers, puberty ceremonies, kids portraits, and glowing maternity shoots.",
+    "whoItsFor": "Expecting parents, new families capturing early newborn days, and families celebrating baby showers and puberty ceremonies in Tiruppur.",
     "whatsIncluded": [
-      "Sanitized wraps, wooden props, and soft natural-tone backdrops",
-      "Unhurried feeding & cuddle breaks—sessions follow your baby's comfort",
-      "Parent and sibling portraits included at no extra charge",
-      "20+ carefully retouched digital keepsakes + optional milestone frame"
+      "Newborn & Kids Studio Photography",
+      "Maternity Photography (Studio & Outdoor)",
+      "Baby Shower Function Coverage",
+      "Puberty Ceremony Photo & Video Coverage",
+      "Custom Framed Nursery Prints & Personalized Calendars"
     ],
     "process": [
-      { "title": "Comfort-First Scheduling", "detail": "We schedule during your baby's happiest morning or nap-fresh window." },
-      { "title": "Gentle Posing & Lighting", "detail": "Soft diffused studio strobes (zero harsh direct flash) keep babies calm and safe." },
-      { "title": "Keepsake Gallery & Prints", "detail": "Select favorites online for framed nursery prints or first-year photobooks." }
+      { "title": "Comfort-First Scheduling", "detail": "Unhurried morning or studio windows matched to your baby's schedule." },
+      { "title": "Soft Studio Lighting", "detail": "Diffused studio lighting keeps newborns and kids comfortable." },
+      { "title": "Albums & Nursery Frames", "detail": "HD non-tearable photobooks and laminated wall frames crafted in-house." }
     ],
     "localExamples": [
-      "10-day newborn session with traditional silk & linen wraps in Tiruppur",
-      "Outdoor maternity golden-hour shoot near Avinashi",
-      "1st birthday family milestone & smash portrait in our studio"
+      "Fine-art baby & Krishna-theme studio portraits in Tiruppur",
+      "Traditional baby shower & puberty ceremony coverage across Kumar Nagar & Avinashi",
+      "Outdoor maternity golden-hour shoots near Pollachi"
     ],
     "faqs": [
       {
-        "question": "When is the best age for a newborn photoshoot?",
-        "answer": "Days 7 to 21 are ideal for sleepy curled poses, though we photograph babies happily at every age."
+        "question": "Do you cover puberty ceremonies and baby showers?",
+        "answer": "Yes—we provide both traditional and candid photo + video coverage for baby showers and puberty ceremonies."
       },
       {
-        "question": "Are props and baby wraps cleaned between shoots?",
-        "answer": "Yes—every blanket, wrap, and outfit is washed and sanitized before each session."
+        "question": "When is best for newborn photography?",
+        "answer": "Days 7 to 21 are ideal for curled newborn portraits, and we happily photograph babies and kids of all ages."
       },
       {
-        "question": "Can parents and older siblings join the shoot?",
-        "answer": "Always! Family frames with parents and siblings are included in every baby and maternity package."
+        "question": "Are parents and siblings included in the session?",
+        "answer": "Yes, family portraits with parents and siblings are always included."
       },
       {
-        "question": "What if my baby gets fussy during the session?",
-        "answer": "We never rush. There is plenty of buffer time for feeding, soothing, and diaper breaks."
+        "question": "Do you have studio themes and props for kids?",
+        "answer": "Yes, we offer curated fine-art studio themes, lighting setups, and custom backdrops."
       },
       {
-        "question": "When should we book a maternity shoot?",
-        "answer": "Between weeks 28 and 34 of pregnancy is usually the most comfortable time for glowing portraits."
+        "question": "How do we book a session?",
+        "answer": "Call or WhatsApp +91 95979 73182 or submit your preferred date on our Contact page."
       }
     ]
   }

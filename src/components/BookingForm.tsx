@@ -14,18 +14,20 @@ import {
 import { trackEvent } from "@/lib/analytics";
 
 const EVENT_TYPES = [
-  "Wedding & Candid Photography",
-  "Engagement / Pre-Wedding Shoot",
-  "Portrait / Family Studio Session",
-  "Newborn / Baby & Maternity",
-  "Photo Editing / Print Restoration",
+  "Wedding Photography & Videography",
+  "Engagement / Reception / Pre & Post-Wedding",
+  "Puberty Ceremony / Baby Shower",
+  "Studio, Kids, Newborn & Maternity",
+  "Commercial, Garment, Textile & Industrial",
+  "HD Albums, Photo Framing & Customized Gifts",
 ];
 
 const BUDGET_RANGES = [
-  "Under ₹15,000 (Portrait / Editing)",
-  "₹40,000 – ₹60,000 (Essential Wedding)",
-  "₹75,000 – ₹1,05,000 (Signature Wedding)",
-  "₹1,20,000+ (Multi-Day Cinema & Drone)",
+  "₹50,000 — Essential Wedding (Traditional + 50-Sheet Album)",
+  "₹80,000 — Wedding + Candid (2 Albums + Post-Wedding)",
+  "₹1,20,000 — Premium Wedding (Most Popular • 80-Sheet + Teaser)",
+  "₹1,80,000 — Grand Signature (Dual Crew + Pre & Post + 120-Sheet)",
+  "Studio Portrait / Commercial / Printing Quote",
 ];
 
 function getCalendarDays(year: number, monthIndex: number) {

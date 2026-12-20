@@ -43,11 +43,16 @@ export function Footer({ studio }: { studio: StudioConfig }) {
         {/* Column 1: Brand & NAP */}
         <div className="md:pr-8 space-y-3 text-center md:text-left">
           <p className="font-display text-2xl italic text-white">
-            Capturing Your Joy
+            {studio.brand.tagline}
           </p>
           <p className="font-label text-[10px] uppercase tracking-[0.2em] text-white/70">
-            Est. {studio.brand.establishedYear} • Tiruppur, Tamil Nadu &amp; Beyond
+            {studio.brand.legalName} • {studio.brand.yearsInBusiness} Years • {studio.brand.clientsServed} Weddings
           </p>
+          {studio.brand.owner && (
+            <p className="text-xs text-white/80">
+              Proprietor: {studio.brand.owner} • {studio.brand.websiteDisplay || "www.avisstudio.in"}
+            </p>
+          )}
           <div className="flex items-center justify-center md:justify-start gap-2 text-xs text-amber-300 pt-1">
             <Star className="h-3.5 w-3.5 fill-amber-300" aria-hidden="true" />
             <span>
@@ -128,8 +133,8 @@ export function Footer({ studio }: { studio: StudioConfig }) {
             </Link>
           </h3>
           <ul className="space-y-1.5 text-xs text-white/80">
-            <li><Link href="/services" className="hover:text-white">Services &amp; Retouching</Link></li>
-            <li><Link href="/pricing" className="hover:text-white">Packages &amp; Investment</Link></li>
+            <li><Link href="/services" className="hover:text-white">Weddings, Studio &amp; Commercial</Link></li>
+            <li><Link href="/pricing" className="hover:text-white">Wedding Quotations (₹50k–₹1.8L)</Link></li>
             <li><Link href="/portfolio" className="hover:text-white">Portfolio Galleries</Link></li>
             <li><Link href="/portal" className="hover:text-white">Client Gallery Portal</Link></li>
             <li>

@@ -10,7 +10,10 @@ export interface StudioConfig {
   brand: {
     name: string;
     legalName: string;
+    owner?: string;
     tagline: string;
+    vision?: string;
+    websiteDisplay?: string;
     establishedYear: number;
     yearsInBusiness: string;
     clientsServed: string;
@@ -50,6 +53,7 @@ export interface StudioConfig {
     fallbackAlt: string;
   };
   trustBar: { label: string; value: string }[];
+  equipment?: string[];
   howItWorks: { step: string; title: string; description: string }[];
   beforeAfter: {
     title: string;

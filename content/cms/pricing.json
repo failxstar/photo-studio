@@ -1,83 +1,102 @@
 {
   "currency": "INR",
-  "urgencyNote": "Now booking 2026–2027 Muhurtham dates • Limited weekend slots remaining",
+  "urgencyNote": "Official AVIS STUDIO Wedding Quotations • 11+ Years • 1,000+ Weddings Covered",
   "packages": [
     {
-      "id": "essential-story",
-      "name": "Essential Story",
-      "subtitle": "Intimate weddings, engagements & milestone ceremonies",
-      "price": "₹45,000",
-      "priceNote": "Starting price • Single-day coverage",
-      "hours": "Up to 8 Hours",
+      "id": "classic-50k",
+      "name": "Essential Wedding",
+      "subtitle": "Complete traditional coverage & 50-sheet HD album",
+      "price": "₹50,000",
+      "priceNote": "Total Package Cost",
+      "hours": "Full Wedding Coverage",
       "popular": false,
       "deliverables": [
-        "1 Candid Photographer + 1 Traditional Photographer",
-        "350+ individually color-graded high-res images",
-        "7-day 25-photo sneak peek delivery",
-        "Private password-protected online gallery",
-        "1 Custom 30-sheet lay-flat album"
+        "Traditional Photographer – 1 No. (Full Wedding Coverage)",
+        "Traditional Videographer – 1 No. (Full Wedding Coverage)",
+        "Premium Wedding Album – 50 Sheets (12 × 36 in, HD Album)",
+        "Full Wedding Video (Complete Wedding Coverage)",
+        "Highlight Video – 1 No. (Cinematic Highlights – 3 to 5 Minutes)"
       ],
-      "ctaLabel": "Get an Exact Quote"
+      "ctaLabel": "Book ₹50,000 Package"
     },
     {
-      "id": "signature-wedding",
-      "name": "Signature Wedding",
-      "subtitle": "Our most-booked collection for full Tiruppur weddings",
-      "price": "₹85,000",
-      "priceNote": "Starting price • Engagement/Reception + Muhurtham",
-      "hours": "Up to 16 Hours (2 Events)",
+      "id": "wedding-80k",
+      "name": "Wedding + Candid",
+      "subtitle": "Traditional + Candid photography, 2 HD albums & post-wedding shoot",
+      "price": "₹80,000",
+      "priceNote": "Total Package Cost",
+      "hours": "Full Wedding + Post-Wedding",
+      "popular": false,
+      "deliverables": [
+        "Traditional Photographer – 1 No. & Traditional Videographer – 1 No.",
+        "Candid Photographer – 1 No. (Candid Photo Coverage)",
+        "Premium Wedding Albums – 2 Albums (30 + 30 = 60 Sheets, 12 × 36 in HD)",
+        "Post-Wedding Photoshoot (Cinematic Photo Session)",
+        "2 Personalized Calendars + 2 Premium Quality Photo Frames"
+      ],
+      "ctaLabel": "Book ₹80,000 Package"
+    },
+    {
+      "id": "premium-120k",
+      "name": "Premium Wedding",
+      "subtitle": "Full Candid Photo + Candid Video, Teaser & 80-sheet HD albums",
+      "price": "₹1,20,000",
+      "priceNote": "Total Package Cost • Most Booked",
+      "hours": "Full Function + Post-Wedding",
       "popular": true,
       "deliverables": [
-        "2 Candid Photographers + 1 Traditional Photographer",
-        "1 4K Cinematographer (3–4 min Highlight Film + Full Edit)",
-        "700+ curated & retouched high-resolution photographs",
-        "Complimentary 90-min Pre-Wedding / Couple Portrait Session",
-        "2 Heirloom 40-sheet Italian albums + 2 framed wall portraits"
+        "Traditional Photographer – 1 No. & Traditional Videographer – 1 No.",
+        "Candid Photographer – 1 No. & Candid Videographer – 1 No.",
+        "Post-Wedding Shoot (Cinematic Photo & Video)",
+        "Premium Wedding Albums – 2 Albums (40 + 40 = 80 Sheets, 12 × 36 in HD)",
+        "Candid Highlight Song (3–5 Min) + Teaser Video (30s–1m) + Full Edited Video",
+        "Unlimited High-Res Photos + 2 Calendars + 2 Premium Photo Frames"
       ],
-      "ctaLabel": "Check Availability for Signature"
+      "ctaLabel": "Book ₹1,20,000 Package"
     },
     {
-      "id": "royal-cinema",
-      "name": "Royal Cinema & Heirloom",
-      "subtitle": "Multi-day celebrations, drone aerials & luxury keepsakes",
-      "price": "₹1,35,000",
-      "priceNote": "Starting price • Full multi-day coverage",
-      "hours": "Up to 3 Days Unlimited Hours",
+      "id": "royal-180k",
+      "name": "Grand Signature",
+      "subtitle": "Dual-crew coverage, Pre & Post-Wedding Cinema & 120-sheet 3 albums",
+      "price": "₹1,80,000",
+      "priceNote": "Total Package Cost • Flagship Collection",
+      "hours": "Pre-Wedding + Full Wedding + Post-Wedding",
       "popular": false,
       "deliverables": [
-        "Senior Candid Lead + Second Candid + Traditional Photo Team",
-        "Dual-Camera 4K Cinema Crew + Licensed Drone Coverage",
-        "1,200+ editorial retouched images + same-day reception teaser",
-        "Dedicated Pre-Wedding Shoot in Pollachi / Ooty / Coimbatore",
-        "2 Parent Mini-Albums + 50-sheet Luxury Leatherette Main Album"
+        "Traditional Photographer – 2 Nos. & Traditional Videographer – 2 Nos.",
+        "Candid Photographer – 1 No. & Candid Videographer – 1 No.",
+        "Pre-Wedding Shoot & Post-Wedding Shoot (Cinematic Photo & Video)",
+        "Premium Wedding Albums – 3 Albums (40 × 3 = 120 Sheets, 12 × 36 in HD)",
+        "Full Function Video + Highlight Video (3–5m) + Candid Video + Teaser (30s–1m)",
+        "2 Personalized Calendars + 2 Premium Quality Photo Frames"
       ],
-      "ctaLabel": "Request Custom Proposal"
+      "ctaLabel": "Book ₹1,80,000 Package"
     }
   ],
   "addons": [
-    { "name": "Studio Portrait / Family Session (Kumar Nagar)", "price": "From ₹4,500" },
-    { "name": "Newborn & Baby Milestone Shoot", "price": "From ₹6,500" },
-    { "name": "Same-Day Reception Highlight Reel", "price": "₹18,000" },
-    { "name": "Licensed Drone Aerial Coverage", "price": "₹12,000" },
-    { "name": "Old Photo Restoration & Custom Framing", "price": "From ₹1,200" },
-    { "name": "Additional Heirloom Parent Album (30 sheets)", "price": "₹9,500" }
+    { "name": "Individual, Family & Kids Studio Portraits", "price": "Custom Quote" },
+    { "name": "Newborn, Maternity, Baby Shower & Puberty Shoots", "price": "Custom Quote" },
+    { "name": "Commercial, Garment, Textile & Factory Photography", "price": "Project Quote" },
+    { "name": "HD Non-Tearable Albums (12 × 36 in)", "price": "Per Sheet / Album" },
+    { "name": "Photo Framing, Lamination & Large Wall Frames", "price": "In-Studio Rates" },
+    { "name": "Calendar Printing & Customized Photo Gifts", "price": "In-Studio Rates" }
   ],
   "faqs": [
     {
-      "question": "Are travel or accommodation charges included?",
-      "answer": "All Tiruppur city and Avinashi events include zero travel fees. For Coimbatore, Erode, Pollachi, or outstation destination weddings, minimal transparent travel/stay costs are quoted upfront—no hidden surprises."
+      "question": "What size and quality are the wedding albums included?",
+      "answer": "All four wedding packages include 12 × 36 inch HD, premium-quality non-tearable wedding albums designed in-house."
     },
     {
-      "question": "How is payment structured when we book?",
-      "answer": "A 30% booking retainer locks your wedding date exclusively on our calendar, 50% is due on the ceremony week, and the final 20% upon album and gallery delivery."
+      "question": "What is the difference between the ₹80,000 and ₹1,20,000 packages?",
+      "answer": "The ₹1,20,000 Premium Wedding Package adds a dedicated Candid Videographer, Cinematic Teaser (30s–1m) + Candid Highlight Song (3–5m), Post-Wedding Video, Unlimited High-Res Photos, and upgrades your two albums from 60 total sheets to 80 total sheets."
     },
     {
-      "question": "Can we customize a package if we only need photography or only editing?",
-      "answer": "Absolutely. Many families book photography-only coverage or bring us raw images for high-end photo editing and album printing."
+      "question": "Can we customize coverage for engagements, puberty ceremonies, or baby showers?",
+      "answer": "Yes! Call or WhatsApp Dhanapal (Siva) on +91 95979 73182 for a custom quotation tailored to your ritual dates and album count."
     },
     {
-      "question": "Do your packages include printed albums?",
-      "answer": "Yes, all three wedding collections include custom-designed lay-flat albums printed on archival matte paper, plus optional framed wall enlargements."
+      "question": "Do you also offer commercial garment and industrial photography quotes in Tiruppur?",
+      "answer": "Yes—we provide dedicated half-day and full-day rates for Tiruppur garment, textile, showroom, product, and factory shoots."
     }
   ]
 }

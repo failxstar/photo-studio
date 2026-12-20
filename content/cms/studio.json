@@ -1,22 +1,25 @@
 {
   "brand": {
-    "name": "Avis Studio",
-    "legalName": "Avis Studio Tiruppur",
-    "tagline": "Timeless Weddings, Expressive Portraits & Signature Retouching",
-    "establishedYear": 2014,
-    "yearsInBusiness": "12+",
-    "clientsServed": "850+",
+    "name": "AVIS STUDIO",
+    "legalName": "AVIS Photography & Digital Studio",
+    "owner": "Dhanapal (Siva)",
+    "tagline": "Clear View, Clear Click",
+    "vision": "To deliver timeless memories through creative photography, professional service and premium-quality products.",
+    "establishedYear": 2015,
+    "yearsInBusiness": "11+",
+    "clientsServed": "1,000+",
     "googleRating": 4.9,
     "googleReviewCount": 218,
     "googleReviewUrl": "https://www.google.com/search?q=avis+studio+tiruppur+reviews",
     "instagramHandle": "@avisstudiotirupur",
     "instagramUrl": "https://www.instagram.com/avisstudiotirupur/?hl=en",
+    "websiteDisplay": "www.avisstudio.in",
     "phoneDisplay": "+91 95979 73182",
     "phoneHref": "tel:+919597973182",
     "whatsappNumber": "919597973182",
-    "email": "bookings@avisstudiotirupur.com",
+    "email": "bookings@avisstudio.in",
     "responsePromise": "We reply within 2 hours on weekdays (9 AM – 8 PM IST).",
-    "availabilityNotice": "Only 3 weekend wedding dates remaining for the upcoming season",
+    "availabilityNotice": "Now booking 2026–2027 Wedding & Muhurtham dates • Limited slots remaining",
     "address": {
       "street": "LG Shop, Near Old 60 Feet Rd, near Bishop School, Kumar Nagar East",
       "city": "Tiruppur",
@@ -43,79 +46,87 @@
     "priceRange": "₹₹"
   },
   "hero": {
-    "badge": "Serving Tiruppur, Coimbatore & Erode Since 2014",
-    "headline": "Wedding & Portrait Photography in Tiruppur Crafted to Feel Like You",
-    "subheadline": "Natural candid weddings, studio portraits, maternity & baby milestones, and signature photo editing from our Kumar Nagar studio on 60 Feet Road.",
+    "badge": "Clear View, Clear Click • 11+ Years in Tiruppur",
+    "headline": "Wedding, Portrait & Commercial Photography in Tiruppur",
+    "subheadline": "1,000+ weddings covered with Nikon Z6 II full-frame optics—capturing traditional ceremonies, candid films, studio portraits, garment/industrial shoots & HD albums.",
     "primaryCta": "Check Date Availability",
     "secondaryCta": "Call +91 95979 73182",
     "videoUrl": "",
     "fallbackImage": "/images/hero-wedding.webp",
-    "fallbackAlt": "Grand South Indian wedding candid moment photographed by Avis Studio in Tiruppur"
+    "fallbackAlt": "Grand South Indian wedding candid moment photographed by AVIS STUDIO in Tiruppur"
   },
   "trustBar": [
-    { "label": "Years in Tiruppur", "value": "12+ Years" },
-    { "label": "Events & Portraits", "value": "850+ Families" },
+    { "label": "Years of Experience", "value": "11+ Years" },
+    { "label": "Weddings Covered", "value": "1,000+" },
     { "label": "Google Reviews", "value": "4.9 ★ (218+)" },
-    { "label": "Turnaround Promise", "value": "7-Day Sneak Peeks" }
+    { "label": "Camera System", "value": "Nikon Z6 II" }
+  ],
+  "equipment": [
+    "Nikon Z6 II Professional Full-Frame Cameras",
+    "Professional Nikon Lenses",
+    "Professional Gimbal Stabilization",
+    "Studio Lighting Equipment",
+    "Professional Photo & Video Editing Systems",
+    "Advanced Album Designing & Printing Workflow"
   ],
   "howItWorks": [
     {
       "step": "01",
-      "title": "Share Your Date & Story",
-      "description": "Tell us your ceremony dates, venue in Tiruppur or nearby cities, and preferred style. We confirm availability and reply within 2 hours."
+      "title": "Share Your Date & Event",
+      "description": "Tell us your muhurtham, puberty ceremony, baby shower, or commercial shoot dates. We check crew availability and reply within 2 hours."
     },
     {
       "step": "02",
-      "title": "Visit Our 60 Feet Rd Studio",
-      "description": "Meet our team near Bishop School in Kumar Nagar to flip through physical heirloom albums, compare packages, and customize your coverage."
+      "title": "Review Quotations & HD Albums",
+      "description": "Visit our Kumar Nagar studio on 60 Feet Road to compare our ₹50,000 to ₹1,80,000 wedding packages and inspect 12×36 HD non-tearable albums."
     },
     {
       "step": "03",
-      "title": "Relive Every Frame",
-      "description": "Enjoy relaxed, guided sessions with zero stiff posing. Receive color-graded previews in 7 days and an archival gallery + album you will treasure."
+      "title": "Clear View, Clear Click",
+      "description": "Relax with Dhanapal (Siva) and our Nikon Z6 II team—receiving crisp color-graded photos, 4K highlight films, calendars, and framed keepsakes."
     }
   ],
   "beforeAfter": {
-    "title": "High-Quality Photo Editing & Color Mastery",
-    "subtitle": "Drag the handle to compare a straight-from-camera RAW frame against Avis Studio's signature skin-tone preservation, lighting balance, and editorial color grade.",
+    "title": "Professional Photo Editing & Color Grading",
+    "subtitle": "Drag the handle to compare a straight-from-camera RAW frame against AVIS STUDIO's skin-tone preservation, silk color accuracy, and editorial finish.",
     "beforeImage": "/images/edit-before.webp",
     "afterImage": "/images/edit-after.webp",
     "beforeLabel": "Original RAW",
-    "afterLabel": "Avis Signature Edit"
+    "afterLabel": "AVIS Signature Edit"
   },
   "credentials": [
-    "12+ Years Serving Tiruppur & Kongu Nadu",
-    "Full-Frame Sony & Canon Cinema Optics",
-    "In-House Color Grading & Album Craft",
-    "100% Backup Redundancy on Dual Cards & Cloud"
+    "Led by Dhanapal (Siva) • 11+ Years",
+    "1,000+ Wedding Functions Covered",
+    "Nikon Z6 II Full-Frame & Gimbal Workflow",
+    "In-House 12×36 HD Non-Tearable Album Lab"
   ],
   "homeFaqs": [
     {
-      "question": "How far in advance should we book Avis Studio for a Tiruppur wedding?",
-      "answer": "Muhurtham dates in Tiruppur and Coimbatore book out 3 to 8 months ahead. We recommend checking availability as soon as your mandapam or wedding date is confirmed."
+      "question": "What wedding photography & videography packages does AVIS STUDIO offer?",
+      "answer": "We offer four transparent wedding packages starting at ₹50,000 (Traditional Photo + Video & 50-sheet HD Album), ₹80,000 (adds Candid Photographer, 60-sheet 2 Albums, Post-Wedding Shoot, Frames & Calendars), ₹1,20,000 (adds Candid Videographer, 80-sheet Albums, Teaser & Highlight Song), and ₹1,80,000 (2 Traditional Photo + 2 Traditional Video, Candid Photo + Video, Pre & Post-Wedding Shoots, and 120-sheet 3 Albums)."
     },
     {
-      "question": "Do you offer both candid photography and traditional wedding coverage?",
-      "answer": "Yes. Most couples pair our candid storytelling team with traditional coverage and 4K cinematic wedding films so every ritual and family blessing is documented."
+      "question": "Do you handle garment, textile, and factory shoots in Tiruppur?",
+      "answer": "Yes! We provide dedicated commercial & industrial photography for Tiruppur garment exporters, textile mills, showrooms, corporate events, and product catalogs."
     },
     {
-      "question": "Can I visit your studio for passport, family portraits, or photo restoration?",
-      "answer": "Yes! Walk into our Kumar Nagar East studio on Old 60 Feet Road (near Bishop School) Monday through Saturday for studio portraits, baby shoots, framing, and photo retouching."
+      "question": "Can we walk in for passport photos, family portraits, framing, or customized gifts?",
+      "answer": "Yes. Visit our Kumar Nagar studio on Old 60 Feet Road (near Bishop School) Monday to Saturday for individual & family portraits, kids/newborn sessions, instant passport/ID photos, photo lamination, large frames, calendars, and customized photo gifts."
     },
     {
-      "question": "How long does photo editing and final delivery take?",
-      "answer": "You receive 25–40 edited sneak-peek photographs within 7 days of your event, your complete online gallery within 3–4 weeks, and printed albums within 3 weeks of photo selection."
+      "question": "What cameras and album quality do you use?",
+      "answer": "We shoot on Nikon Z6 II professional full-frame cameras with Nikon lenses and professional gimbal stabilization, and print 12×36 inch HD non-tearable premium wedding albums."
     },
     {
-      "question": "Do you travel outside Tiruppur for weddings and pre-wedding shoots?",
-      "answer": "Regularly! We cover Coimbatore, Erode, Avinashi, Pollachi, Salem, Ooty, and destination weddings across Tamil Nadu and South India."
+      "question": "Do you cover puberty ceremonies, baby showers, and outstation weddings?",
+      "answer": "Yes—we regularly cover engagement functions, baby showers, puberty ceremonies, and multi-day weddings across Tiruppur, Coimbatore, Erode, Avinashi, Pollachi, and all over Tamil Nadu."
     }
   ],
   "leadMagnet": {
-    "title": "Free 2026 Tiruppur Wedding Photography Checklist & Price Guide",
-    "subtitle": "Know exact timelines, lighting tips for Kongu mandapams, and transparent package breakdowns before you book any photographer.",
-    "buttonText": "Send Me the Free Guide",
-    "badge": "Free Planning Resource"
+    "title": "Free 2026 AVIS STUDIO Wedding Quotation & Checklist",
+    "subtitle": "Compare our ₹50,000, ₹80,000, ₹1,20,000, and ₹1,80,000 wedding packages side-by-side and plan your Tiruppur ceremony timeline.",
+    "buttonText": "Get Free Package Guide",
+    "badge": "Clear View, Clear Click"
   },
-  "brandVoiceNote": "Warm, confident, personal, and never salesy. Speak to families and couples in plain, heartfelt English—highlighting genuine moments, natural skin tones, and transparent pricing without pressure."
+  "brandVoiceNote": "Clear View, Clear Click — warm, confident, trustworthy, and grounded in 11+ years of serving 1,000+ families and businesses across Tiruppur."
 }

@@ -49,9 +49,9 @@ export const viewport: Viewport = {
 export function generateMetadata(): Metadata {
   const studio = getStudioConfig();
   const siteUrl = getSiteUrl();
-  const title = "AVIS STUDIO | Wedding, Portrait & Photo Editing in Tiruppur";
+  const title = "AVIS STUDIO Tiruppur | Clear View, Clear Click";
   const description =
-    "Capturing your big day with love in Tiruppur, Coimbatore & Erode since 2014. Candid weddings, studio portraits, baby shoots & fine photo editing.";
+    "AVIS Photography & Digital Studio in Tiruppur (11+ years, 1,000+ weddings). Nikon Z6 II wedding photo & video, studio portraits, garment/industrial shoots & HD albums.";
 
   return {
     metadataBase: new URL(siteUrl),
