@@ -1,159 +1,164 @@
-import React from "react";
-import { Instagram } from "lucide-react";
-import { getBlurDataUrl } from "@/lib/blur";
-import { InstagramGridClient, type InstaPost } from "@/components/InstagramGridClient";
+"use client";
 
-const FALLBACK_POSTS: InstaPost[] = [
+import React from "react";
+import Image from "next/image";
+import { ExternalLink, Instagram } from "lucide-react";
+
+const FALLBACK_POSTS = [
   {
-    id: "ig-1",
-    mediaUrl: "/images/ig-bride-mustard.webp",
-    permalink: "https://www.instagram.com/avisstudiotirupur/p/Dd9sGXcE47a/?hl=en",
-    caption: "Mustard and green Kanjeevaram silk bridal portrait",
-  },
-  {
-    id: "ig-2",
-    mediaUrl: "/images/ig-bride-pastel.webp",
-    permalink: "https://www.instagram.com/avisstudiotirupur/p/Dd9u92gk5lq/?hl=en",
-    caption: "Pastel & gold studio portrait in natural blue window light",
-  },
-  {
-    id: "ig-3",
-    mediaUrl: "/images/ig-kid-bluegown.webp",
-    permalink: "https://www.instagram.com/avisstudiotirupur/p/DS2ZjrjDyya/?hl=en",
-    caption: "Kids royal blue gown portrait inside AVIS STUDIO",
-    objectPos: "object-[center_30%]",
-  },
-  {
-    id: "ig-4",
-    mediaUrl: "/images/ig-bride-jhumka.webp",
-    permalink: "https://www.instagram.com/swastikk_boutique06/p/Dbut_1SE_0B/?hl=en",
-    caption: "Temple courtyard half-saree ceremony portrait",
-  },
-  {
-    id: "ig-5",
-    mediaUrl: "/images/ig-kid-ladder.webp",
-    permalink: "https://www.instagram.com/avisstudiotirupur/p/DS2ZxMtj3fv/?hl=en",
-    caption: "Kids traditional pink pavadai studio shoot",
-    objectPos: "object-[center_28%]",
-  },
-  {
-    id: "ig-6",
-    mediaUrl: "/images/ig-boy-chair.webp",
-    permalink: "https://www.instagram.com/avisstudiotirupur/p/DSfL0r-j4J2/?hl=en",
-    caption: "Couple maternity portrait at AVIS STUDIO Tiruppur",
-  },
-  {
-    id: "ig-7",
-    mediaUrl: "/images/ig-bride-moody.webp",
-    permalink: "https://www.instagram.com/avisstudiotirupur/p/Dd4wBCLE5-L/?hl=en",
-    caption: "Warm sunlit reception gown bridal portrait",
-  },
-  {
-    id: "ig-8",
-    mediaUrl: "/images/ig-newborn-family.webp",
-    permalink: "https://www.instagram.com/avisstudiotirupur/p/DSkLp7UD1hP/?hl=en",
-    caption: "Father and newborn baby portrait in studio",
-  },
-  {
-    id: "ig-9",
-    mediaUrl: "/images/ig-maternity-bangle.webp",
-    permalink: "https://www.instagram.com/avisstudiotirupur/reel/DbBO4JIPyUy/?hl=en",
-    caption: "Black-and-white bangle ceremony maternity frame",
-  },
-  {
-    id: "ig-10",
-    mediaUrl: "/images/service-portrait-clean.webp",
-    permalink: "https://www.instagram.com/avisstudiotirupur/p/Dc2X0o-j3Pa/?hl=en",
-    caption: "Traditional pavadai fine-art studio child portrait",
-  },
-  {
-    id: "ig-11",
-    mediaUrl: "/images/service-baby.webp",
-    permalink: "https://www.instagram.com/avisstudiotirupur/p/DTFrUXmjwX9/?hl=en",
-    caption: "Creative baby studio portrait — @avisstudiotirupur",
-  },
-  {
-    id: "ig-12",
-    mediaUrl: "/images/gallery-wedding-4.webp",
+    id: "ig1",
+    caption: "Mirror reflections of royal silk brides",
+    image: "/images/ig-col-33.webp",
+    pos: "object-top",
     permalink: "https://www.instagram.com/avisstudiotirupur/?hl=en",
-    caption: "Evening reception bridal portrait — AVIS STUDIO Tiruppur",
-    objectPos: "object-[center_18%]",
+  },
+  {
+    id: "ig2",
+    caption: "Orange & green pattu silk bridal stage portrait",
+    image: "/images/ig-bridal-detail.webp",
+    pos: "object-top",
+    permalink: "https://www.instagram.com/avisstudiotirupur/?hl=en",
+  },
+  {
+    id: "ig3",
+    caption: "Warm diya-lit romantic wedding portrait",
+    image: "/images/ig-col-51.webp",
+    pos: "object-top",
+    permalink: "https://www.instagram.com/avisstudiotirupur/?hl=en",
+  },
+  {
+    id: "ig4",
+    caption: "Only Us — monochrome engagement rings closeup",
+    image: "/images/ig-col-59.webp",
+    pos: "object-center",
+    permalink: "https://www.instagram.com/avisstudiotirupur/?hl=en",
+  },
+  {
+    id: "ig5",
+    caption: "Smiling newlywed couple walking through ancient stone temple mandapam",
+    image: "/images/ig-new-saree-couple-2.webp",
+    pos: "object-top",
+    permalink: "https://www.instagram.com/avisstudiotirupur/?hl=en",
+  },
+  {
+    id: "ig6",
+    caption: "South Indian silk saree bride outdoor botanical portrait",
+    image: "/images/ig-extra-swastikk-bride.webp",
+    pos: "object-top",
+    permalink: "https://www.instagram.com/avisstudiotirupur/?hl=en",
+  },
+  {
+    id: "ig7",
+    caption: "Studio silk wedding couple portrait in vibrant blue light",
+    image: "/images/ig-col-81.webp",
+    pos: "object-top",
+    permalink: "https://www.instagram.com/avisstudiotirupur/?hl=en",
+  },
+  {
+    id: "ig8",
+    caption: "Golden hour floral close-up couple frame",
+    image: "/images/ig-col-89.webp",
+    pos: "object-top",
+    permalink: "https://www.instagram.com/avisstudiotirupur/?hl=en",
+  },
+  {
+    id: "ig9",
+    caption: "Golden backlit smoky silhouette reception couple",
+    image: "/images/ig-couple-intimate.webp",
+    pos: "object-center",
+    permalink: "https://www.instagram.com/avisstudiotirupur/?hl=en",
+  },
+  {
+    id: "ig10",
+    caption: "Golden doorway playful toddler studio portrait",
+    image: "/images/ig-col-72.webp",
+    pos: "object-top",
+    permalink: "https://www.instagram.com/avisstudiotirupur/?hl=en",
+  },
+  {
+    id: "ig11",
+    caption: "Maroon tulle gown fine-art kids portrait",
+    image: "/images/ig-col-82.webp",
+    pos: "object-top",
+    permalink: "https://www.instagram.com/avisstudiotirupur/?hl=en",
+  },
+  {
+    id: "ig12",
+    caption: "Classical Bharatanatyam gold silk kids portrait",
+    image: "/images/ig-col-86.webp",
+    pos: "object-top",
+    permalink: "https://www.instagram.com/avisstudiotirupur/?hl=en",
   },
 ];
 
-async function fetchLiveInstagram(): Promise<InstaPost[]> {
-  const token = process.env.INSTAGRAM_ACCESS_TOKEN;
-  if (!token) return FALLBACK_POSTS;
-
-  try {
-    const res = await fetch(
-      `https://graph.instagram.com/me/media?fields=id,caption,media_type,media_url,thumbnail_url,permalink&limit=12&access_token=${encodeURIComponent(
-        token
-      )}`,
-      { next: { revalidate: 3600 } }
-    );
-    if (!res.ok) return FALLBACK_POSTS;
-    const json = (await res.json()) as {
-      data?: Array<{
-        id: string;
-        caption?: string;
-        media_url?: string;
-        thumbnail_url?: string;
-        permalink?: string;
-      }>;
-    };
-    const items = (json.data || [])
-      .filter((item) => item.media_url || item.thumbnail_url)
-      .slice(0, 12)
-      .map((item) => ({
-        id: item.id,
-        mediaUrl: item.thumbnail_url || item.media_url || "/images/ig-bride-closeup.webp",
-        permalink:
-          item.permalink || "https://www.instagram.com/avisstudiotirupur/?hl=en",
-        caption: item.caption || "Avis Studio Tiruppur",
-      }));
-
-    return items.length > 0 ? items : FALLBACK_POSTS;
-  } catch {
-    return FALLBACK_POSTS;
-  }
-}
-
-export async function InstagramFeed({
-  handle,
-  profileUrl,
+export function InstagramFeed({
+  blurDataUrl,
+  handle = "@avisstudiotirupur",
+  profileUrl = "https://www.instagram.com/avisstudiotirupur/?hl=en",
 }: {
-  handle: string;
-  profileUrl: string;
+  blurDataUrl?: string;
+  handle?: string;
+  profileUrl?: string;
 }) {
-  const posts = await fetchLiveInstagram();
-  const blur = getBlurDataUrl(10, 10);
-
   return (
-    <section className="pt-12 pb-0 bg-[var(--bg-alabaster)]">
-      <div className="container-editorial pb-6 flex flex-col sm:flex-row sm:items-end justify-between gap-4">
-        <div className="space-y-1">
-          <p className="font-label text-[11px] uppercase tracking-[0.2em] text-[var(--ink-muted)]">
-            {handle}
-          </p>
-          <h2 className="font-display text-3xl sm:text-5xl italic font-normal text-[var(--ink)]">
-            More Photos From Instagram
-          </h2>
+    <section
+      className="py-12 sm:py-16 bg-[var(--bg-ivory)]"
+      aria-labelledby="ig-feed-heading"
+    >
+      <div className="container-editorial space-y-6">
+        <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
+          <div className="space-y-1">
+            <p className="font-label text-[11px] uppercase tracking-[0.22em] text-[var(--ink-muted)] inline-flex items-center gap-1.5">
+              <Instagram className="h-3.5 w-3.5" aria-hidden="true" />
+              {handle}
+            </p>
+            <h2
+              id="ig-feed-heading"
+              className="font-display text-3xl sm:text-4xl italic font-normal text-[var(--ink)]"
+            >
+              Fresh From Our Studio Instagram
+            </h2>
+          </div>
+          <a
+            href={profileUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="btn-editorial-square"
+          >
+            Follow {handle}
+            <ExternalLink className="h-3.5 w-3.5" aria-hidden="true" />
+          </a>
         </div>
 
-        <a
-          href={profileUrl}
-          target="_blank"
-          rel="noopener noreferrer"
-          className="btn-editorial-square"
-        >
-          <Instagram className="h-3.5 w-3.5" aria-hidden="true" />
-          Follow {handle}
-        </a>
+        <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-3 sm:gap-4">
+          {FALLBACK_POSTS.map((post) => (
+            <a
+              key={post.id}
+              href={post.permalink}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="group relative aspect-[4/5] rounded-xl overflow-hidden border border-[var(--border-hairline)] bg-[var(--bg-stone)] transition-all duration-300 hover:shadow-md"
+              aria-label={`View Instagram post: ${post.caption}`}
+            >
+              <Image
+                src={post.image}
+                alt={post.caption}
+                fill
+                loading="eager"
+                sizes="(max-width: 640px) 50vw, (max-width: 1024px) 33vw, 25vw"
+                placeholder={blurDataUrl ? "blur" : "empty"}
+                blurDataURL={blurDataUrl}
+                className={`object-cover ${post.pos} transition-transform duration-500 group-hover:scale-105`}
+              />
+              <div className="absolute inset-0 bg-gradient-to-t from-black/75 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-end p-3">
+                <span className="text-[11px] font-medium text-white line-clamp-2">
+                  {post.caption}
+                </span>
+              </div>
+            </a>
+          ))}
+        </div>
       </div>
-
-      {/* 3x4 mobile grid / 6x2 desktop grid with instant Lightbox preview */}
-      <InstagramGridClient posts={posts} blurDataUrl={blur} />
     </section>
   );
 }

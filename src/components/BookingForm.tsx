@@ -78,11 +78,16 @@ export function BookingForm({
   const [city, setCity] = useState("Tiruppur");
   const [venue, setVenue] = useState("");
   const [guestCount, setGuestCount] = useState("150–300 guests");
-  const [budget, setBudget] = useState(
-    initialPackage
-      ? `Selected Package: ${initialPackage}`
-      : BUDGET_RANGES[2]
-  );
+  const matchedInitialBudget = useMemo(() => {
+    if (!initialPackage) return BUDGET_RANGES[2];
+    return (
+      BUDGET_RANGES.find((r) =>
+        r.toLowerCase().includes(initialPackage.toLowerCase())
+      ) || `Selected Package: ${initialPackage}`
+    );
+  }, [initialPackage]);
+
+  const [budget, setBudget] = useState(matchedInitialBudget);
   const [email, setEmail] = useState("");
   const [message, setMessage] = useState("");
   const [websiteTrap, setWebsiteTrap] = useState("");
@@ -92,8 +97,8 @@ export function BookingForm({
 
   useEffect(() => {
     if (initialService) setEventType(initialService);
-    if (initialPackage) setBudget(`Selected Package: ${initialPackage}`);
-  }, [initialService, initialPackage]);
+    if (initialPackage) setBudget(matchedInitialBudget);
+  }, [initialService, initialPackage, matchedInitialBudget]);
 
   const calendarCells = useMemo(
     () => getCalendarDays(calYear, calMonth),

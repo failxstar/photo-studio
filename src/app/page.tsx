@@ -33,29 +33,29 @@ export default async function HomePage() {
       title: "WEDDINGS & VIDEO",
       subtitle: "From ₹50,000",
       href: "/services/wedding-photography",
-      image: "/images/ig-couple-reception.webp",
-      alt: "Reception and wedding photography in Tiruppur",
+      image: "/images/ig-extra-garland-bride.webp",
+      alt: "South Indian bridal photography and cinema coverage in Tiruppur",
     },
     {
       title: "FAMILY & NEWBORN",
       subtitle: "Portraits & Kids",
       href: "/services/portrait-studio-sessions",
-      image: "/images/ig-newborn-family.webp",
-      alt: "Father holding newborn baby inside AVIS STUDIO Tiruppur",
+      image: "/images/ig-extra-sisters-moon.webp",
+      alt: "Happy family portrait session inside AVIS STUDIO Tiruppur",
     },
     {
       title: "COMMERCIAL & STUDIO",
-      subtitle: "Garment & Lighting",
+      subtitle: "Product & Garments",
       href: "/services/commercial-industrial-photography",
-      image: "/images/ig-bride-goldgown.webp",
-      alt: "Studio lighting and commercial portrait setup at AVIS STUDIO",
+      image: "/images/ig-col-90.webp",
+      alt: "Commercial perfume bottle, chronograph watch, and studio lighting shoot at AVIS STUDIO",
     },
     {
       title: "ALBUMS & PRINTING",
-      subtitle: "12×36 HD & Frames",
+      subtitle: "Premium HD & Frames",
       href: "/services/photo-editing-restoration",
-      image: "/images/gallery-engagement-2.webp",
-      alt: "Traditional celebration portrait prepared for HD album printing",
+      image: "/images/service-editing.webp",
+      alt: "High-quality retouched studio portrait & HD wedding album printing",
     },
   ];
 
@@ -67,16 +67,35 @@ export default async function HomePage() {
       {/* 1B. Trust Bar (#F3F2EC Alabaster Strip) */}
       <section className="border-y border-[var(--border-hairline)] bg-[var(--bg-alabaster)] py-8">
         <RevealSection className="container-editorial grid grid-cols-2 lg:grid-cols-4 gap-6 text-center sm:text-left">
-          {studio.trustBar.map((item) => (
-            <div key={item.label} className="space-y-1">
-              <p className="font-display text-3xl sm:text-4xl italic font-normal text-[var(--ink)]">
-                {item.value}
-              </p>
-              <p className="font-label text-[10px] uppercase tracking-[0.18em] text-[var(--ink-muted)]">
-                {item.label}
-              </p>
-            </div>
-          ))}
+          {studio.trustBar.map((item) => {
+            const isReviews = item.label.toLowerCase().includes("review");
+            return isReviews ? (
+              <a
+                key={item.label}
+                href={studio.brand.address.directionsUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                title="View verified AVIS STUDIO reviews on Google Maps"
+                className="group block space-y-1 no-underline"
+              >
+                <p className="font-display text-3xl sm:text-4xl italic font-normal text-[var(--ink)] group-hover:text-[var(--accent-cta)] transition-colors">
+                  {item.value}
+                </p>
+                <p className="font-label text-[10px] uppercase tracking-[0.18em] text-[var(--accent-cta)] underline underline-offset-4">
+                  {item.label} • View Map ↗
+                </p>
+              </a>
+            ) : (
+              <div key={item.label} className="space-y-1">
+                <p className="font-display text-3xl sm:text-4xl italic font-normal text-[var(--ink)]">
+                  {item.value}
+                </p>
+                <p className="font-label text-[10px] uppercase tracking-[0.18em] text-[var(--ink-muted)]">
+                  {item.label}
+                </p>
+              </div>
+            );
+          })}
         </RevealSection>
       </section>
 
@@ -125,7 +144,7 @@ export default async function HomePage() {
               <strong className="font-bold">
                 With {studio.brand.yearsInBusiness} years of experience and over {studio.brand.clientsServed} wedding functions covered across Tiruppur and Tamil Nadu,
               </strong>{" "}
-              we capture your big days on Nikon Z6 II cameras—from candid weddings and studio portraits to garment shoots and 12×36 HD albums.
+              we capture your big days using updated full-frame cameras and studio gear—from candid weddings and studio portraits to garment shoots and high-quality HD albums.
             </p>
             <div className="flex flex-wrap items-center justify-center lg:justify-start gap-4 pt-2">
               <Link href="/about" className="btn-editorial-square">

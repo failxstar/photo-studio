@@ -18,38 +18,38 @@ const EXTRA_PORTFOLIO_SHOTS: {
   posClass?: string;
 }[] = [
   {
-    src: "/images/ig-bride-pastel.webp",
-    alt: "Duo pastel & gold gown portrait in studio window light",
+    src: "/images/ig-col-34.webp",
+    alt: "Creative family silhouette framed against glowing studio moon",
   },
   {
-    src: "/images/ig-extra-kerala-couple.webp",
-    alt: "Seated couple in golden kasavu silk against warm venue curtains",
+    src: "/images/ig-col-48.webp",
+    alt: "Traditional South Indian baby shower celebration portraits",
   },
   {
-    src: "/images/ig-extra-baby-tulle.webp",
-    alt: "Smiling baby girl in blue and pink tulle frock by mint studio chair",
+    src: "/images/ig-col-66.webp",
+    alt: "Festive holiday themed toddler studio portrait",
   },
   {
-    src: "/images/ig-extra-dad-baby.webp",
-    alt: "Father carrying toddler on shoulders against warm festive lights",
+    src: "/images/ig-col-87.webp",
+    alt: "Playful first birthday cake smash studio session",
   },
   {
-    src: "/images/ig-extra-kerala-groom.webp",
-    alt: "South Indian groom in silk shirt and mundu framed by warm lights",
+    src: "/images/ig-col-98.webp",
+    alt: "Newborn baby wrapped in royal blue silk inside woven nest",
   },
   {
-    src: "/images/ig-extra-baby-pavadai.webp",
-    alt: "Baby girl in pink and blue pattu pavadai beside wooden floral ladder",
+    src: "/images/ig-col-99.webp",
+    alt: "Peaceful floral basket newborn milestone portrait",
   },
   {
-    src: "/images/ig-extra-mom-baby.webp",
-    alt: "Father gazing at smiling newborn on clean white studio backdrop",
-    posClass: "object-[center_18%]",
+    src: "/images/ig-col-100.webp",
+    alt: "Sleeping newborn holding pastel plush teddy bear",
+    posClass: "object-center",
   },
   {
-    src: "/images/ig-extra-rec-couple.webp",
-    alt: "Low-key reception couple in ivory sherwani and sequined blue gown",
-    posClass: "object-[24%_18%]",
+    src: "/images/ig-col-102.webp",
+    alt: "Soft studio lighting newborn close-up in azure drape",
+    posClass: "object-center",
   },
 ];
 
@@ -111,7 +111,7 @@ export default function PortfolioPage() {
         <div className="rounded-2xl border border-[var(--border-hairline)] bg-[var(--bg-sand)] p-8 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
           <div className="space-y-1">
             <h2 className="font-display text-2xl font-semibold text-[var(--ink)]">
-              Want to inspect 12×36 HD albums &amp; frames in person?
+              Want to inspect our premium HD albums &amp; frames in person?
             </h2>
             <p className="text-sm text-[var(--ink-muted)]">
               Visit our Kumar Nagar studio on 60 Feet Road or request sample links on WhatsApp.

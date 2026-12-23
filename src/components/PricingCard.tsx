@@ -2,7 +2,7 @@
 
 import React from "react";
 import Link from "next/link";
-import { Check, Clock, Crown, MessageCircle } from "lucide-react";
+import { ArrowRight, Check, Clock, Crown, MessageCircle } from "lucide-react";
 import { trackEvent } from "@/lib/analytics";
 
 export interface PricingPackage {
@@ -62,7 +62,12 @@ export function PricingCard({
               isPopular ? "text-white" : "text-[var(--ink)]"
             }`}
           >
-            {pkg.name}
+            <Link
+              href={`/packages/${pkg.id}`}
+              className="hover:underline underline-offset-4 text-inherit no-underline"
+            >
+              {pkg.name}
+            </Link>
           </h3>
           <p
             className={`mt-1 text-sm ${
@@ -137,6 +142,28 @@ export function PricingCard({
             </li>
           ))}
         </ul>
+
+        <div className="pt-1">
+          <Link
+            href={`/packages/${pkg.id}`}
+            onClick={() =>
+              trackEvent("cta_click", {
+                location: "pricing_card_details",
+                package_name: pkg.name,
+              })
+            }
+            className={`inline-flex items-center gap-1.5 text-xs font-semibold underline underline-offset-4 ${
+              isPopular
+                ? "text-[#f6c453] hover:text-amber-200"
+                : isSignature
+                  ? "text-[#7a5010] hover:text-black"
+                  : "text-[var(--accent-cta)] hover:text-[var(--ink)]"
+            }`}
+          >
+            <span>See Photos, Reels &amp; Details</span>
+            <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
+          </Link>
+        </div>
       </div>
 
       <div className="pt-6 space-y-2.5">

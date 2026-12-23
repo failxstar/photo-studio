@@ -14,9 +14,9 @@ export const metadata: Metadata = {
 };
 
 const STUDIO_THUMBS = [
-  { src: "/images/about-studio.webp", alt: "Dhanapal (Siva) at AVIS STUDIO" },
-  { src: "/images/ig-bride-goldgown.webp", alt: "Studio lighting shoot in progress" },
-  { src: "/images/ig-kid-bluegown.webp", alt: "Kids studio session inside AVIS STUDIO" },
+  { src: "/images/service-wedding.webp", alt: "Traditional Tamil wedding coverage by AVIS STUDIO" },
+  { src: "/images/service-portrait.webp", alt: "Studio lighting portrait session at 60 Feet Road" },
+  { src: "/images/service-baby.webp", alt: "Kids and newborn studio session inside AVIS STUDIO" },
 ];
 
 export default function ContactPage() {

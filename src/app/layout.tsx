@@ -52,7 +52,7 @@ export function generateMetadata(): Metadata {
   const siteUrl = getSiteUrl();
   const title = "AVIS STUDIO Tiruppur | Clear View, Clear Click";
   const description =
-    "AVIS Photography & Digital Studio in Tiruppur (11+ years, 1,000+ weddings). Nikon Z6 II wedding photo & video, studio portraits, garment/industrial shoots & HD albums.";
+    "AVIS Photography & Digital Studio in Tiruppur (13+ years, 1,000+ weddings). Updated full-frame wedding photo & video, studio portraits, garment/industrial shoots & premium HD albums.";
 
   return {
     metadataBase: new URL(siteUrl),

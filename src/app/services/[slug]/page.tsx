@@ -15,51 +15,67 @@ import { FaqAccordion } from "@/components/FaqAccordion";
 
 const SERVICE_GALLERY_MAP: Record<
   string,
-  { category: string; samples: Array<{ src: string; alt: string }> }
+  { category: string; samples: Array<{ src: string; alt: string; posClass?: string }> }
 > = {
   "wedding-photography": {
     category: "Wedding Events",
     samples: [
-      { src: "/images/ig-bride-closeup.webp", alt: "Bridal emerald portrait by AVIS STUDIO" },
-      { src: "/images/triptych-center.webp", alt: "Golden backlit couple portrait" },
-      { src: "/images/ig-bride-pastel.webp", alt: "Duo pastel & gold reception gown portrait" },
-      { src: "/images/triptych-left.webp", alt: "Sunlit Kanjeevaram bridal portrait" },
+      { src: "/images/ig-new-madhu-wedding.webp", alt: "Crimson silk South Indian bridal portrait by AVIS STUDIO" },
+      { src: "/images/ig-new-saree-couple-1.webp", alt: "Temple mandapam couple walking in lotus garlands" },
+      { src: "/images/ig-extra-swastikk-bride.webp", alt: "Vibrant handloom silk bridal garden portrait" },
+      { src: "/images/ig-col-62.webp", alt: "South Indian wedding ceremony candid storytelling" },
     ],
   },
   "portrait-studio-sessions": {
     category: "Family & Commercial",
     samples: [
       { src: "/images/ig-boy-chair.webp", alt: "Expecting couple studio portrait" },
-      { src: "/images/service-portrait-clean.webp", alt: "Child traditional studio portrait" },
-      { src: "/images/ig-kid-bluegown.webp", alt: "Toddler in royal blue studio ballgown" },
-      { src: "/images/about-studio.webp", alt: "Individual studio portrait by AVIS STUDIO" },
+      { src: "/images/ig-col-85.webp", alt: "Boy in brown jacket fine-art moody studio portrait" },
+      { src: "/images/ig-col-75.webp", alt: "Young girl seated studio portrait in classic navy skirt" },
+      { src: "/images/ig-extra-dad-profile.webp", alt: "Siblings crescent moon dark canvas portrait at AVIS STUDIO" },
     ],
   },
   "commercial-industrial-photography": {
     category: "Family & Commercial",
     samples: [
-      { src: "/images/ig-bride-pastel.webp", alt: "Studio apparel & fashion duo in directional gobo lighting" },
-      { src: "/images/ig-couple-reception.webp", alt: "Corporate & formal tailored group studio portrait" },
-      { src: "/images/service-editing.webp", alt: "Monochrome executive business portrait" },
-      { src: "/images/ig-bride-moody.webp", alt: "Editorial studio gown & fabric detail lighting" },
+      {
+        src: "/images/ig-new-textile-bridal.webp",
+        alt: "Studio tube lighting BTS for silk saree & apparel campaign in Tiruppur",
+        posClass: "object-[center_18%]",
+      },
+      {
+        src: "/images/reel-kurthi-commercial-poster.webp",
+        alt: "Boutique woven red kurthi model lookbook reel by AVIS STUDIO",
+        posClass: "object-[center_18%]",
+      },
+      {
+        src: "/images/reel-fashion-commercial-poster.webp",
+        alt: "Tiruppur apparel brand outdoor fashion shoot in mustard kurthi",
+        posClass: "object-[center_18%]",
+      },
+      {
+        src: "/images/reel-boutique-saree-poster.webp",
+        alt: "Printed floral kurti boutique campaign reel in Tiruppur",
+        posClass: "object-[center_16%]",
+      },
     ],
   },
   "photo-editing-restoration": {
     category: "Albums & Printing",
     samples: [
-      { src: "/images/edit-after.webp", alt: "Signature edited silk saree bridal portrait" },
-      { src: "/images/gallery-wedding-4.webp", alt: "Crisp evening portrait print" },
       { src: "/images/ig-bride-moody.webp", alt: "Calibrated studio reception print" },
-      { src: "/images/hero-wedding.webp", alt: "Warm diya studio bridal print" },
+      { src: "/images/gallery-wedding-4.webp", alt: "High-res sequined evening gown print for HD album" },
+      { src: "/images/ig-col-57.webp", alt: "Studio toddler armchair portrait retouched for wall frame" },
+      { src: "/images/ig-col-78.webp", alt: "Studio milestone baby portrait on dark textured canvas" },
     ],
   },
   "baby-maternity-shoots": {
     category: "Baby & Newborn",
     samples: [
-      { src: "/images/ig-kid-ladder.webp", alt: "Girl in pink pavadai on studio ladder" },
-      { src: "/images/service-baby.webp", alt: "Creative lotus theme fine-art child portrait" },
-      { src: "/images/ig-bride-jhumka.webp", alt: "Temple courtyard half-saree celebration" },
-      { src: "/images/ig-maternity-bangle.webp", alt: "Bangle ceremony maternity moment" },
+      { src: "/images/ig-new-murugan-baby-1.webp", alt: "Traditional Murugan & Amman themed kids studio portrait" },
+      { src: "/images/reel-candid-tease-poster.webp", alt: "Joyful baby shower ceremony celebration captured by AVIS STUDIO" },
+      { src: "/images/ig-new-birthday-boy.webp", alt: "First birthday boy split-frame balloon backdrop portrait" },
+      { src: "/images/reel-newborn-15days-poster.webp", alt: "15-day newborn swaddled studio session at AVIS STUDIO" },
     ],
   },
 };
@@ -185,7 +201,11 @@ export default async function ServiceDetailPage({
             </Link>
           </div>
 
-          <div className="grid grid-cols-2 lg:grid-cols-4 gap-3.5 sm:gap-5">
+          <div
+            className={`grid grid-cols-2 ${
+              sampleInfo.samples.length === 3 ? "lg:grid-cols-3" : "lg:grid-cols-4"
+            } gap-3.5 sm:gap-5`}
+          >
             {sampleInfo.samples.map((img) => (
               <div
                 key={img.src}
@@ -198,7 +218,7 @@ export default async function ServiceDetailPage({
                   sizes="(max-width: 768px) 50vw, 25vw"
                   placeholder="blur"
                   blurDataURL={blur}
-                  className="object-cover object-top"
+                  className={`object-cover ${img.posClass ?? "object-top"}`}
                 />
               </div>
             ))}

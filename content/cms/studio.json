@@ -5,12 +5,12 @@
     "owner": "Dhanapal (Siva)",
     "tagline": "Clear View, Clear Click",
     "vision": "To deliver timeless memories through creative photography, professional service and premium-quality products.",
-    "establishedYear": 2015,
-    "yearsInBusiness": "11+",
+    "establishedYear": 2013,
+    "yearsInBusiness": "13+",
     "clientsServed": "1,000+",
     "googleRating": 4.9,
     "googleReviewCount": 218,
-    "googleReviewUrl": "https://www.google.com/search?q=avis+studio+tiruppur+reviews",
+    "googleReviewUrl": "https://www.google.com/maps?cid=1264672705673502575",
     "instagramHandle": "@avisstudiotirupur",
     "instagramUrl": "https://www.instagram.com/avisstudiotirupur/?hl=en",
     "websiteDisplay": "www.avisstudio.in",
@@ -50,42 +50,42 @@
   "hero": {
     "badge": "Clear View, Clear Click • All Over Tamil Nadu",
     "headline": "Weddings, Portraits & Studio Shoots",
-    "subheadline": "11+ Years • 1,000+ Weddings • Nikon Z6 II Full-Frame • Tiruppur & Across Tamil Nadu",
+    "subheadline": "13+ Years • 1,000+ Weddings • Latest Full-Frame Cameras • Tiruppur & Across Tamil Nadu",
     "primaryCta": "Check Date Availability",
     "secondaryCta": "Call +91 95979 73182",
     "videoUrl": "",
-    "fallbackImage": "/images/hero-wedding.webp",
-    "fallbackAlt": "Grand South Indian wedding candid moment photographed by AVIS STUDIO in Tiruppur"
+    "fallbackImage": "/images/hero-ig-DLINU1evaad-3.webp",
+    "fallbackAlt": "Grand South Indian wedding couple photographed by AVIS STUDIO in Tiruppur"
   },
   "trustBar": [
-    { "label": "Years of Experience", "value": "11+ Years" },
+    { "label": "Years of Experience", "value": "13+ Years" },
     { "label": "Weddings Covered", "value": "1,000+" },
     { "label": "Google Reviews", "value": "4.9 ★ (218+)" },
-    { "label": "Camera System", "value": "Nikon Z6 II" }
+    { "label": "Camera & Gear", "value": "Latest Pro Tech" }
   ],
   "equipment": [
-    "Nikon Z6 II Professional Full-Frame Cameras",
-    "Professional Nikon Lenses",
+    "Latest Full-Frame Professional Cameras",
+    "High-Precision Prime & Zoom Lenses",
     "Professional Gimbal Stabilization",
     "Studio Lighting Equipment",
     "Professional Photo & Video Editing Systems",
-    "Advanced Album Designing & Printing Workflow"
+    "Advanced HD Album Designing & Printing Workflow"
   ],
   "howItWorks": [
     {
       "step": "01",
       "title": "Share Your Date & Event",
-      "description": "Tell us your muhurtham, puberty ceremony, baby shower, or commercial shoot dates. We check crew availability and reply within 2 hours."
+      "description": "Tell us your muhurtham, puberty ceremony, baby shower, or commercial shoot dates. We check crew availability and confirm over a quick call."
     },
     {
       "step": "02",
       "title": "Review Quotations & HD Albums",
-      "description": "Visit our Kumar Nagar studio on 60 Feet Road to compare our ₹50,000 to ₹1,80,000 wedding packages and inspect 12×36 HD non-tearable albums."
+      "description": "Visit our Kumar Nagar studio on 60 Feet Road to compare our ₹50,000 to ₹1,80,000 wedding packages and inspect our high-quality HD non-tearable albums."
     },
     {
       "step": "03",
       "title": "Clear View, Clear Click",
-      "description": "Relax with Dhanapal (Siva) and our Nikon Z6 II team—receiving crisp color-graded photos, 4K highlight films, calendars, and framed keepsakes."
+      "description": "Relax with Dhanapal (Siva) and our latest-tech photography team—receiving crisp color-graded photos, 4K highlight films, calendars, and framed keepsakes."
     }
   ],
   "beforeAfter": {
@@ -97,15 +97,15 @@
     "afterLabel": "Final Edit"
   },
   "credentials": [
-    "Led by Dhanapal (Siva) • 11+ Years",
+    "Led by Dhanapal (Siva) • 13+ Years",
     "1,000+ Wedding Functions Covered",
-    "Nikon Z6 II Full-Frame & Gimbal Workflow",
-    "In-House 12×36 HD Non-Tearable Album Lab"
+    "Latest Full-Frame Camera & Gimbal Workflow",
+    "In-House High-Quality HD Non-Tearable Album Lab"
   ],
   "homeFaqs": [
     {
       "question": "What wedding photography & videography packages does AVIS STUDIO offer?",
-      "answer": "We offer four transparent wedding packages starting at ₹50,000 (Traditional Photo + Video & 50-sheet HD Album), ₹80,000 (adds Candid Photographer, 60-sheet 2 Albums, Post-Wedding Shoot, Frames & Calendars), ₹1,20,000 (adds Candid Videographer, 80-sheet Albums, Teaser & Highlight Song), and ₹1,80,000 (2 Traditional Photo + 2 Traditional Video, Candid Photo + Video, Pre & Post-Wedding Shoots, and 120-sheet 3 Albums)."
+      "answer": "We offer four transparent wedding packages starting at ₹50,000 (Traditional Photo + Video & 50-sheet HD Album), ₹80,000 (adds Candid Photographer, 60-sheet 2 Albums, Post-Wedding Shoot, Frames & Calendars), ₹1,20,000 (adds Candid Videographer, 80-sheet Albums, Teaser & Highlight Song), and ₹1,80,000 (2 Traditional Photo + 2 Traditional Video, Candid Photo + Video, Pre & Post-Wedding Shoots, and 120-sheet 3 Albums)—plus custom packages via call or WhatsApp."
     },
     {
       "question": "Do you handle garment, textile, and factory shoots in Tiruppur?",
@@ -116,8 +116,8 @@
       "answer": "Yes. Visit our Kumar Nagar studio on 60 Feet Road (near Bishop School) any day of the week—we are open all 7 days—or call +91 95979 73182 to confirm before coming."
     },
     {
-      "question": "What cameras and album quality do you use?",
-      "answer": "We shoot on Nikon Z6 II professional full-frame cameras with Nikon lenses and professional gimbal stabilization, and print 12×36 inch HD non-tearable premium wedding albums."
+      "question": "What camera technology and album quality do you use?",
+      "answer": "We use updated, high-end full-frame camera systems, latest studio lighting, and professional gimbal stabilization, paired with premium HD non-tearable waterproof wedding albums crafted in-house."
     },
     {
       "question": "Do you cover puberty ceremonies, baby showers, and outstation weddings?",
@@ -130,5 +130,5 @@
     "buttonText": "Get Free Package Guide",
     "badge": "Clear View, Clear Click"
   },
-  "brandVoiceNote": "Clear View, Clear Click — warm, confident, trustworthy, and grounded in 11+ years of serving 1,000+ families and businesses across Tiruppur."
+  "brandVoiceNote": "Clear View, Clear Click — warm, confident, trustworthy, and grounded in 13+ years of serving 1,000+ families and businesses across Tiruppur."
 }

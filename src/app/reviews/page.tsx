@@ -13,10 +13,10 @@ export const metadata: Metadata = {
 };
 
 const HAPPY_CLIENT_FACES = [
-  { src: "/images/ig-kids-moon.webp", alt: "Happy parents with newborn at AVIS STUDIO" },
-  { src: "/images/ig-boy-chair.webp", alt: "Happy expecting couple at AVIS STUDIO" },
-  { src: "/images/ig-couple-reception.webp", alt: "Reception family & friends celebration" },
-  { src: "/images/ig-kid-ladder.webp", alt: "Smiling child at AVIS STUDIO Tiruppur" },
+  { src: "/images/ig-col-76.webp", alt: "Laughing monochrome newborn portrait at AVIS STUDIO" },
+  { src: "/images/ig-col-92.webp", alt: "Peaceful sleeping newborn wrapped in red silk" },
+  { src: "/images/ig-col-96.webp", alt: "Clean studio baby portrait in navy vest" },
+  { src: "/images/ig-col-97.webp", alt: "Floral nest newborn milestone portrait at AVIS STUDIO" },
 ];
 
 export default function ReviewsPage() {

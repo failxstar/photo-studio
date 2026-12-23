@@ -1,6 +1,6 @@
 {
   "currency": "INR",
-  "urgencyNote": "Official AVIS STUDIO Quotations • 11+ Years • 1,000+ Weddings",
+  "urgencyNote": "Official AVIS STUDIO Quotations • 13+ Years • 1,000+ Weddings",
   "packages": [
     {
       "id": "classic-50k",
@@ -13,7 +13,7 @@
       "deliverables": [
         "1 Traditional Photographer",
         "1 Traditional Videographer",
-        "1 HD Album (50 Sheets, 12×36 in)",
+        "1 Premium HD Album (50 Sheets)",
         "Full Wedding Video",
         "Highlight Video (3–5 Min)"
       ],
@@ -77,26 +77,34 @@
     { "name": "Studio, Family & Kids Portraits", "price": "In-Studio" },
     { "name": "Newborn, Maternity & Puberty Shoots", "price": "Custom Quote" },
     { "name": "Garment, Textile & Factory Shoots", "price": "Project Quote" },
-    { "name": "12×36 HD Non-Tearable Albums", "price": "Per Album" },
+    { "name": "Premium HD Non-Tearable Albums", "price": "Per Album" },
     { "name": "Wall Framing & UV Lamination", "price": "In-Studio" },
     { "name": "Personalized Calendars & Photo Gifts", "price": "In-Studio" }
   ],
   "faqs": [
     {
       "question": "What album quality is included?",
-      "answer": "All four wedding packages include 12 × 36 inch HD, non-tearable waterproof albums printed and inspected in-house."
+      "answer": "All four wedding packages include premium, non-tearable waterproof HD albums printed, color-checked, and finished in-house for long-lasting color clarity."
     },
     {
       "question": "What is the main difference between ₹80,000 and ₹1,20,000?",
-      "answer": "The ₹1,20,000 package adds a Candid Videographer, 30s Teaser + Highlight Song, Post-Wedding Video, Unlimited High-Res Photos, and upgrades your two albums from 60 to 80 sheets."
+      "answer": "The ₹1,20,000 Premium Wedding plan adds a dedicated Candid Videographer, Post-Wedding Video shoot, Candid Highlight Song (3–5m), 30-second Teaser reel, 80 total album sheets, and unlimited photos."
     },
     {
-      "question": "Do you customize quotes for engagements, baby showers, or puberty ceremonies?",
-      "answer": "Yes. Call or WhatsApp +91 95979 73182 for custom event quotes across Tiruppur and Tamil Nadu."
+      "question": "What does the ₹1,80,000 Grand Signature package add?",
+      "answer": "It doubles your traditional crew to 2 Traditional Photographers + 2 Traditional Videographers alongside Candid Photo + Candid Video, adds both Pre-Wedding & Post-Wedding Photo + Video shoots, and includes 3 HD Albums (120 sheets total)."
     },
     {
-      "question": "Do you handle commercial garment and factory shoots in Tiruppur?",
-      "answer": "Yes — we shoot apparel, textile products, showrooms, and factory facilities across Tiruppur and surrounding industrial hubs."
+      "question": "Can we customise a package (LED wall, extra crew, or custom events)?",
+      "answer": "Yes! If you want a custom plan tailored to your wedding vision—such as extra candid photographers, LED wall coverage, or multi-day functions—call or WhatsApp +91 95979 73182 for a direct quote."
+    },
+    {
+      "question": "Do you cover only Tiruppur or all over Tamil Nadu?",
+      "answer": "We cover weddings across Tiruppur as well as Coimbatore, Erode, Avinashi, Pollachi, Salem, Madurai, Chennai, and all over Tamil Nadu."
+    },
+    {
+      "question": "How do we confirm availability and book our date?",
+      "answer": "We are open all 7 days (9:30 AM – 8:30 PM). Call +91 95979 73182 or tap WhatsApp to confirm your date immediately."
     }
   ]
 }

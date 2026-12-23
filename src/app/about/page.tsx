@@ -7,9 +7,9 @@ import { getBlurDataUrl } from "@/lib/blur";
 import { StudioMapCard } from "@/components/StudioMapCard";
 
 export const metadata: Metadata = {
-  title: "About AVIS STUDIO Tiruppur | Dhanapal (Siva) • 11+ Years, 1,000+ Weddings",
+  title: "About AVIS STUDIO Tiruppur | Dhanapal (Siva) • 13+ Years, 1,000+ Weddings",
   description:
-    "Meet Dhanapal (Siva) and AVIS Photography & Digital Studio in Tiruppur. 11+ years experience, 1,000+ weddings covered with Nikon Z6 II full-frame cameras.",
+    "Meet Dhanapal (Siva) and AVIS Photography & Digital Studio in Tiruppur. 13+ years experience, 1,000+ weddings covered with latest full-frame cameras and studio gear.",
 };
 
 const STUDIO_PHOTOS = [
@@ -27,15 +27,15 @@ const STUDIO_PHOTOS = [
   },
   {
     src: "/images/ig-bride-closeup.webp",
-    alt: "Close-up Nikon Z6 II bridal portrait with true skin and jewelry tone",
-    label: "Nikon Z6 II Sharpness",
+    alt: "Close-up full-frame bridal portrait with true skin and jewelry tone",
+    label: "Latest Full-Frame Sharpness",
     pos: "object-top",
   },
   {
-    src: "/images/triptych-center.webp",
-    alt: "Golden backlit couple rim lighting photography",
-    label: "Creative Couple Cinema",
-    pos: "object-center",
+    src: "/images/ig-extra-rec-bride.webp",
+    alt: "Editorial reception portrait lighting at AVIS STUDIO Tiruppur",
+    label: "Creative Reception Portraits",
+    pos: "object-top",
   },
 ];
 
@@ -53,13 +53,13 @@ export default function AboutPage() {
     },
     {
       icon: Camera,
-      title: "Nikon Z6 II Full-Frame Precision",
-      body: "Equipped with Nikon Z6 II full-frame cameras, professional Nikon lenses, gimbal stabilization, and dedicated studio lighting for crisp results in any venue.",
+      title: "Latest Full-Frame Precision",
+      body: "Equipped with updated high-end full-frame cameras, precision prime/zoom lenses, gimbal stabilization, and dedicated studio lighting for crisp results in any venue.",
     },
     {
       icon: ShieldCheck,
-      title: "11+ Years & 1,000+ Weddings",
-      body: "Led by Dhanapal (Siva), AVIS Photography & Digital Studio pairs personalized customer service with in-house photo/video editing and 12×36 HD non-tearable album craft.",
+      title: "13+ Years & 1,000+ Weddings",
+      body: "Led by Dhanapal (Siva), AVIS Photography & Digital Studio pairs personalized customer service with in-house photo/video editing and high-quality HD non-tearable album craft.",
     },
   ];
 
@@ -71,10 +71,10 @@ export default function AboutPage() {
             {studio.brand.legalName} • Led by {studio.brand.owner}
           </p>
           <h1 className="font-display text-4xl sm:text-5xl font-semibold text-[var(--ink)]">
-            11+ Years, 1,000+ Weddings in Tiruppur &amp; Tamil Nadu
+            13+ Years, 1,000+ Weddings in Tiruppur &amp; Tamil Nadu
           </h1>
           <p className="text-base text-[var(--ink-muted)] leading-relaxed">
-            Led by <strong>{studio.brand.owner}</strong>, AVIS STUDIO shoots with Nikon Z6 II cameras—handling weddings, candid films, studio portraits, baby shoots, garment photography, and 12×36 HD albums. Open all 7 days (call to confirm).
+            Led by <strong>{studio.brand.owner}</strong>, AVIS STUDIO shoots with latest full-frame cameras &amp; studio tech—handling weddings, candid films, studio portraits, baby shoots, garment photography, and premium HD albums. Open all 7 days (call to confirm).
           </p>
           <div className="flex flex-wrap gap-3 pt-2">
             <Link href="/contact" className="btn-cta">

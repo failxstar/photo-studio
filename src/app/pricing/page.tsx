@@ -16,24 +16,24 @@ export const metadata: Metadata = {
 
 const PACKAGE_VISUALS = [
   {
-    src: "/images/ig-bride-closeup.webp",
+    src: "/images/ig-bride-jhumka.webp",
     title: "Traditional & Bridal",
-    alt: "South Indian bridal jewelry close-up portrait",
+    alt: "South Indian half-saree & bridal temple portrait",
   },
   {
-    src: "/images/ig-bride-whitegown.webp",
+    src: "/images/ig-couple-intimate.webp",
     title: "Candid & Reception",
-    alt: "Embellished reception gown portrait",
+    alt: "Warm candid reception couple close-up portrait",
   },
   {
-    src: "/images/ig-kids-moon.webp",
+    src: "/images/ig-col-77.webp",
     title: "Family & Newborn",
-    alt: "Parents smiling with newborn baby inside studio",
+    alt: "Parents smiling with baby inside Kumar Nagar studio",
   },
   {
-    src: "/images/ig-bride-mustard.webp",
-    title: "12×36 HD Albums & Prints",
-    alt: "Calibrated silk saree portrait for album spreads",
+    src: "/images/ig-col-83.webp",
+    title: "Themes, Gifts & Albums",
+    alt: "Custom themed milestone & studio framing craft",
   },
 ];
 
@@ -64,7 +64,7 @@ export default function PricingPage() {
             Quality Included Across Every Plan
           </p>
           <h2 className="font-display text-3xl font-semibold text-[var(--ink)]">
-            Nikon Z6 II Sharpness &amp; 12×36 HD Album Finish
+            Latest Full-Frame Sharpness &amp; Premium HD Album Finish
           </h2>
         </div>
         <div className="grid grid-cols-2 lg:grid-cols-4 gap-4">

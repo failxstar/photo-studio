@@ -1,8 +1,9 @@
 "use client";
 
-import React, { useState } from "react";
+import React, { useEffect, useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
+import { Pause, Play } from "lucide-react";
 import type { GalleryItem } from "@/lib/cms";
 
 const HOME_TABS = [
@@ -22,6 +23,19 @@ export function HomeGalleriesSection({
   blurDataUrl: string;
 }) {
   const [activeTab, setActiveTab] = useState("All");
+  const [autoCycle, setAutoCycle] = useState(true);
+  const [hoverPaused, setHoverPaused] = useState(false);
+
+  useEffect(() => {
+    if (!autoCycle || hoverPaused) return;
+    const id = window.setInterval(() => {
+      setActiveTab((prev) => {
+        const i = HOME_TABS.findIndex((t) => t.id === prev);
+        return HOME_TABS[(i + 1) % HOME_TABS.length].id;
+      });
+    }, 5000);
+    return () => window.clearInterval(id);
+  }, [autoCycle, hoverPaused]);
 
   const visible =
     activeTab === "All"
@@ -29,7 +43,11 @@ export function HomeGalleriesSection({
       : galleries.filter((g) => g.category === activeTab).slice(0, 4);
 
   return (
-    <section className="py-12 sm:py-16 bg-[var(--bg-alabaster)]">
+    <section
+      className="py-12 sm:py-16 bg-[var(--bg-alabaster)]"
+      onMouseEnter={() => setHoverPaused(true)}
+      onMouseLeave={() => setHoverPaused(false)}
+    >
       <div className="container-editorial space-y-6">
         <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-3">
           <div>
@@ -40,9 +58,28 @@ export function HomeGalleriesSection({
               Best Wedding, Baby &amp; Family Galleries
             </h2>
           </div>
-          <Link href="/portfolio" className="btn-editorial-square">
-            Full Portfolio
-          </Link>
+          <div className="flex items-center gap-2.5">
+            <button
+              type="button"
+              onClick={() => setAutoCycle((p) => !p)}
+              aria-pressed={autoCycle}
+              className={`inline-flex items-center gap-1.5 rounded-full px-3 py-2 text-xs font-medium border transition-colors cursor-pointer ${
+                autoCycle
+                  ? "border-[var(--ink)] bg-[var(--ink)] text-white"
+                  : "border-[var(--border-hairline)] bg-white text-[var(--ink)]"
+              }`}
+            >
+              {autoCycle ? (
+                <Pause className="h-3 w-3" aria-hidden="true" />
+              ) : (
+                <Play className="h-3 w-3" aria-hidden="true" />
+              )}
+              {autoCycle ? "Auto-Browse ON" : "Auto-Browse OFF"}
+            </button>
+            <Link href="/portfolio" className="btn-editorial-square">
+              Full Portfolio
+            </Link>
+          </div>
         </div>
 
         <div
@@ -58,10 +95,13 @@ export function HomeGalleriesSection({
                 type="button"
                 role="tab"
                 aria-selected={active}
-                onClick={() => setActiveTab(tab.id)}
-                className={`rounded-full px-3.5 py-1.5 text-xs font-medium transition-colors cursor-pointer ${
+                onClick={() => {
+                  setAutoCycle(false);
+                  setActiveTab(tab.id);
+                }}
+                className={`rounded-full px-3.5 py-1.5 text-xs font-medium transition-all duration-300 cursor-pointer ${
                   active
-                    ? "bg-[var(--ink)] text-white"
+                    ? "bg-[var(--ink)] text-white shadow-sm"
                     : "border border-[var(--border-hairline)] bg-white text-[var(--ink)] hover:border-[var(--ink)]"
                 }`}
               >
@@ -88,6 +128,7 @@ export function HomeGalleriesSection({
                   src={item.coverImage}
                   alt={item.coverAlt}
                   fill
+                  loading="eager"
                   sizes="(max-width: 768px) 50vw, 25vw"
                   placeholder="blur"
                   blurDataURL={blurDataUrl}

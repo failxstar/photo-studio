@@ -8,7 +8,7 @@ import { getBlurDataUrl } from "@/lib/blur";
 export const metadata: Metadata = {
   title: "Photography & Photo Editing Services in Tiruppur",
   description:
-    "Explore wedding & candid photography, studio portraits, baby & maternity shoots, commercial garment shoots, and 12×36 HD albums at Avis Studio Tiruppur.",
+    "Explore wedding & candid photography, studio portraits, baby & maternity shoots, commercial garment shoots, and high-quality HD albums at Avis Studio Tiruppur.",
 };
 
 const SERVICE_EXTRAS: Record<
@@ -18,41 +18,41 @@ const SERVICE_EXTRAS: Record<
   "wedding-photography": {
     category: "Wedding Events",
     thumbs: [
-      { src: "/images/ig-bride-closeup.webp", alt: "Bridal emerald jewelry close-up" },
-      { src: "/images/triptych-center.webp", alt: "Golden backlit wedding couple" },
-      { src: "/images/ig-couple-reception.webp", alt: "Evening reception family portrait" },
+      { src: "/images/gallery-wedding-1.webp", alt: "Natural window light South Indian bridal portrait" },
+      { src: "/images/gallery-wedding-2.webp", alt: "Traditional Tamil muhurtham ceremony couple frame" },
+      { src: "/images/gallery-wedding-3.webp", alt: "Warm indoor bridal portrait by AVIS STUDIO" },
     ],
   },
   "portrait-studio-sessions": {
     category: "Family & Commercial",
     thumbs: [
       { src: "/images/ig-kid-bluegown.webp", alt: "Toddler in royal blue studio gown" },
-      { src: "/images/ig-boy-chair.webp", alt: "Expecting couple studio portrait" },
+      { src: "/images/ig-new-murugan-baby-2.webp", alt: "Murugan theme baby milestone portrait" },
       { src: "/images/service-portrait-clean.webp", alt: "Traditional child studio portrait" },
     ],
   },
   "commercial-industrial-photography": {
     category: "Family & Commercial",
     thumbs: [
-      { src: "/images/ig-bride-pastel.webp", alt: "Studio apparel and fashion lighting showcase" },
-      { src: "/images/ig-couple-reception.webp", alt: "Evening event & formal apparel lighting" },
-      { src: "/images/service-editing.webp", alt: "Clean executive monochrome portrait" },
+      { src: "/images/ig-new-boutique-silk.webp", alt: "Handloom silk apparel lookbook shot for Tiruppur boutique" },
+      { src: "/images/ig-col-46.webp", alt: "Palace gold arch traditional Tamil wedding couple portrait" },
+      { src: "/images/ig-swastikk.webp", alt: "Tiruppur boutique apparel photography lighting setup" },
     ],
   },
   "photo-editing-restoration": {
     category: "Albums & Printing",
     thumbs: [
-      { src: "/images/edit-after.webp", alt: "Color-graded album portrait" },
-      { src: "/images/ig-bride-moody.webp", alt: "Edited reception bridal print" },
-      { src: "/images/gallery-wedding-4.webp", alt: "High-res framed evening portrait" },
+      { src: "/images/ig-bridal-detail.webp", alt: "Calibrated bridal jewelry and skin tone album print" },
+      { src: "/images/ig-extra-kerala-groom.webp", alt: "Warm bokeh groom portrait prepared for HD album" },
+      { src: "/images/ig-extra-rec-groom.webp", alt: "Custom reception portrait enlargement & frame" },
     ],
   },
   "baby-maternity-shoots": {
     category: "Baby & Newborn",
     thumbs: [
-      { src: "/images/ig-kid-bluegown.webp", alt: "Toddler in royal blue gown" },
-      { src: "/images/ig-kid-ladder.webp", alt: "Smiling girl on white studio ladder" },
-      { src: "/images/ig-maternity-bangle.webp", alt: "Bangle ceremony maternity moment" },
+      { src: "/images/ig-col-71.webp", alt: "Newborn nestled in rustic wooden studio wagon" },
+      { src: "/images/ig-col-74.webp", alt: "Baby girl smiling in pastel wooden chair" },
+      { src: "/images/ig-col-91.webp", alt: "Peaceful sleeping newborn wrapped in soft red silk" },
     ],
   },
 };
@@ -73,7 +73,7 @@ export default function ServicesIndexPage() {
             Photography, Video &amp; Printing Services
           </h1>
           <p className="text-base text-[var(--ink-muted)] leading-relaxed">
-            Weddings, studio portraits, commercial garment shoots, 12×36 HD albums, framing, and instant passport photos — open all 7 days in Tiruppur &amp; across Tamil Nadu.
+            Weddings, studio portraits, commercial garment shoots, high-quality HD albums, framing, and instant passport photos — open all 7 days in Tiruppur &amp; across Tamil Nadu.
           </p>
         </header>
 

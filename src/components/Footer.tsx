@@ -128,7 +128,7 @@ export function Footer({ studio }: { studio: StudioConfig }) {
       </div>
 
       {/* Bottom Bar (consistent clean sans font + extra bottom clearance above floating mobile dock & desktop WhatsApp button) */}
-      <div className="border-t border-white/15 pt-6 pb-24 md:pb-16">
+      <div className="border-t border-white/15 pt-6 pb-28 md:pb-16">
         <div className="container-editorial flex flex-col sm:flex-row items-center justify-between gap-3 text-xs text-white/75">
           <p>
             © {new Date().getFullYear()} {studio.brand.name} • Tiruppur &amp; All Over Tamil Nadu

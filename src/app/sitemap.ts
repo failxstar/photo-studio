@@ -3,6 +3,7 @@ import {
   getBlogPosts,
   getGalleries,
   getLocations,
+  getPricing,
   getServices,
 } from "@/lib/cms";
 import { getSiteUrl } from "@/lib/schema";
@@ -25,6 +26,13 @@ export default function sitemap(): MetadataRoute.Sitemap {
     lastModified: now,
     changeFrequency: "weekly" as const,
     priority: route === "/" ? 1 : 0.85,
+  }));
+
+  const packageRoutes = getPricing().packages.map((pkg) => ({
+    url: `${baseUrl}/packages/${pkg.id}`,
+    lastModified: now,
+    changeFrequency: "monthly" as const,
+    priority: 0.9,
   }));
 
   const serviceRoutes = getServices().map((s) => ({
@@ -57,6 +65,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
 
   return [
     ...staticRoutes,
+    ...packageRoutes,
     ...serviceRoutes,
     ...locationRoutes,
     ...galleryRoutes,

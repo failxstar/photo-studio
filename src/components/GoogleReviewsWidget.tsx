@@ -40,7 +40,7 @@ export function GoogleReviewsWidget({
         rel="noopener noreferrer"
         className="inline-flex items-center gap-1.5 rounded-full border border-[var(--border-hairline)] px-4 py-2 text-xs font-semibold text-[var(--ink)] hover:bg-[var(--bg-sand)] no-underline"
       >
-        Leave a Google Review
+        View Reviews on Google Maps
         <ExternalLink className="h-3.5 w-3.5" aria-hidden="true" />
       </a>
     </div>
