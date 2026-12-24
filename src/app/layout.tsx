@@ -51,13 +51,12 @@ export const viewport: Viewport = {
 export const metadata: Metadata = {
   metadataBase: new URL(getSiteUrl()),
   title: "Avis Studio Tiruppur",
-  robots: process.env.VERCEL_ENV === "preview"
-    ? { index: false, follow: false }
-    : { "max-image-preview": "large", "max-video-preview": -1, "max-snippet": -1 },
+  robots:
+    process.env.VERCEL_ENV === "preview"
+      ? { index: false, follow: false }
+      : { "max-image-preview": "large", "max-video-preview": -1, "max-snippet": -1 },
   verification: { google: process.env.GOOGLE_SITE_VERIFICATION || undefined },
 };
-
-const showIntro = process.env.ENABLE_LOGO_INTRO === "true";
 
 export default function RootLayout({
   children,
@@ -73,14 +72,14 @@ export default function RootLayout({
       className={`${displayFont.variable} ${labelFont.variable} ${sansFont.variable} ${scriptFont.variable}`}
     >
       <head>
-        {showIntro && <script
+        <script
           dangerouslySetInnerHTML={{
-            __html: `try{if(window.location.pathname!=='/'||window.sessionStorage.getItem('avis_splash_shown')==='1'){document.documentElement.classList.add('avis-splash-skip');}}catch(e){}`,
+            __html: `try{if(window.location.pathname!=='/'){document.documentElement.classList.add('avis-splash-skip');}}catch(e){}`,
           }}
-        />}
+        />
       </head>
       <body className="min-h-screen flex flex-col bg-[var(--bg-ivory)] text-[var(--ink)]">
-        {showIntro && <LogoSplashIntro />}
+        <LogoSplashIntro />
         <a
           href="#main-content"
           className="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-[100] focus:rounded-full focus:bg-[var(--ink)] focus:px-4 focus:py-2 focus:text-white"

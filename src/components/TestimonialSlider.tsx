@@ -1,14 +1,30 @@
 "use client";
 
-import React, { useRef, useState } from "react";
+import React, { useEffect, useRef, useState } from "react";
 import Image from "next/image";
-import { ChevronLeft, ChevronRight, Star } from "lucide-react";
+import { ChevronLeft, ChevronRight, Pause, Play, Star } from "lucide-react";
 import type { ReviewItem } from "@/lib/cms";
 
 export function TestimonialSlider({ reviews }: { reviews: ReviewItem[] }) {
   const [index, setIndex] = useState(0);
   const [direction, setDirection] = useState<"next" | "prev">("next");
+  const [hoverPaused, setHoverPaused] = useState(false);
+  const [manualPaused, setManualPaused] = useState(false);
   const touchStartX = useRef<number | null>(null);
+
+  useEffect(() => {
+    if (hoverPaused || manualPaused || reviews.length <= 1) return;
+    const reduceMotion =
+      typeof window !== "undefined" &&
+      window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    if (reduceMotion) return;
+
+    const timer = window.setInterval(() => {
+      setDirection("next");
+      setIndex((i) => (i + 1) % reviews.length);
+    }, 4800);
+    return () => window.clearInterval(timer);
+  }, [hoverPaused, manualPaused, reviews.length]);
 
   const prev = () => {
     setDirection("prev");
@@ -25,7 +41,11 @@ export function TestimonialSlider({ reviews }: { reviews: ReviewItem[] }) {
 
   return (
     <div
-      className="bg-[var(--bg-alabaster)] rounded-none sm:rounded-2xl px-6 py-10 sm:px-12 sm:py-14 touch-pan-y"
+      className="bg-[var(--bg-alabaster)] rounded-none sm:rounded-2xl px-6 py-10 sm:px-12 sm:py-14 touch-pan-y min-h-[380px] flex items-center"
+      onMouseEnter={() => setHoverPaused(true)}
+      onMouseLeave={() => setHoverPaused(false)}
+      onFocusCapture={() => setHoverPaused(true)}
+      onBlurCapture={() => setHoverPaused(false)}
       onTouchStart={(e) => {
         touchStartX.current = e.touches[0]?.clientX ?? null;
       }}
@@ -42,7 +62,7 @@ export function TestimonialSlider({ reviews }: { reviews: ReviewItem[] }) {
         key={`${current.id}-${direction}`}
         className={`${
           direction === "prev" ? "animate-slide-fade-left" : "animate-slide-fade"
-        } grid grid-cols-1 lg:grid-cols-12 gap-10 items-center`}
+        } w-full grid grid-cols-1 lg:grid-cols-12 gap-10 items-center`}
       >
         {current.photo && (
           <div className="lg:col-span-5 relative aspect-[4/5] max-w-md mx-auto w-full rounded-[32px] overflow-hidden bg-[var(--bg-stone)]">
@@ -62,7 +82,16 @@ export function TestimonialSlider({ reviews }: { reviews: ReviewItem[] }) {
               {current.reviewer}
             </h3>
 
-            <div className="flex items-center gap-2">
+            <div className="flex items-center gap-2 shrink-0">
+              <button
+                type="button"
+                onClick={() => setManualPaused((p) => !p)}
+                aria-label={manualPaused ? "Resume auto-advancing reviews" : "Pause auto-advancing reviews"}
+                aria-pressed={manualPaused}
+                className="rounded-full border border-[var(--border-hairline)] bg-white p-2.5 hover:bg-[var(--ink)] hover:text-white transition-all active:scale-95 cursor-pointer"
+              >
+                {manualPaused ? <Play className="h-4 w-4" /> : <Pause className="h-4 w-4" />}
+              </button>
               <button
                 type="button"
                 onClick={prev}

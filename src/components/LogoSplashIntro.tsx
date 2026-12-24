@@ -3,27 +3,17 @@
 import React, { useEffect, useState } from "react";
 import { usePathname } from "next/navigation";
 
-const SPLASH_KEY = "avis_splash_shown";
+let splashShownForPageLoad = false;
 
 export function LogoSplashIntro() {
   const pathname = usePathname();
   const [phase, setPhase] = useState<"visible" | "fading" | "done">("visible");
 
   useEffect(() => {
-    // Only show splash on first visit to Home ("/") per browser tab session
-    if (pathname !== "/") {
+    // Show splash on initial visit or browser reload of Home ("/"), skip on subpages or SPA back-navigation
+    if (pathname !== "/" || splashShownForPageLoad) {
       setPhase("done");
       return;
-    }
-
-    try {
-      if (window.sessionStorage.getItem(SPLASH_KEY) === "1") {
-        setPhase("done");
-        return;
-      }
-      window.sessionStorage.setItem(SPLASH_KEY, "1");
-    } catch {
-      // ignore storage errors
     }
 
     const reduceMotion =
@@ -34,7 +24,10 @@ export function LogoSplashIntro() {
     const hideDelay = reduceMotion ? 650 : 2150;
 
     const t1 = window.setTimeout(() => setPhase("fading"), fadeDelay);
-    const t2 = window.setTimeout(() => setPhase("done"), hideDelay);
+    const t2 = window.setTimeout(() => {
+      splashShownForPageLoad = true;
+      setPhase("done");
+    }, hideDelay);
 
     return () => {
       window.clearTimeout(t1);
@@ -43,11 +36,7 @@ export function LogoSplashIntro() {
   }, [pathname]);
 
   function dismissNow() {
-    try {
-      window.sessionStorage.setItem(SPLASH_KEY, "1");
-    } catch {
-      // ignore
-    }
+    splashShownForPageLoad = true;
     setPhase("fading");
     window.setTimeout(() => setPhase("done"), 350);
   }
