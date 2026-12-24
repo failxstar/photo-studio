@@ -1,4 +1,4 @@
-import type { Metadata } from "next";
+import { pageMetadata } from "@/lib/metadata";
 import Image from "next/image";
 import Link from "next/link";
 import { getReviews, getStudioConfig } from "@/lib/cms";
@@ -6,11 +6,12 @@ import { getBlurDataUrl } from "@/lib/blur";
 import { GoogleReviewsWidget } from "@/components/GoogleReviewsWidget";
 import { ReviewsDirectory } from "@/components/ReviewsDirectory";
 
-export const metadata: Metadata = {
-  title: "Client Reviews & Google Ratings | Avis Studio Tiruppur",
+export const metadata = pageMetadata({
+  path: "/reviews",
+  title: "Avis Studio Tiruppur Reviews | Weddings & Family Portraits",
   description:
-    "Read verified 4.9★ Google reviews from wedding couples, families, and portrait clients in Tiruppur, Coimbatore, and Erode.",
-};
+    "Read what clients in Tiruppur, Coimbatore and Erode say about their wedding coverage, newborn sessions and album printing. Find Avis Studio on Google Maps.",
+});
 
 const HAPPY_CLIENT_FACES = [
   { src: "/images/ig-col-76.webp", alt: "Laughing monochrome newborn portrait at AVIS STUDIO" },

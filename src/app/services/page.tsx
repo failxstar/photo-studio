@@ -1,15 +1,16 @@
-import type { Metadata } from "next";
+import { pageMetadata } from "@/lib/metadata";
 import Image from "next/image";
 import Link from "next/link";
 import { ArrowRight, Check, Images } from "lucide-react";
 import { getServices, getStudioConfig } from "@/lib/cms";
 import { getBlurDataUrl } from "@/lib/blur";
 
-export const metadata: Metadata = {
-  title: "Photography & Photo Editing Services in Tiruppur",
+export const metadata = pageMetadata({
+  path: "/services",
+  title: "Photography & Printing Services in Tiruppur | Avis Studio",
   description:
     "Explore wedding & candid photography, studio portraits, baby & maternity shoots, commercial garment shoots, and high-quality HD albums at Avis Studio Tiruppur.",
-};
+});
 
 const SERVICE_EXTRAS: Record<
   string,
@@ -19,8 +20,8 @@ const SERVICE_EXTRAS: Record<
     category: "Wedding Events",
     thumbs: [
       { src: "/images/gallery-wedding-1.webp", alt: "Natural window light South Indian bridal portrait" },
-      { src: "/images/gallery-wedding-2.webp", alt: "Traditional Tamil muhurtham ceremony couple frame" },
-      { src: "/images/gallery-wedding-3.webp", alt: "Warm indoor bridal portrait by AVIS STUDIO" },
+      { src: "/images/gallery-wedding-2.webp", alt: "Bride in a gown lit from the side against a dark backdrop" },
+      { src: "/images/gallery-wedding-3.webp", alt: "Couple silhouetted against warm orange light" },
     ],
   },
   "portrait-studio-sessions": {
@@ -35,8 +36,8 @@ const SERVICE_EXTRAS: Record<
     category: "Family & Commercial",
     thumbs: [
       { src: "/images/ig-new-boutique-silk.webp", alt: "Handloom silk apparel lookbook shot for Tiruppur boutique" },
-      { src: "/images/ig-col-46.webp", alt: "Palace gold arch traditional Tamil wedding couple portrait" },
-      { src: "/images/ig-swastikk.webp", alt: "Tiruppur boutique apparel photography lighting setup" },
+      { src: "/images/ig-col-90.webp", alt: "Perfume bottle and watches photographed on a black reflective surface" },
+      { src: "/images/ig-new-textile-bridal.webp", alt: "Studio lighting setup for a silk saree shoot" },
     ],
   },
   "photo-editing-restoration": {
@@ -50,7 +51,7 @@ const SERVICE_EXTRAS: Record<
   "baby-maternity-shoots": {
     category: "Baby & Newborn",
     thumbs: [
-      { src: "/images/ig-col-71.webp", alt: "Newborn nestled in rustic wooden studio wagon" },
+      { src: "/images/ig-col-71.webp", alt: "Toddler in blue seated in a wooden studio wagon" },
       { src: "/images/ig-col-74.webp", alt: "Baby girl smiling in pastel wooden chair" },
       { src: "/images/ig-col-91.webp", alt: "Peaceful sleeping newborn wrapped in soft red silk" },
     ],

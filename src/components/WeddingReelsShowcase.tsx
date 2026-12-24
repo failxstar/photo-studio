@@ -139,7 +139,6 @@ export function WeddingReelsShowcase({
   const [progress, setProgress] = useState(0);
   const [modalOpen, setModalOpen] = useState(false);
 
-  const sectionRef = useRef<HTMLElement>(null);
   const mainVideoRef = useRef<HTMLVideoElement>(null);
   const mainAudioRef = useRef<HTMLAudioElement>(null);
   const modalVideoRef = useRef<HTMLVideoElement>(null);
@@ -166,9 +165,8 @@ export function WeddingReelsShowcase({
 
   // Auto-play active spotlight reel when section enters viewport
   useEffect(() => {
-    const sec = sectionRef.current;
     const vid = mainVideoRef.current;
-    if (!sec || !vid || modalOpen) return;
+    if (!vid || modalOpen || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
 
     const observer = new IntersectionObserver(
       (entries) => {
@@ -184,18 +182,9 @@ export function WeddingReelsShowcase({
       { threshold: 0.3 }
     );
 
-    observer.observe(sec);
+    observer.observe(vid);
     return () => observer.disconnect();
   }, [activeReel.id, modalOpen]);
-
-  // Trigger clean reload & play when activeReel changes
-  useEffect(() => {
-    const vid = mainVideoRef.current;
-    if (!vid || modalOpen) return;
-    vid.currentTime = activeReel.startOffset || 0;
-    setProgress(0);
-    vid.play().then(() => setPlaying(true)).catch(() => setPlaying(false));
-  }, [activeReel.id, activeReel.startOffset, modalOpen]);
 
   useEffect(() => {
     const vid = mainVideoRef.current;
@@ -256,7 +245,6 @@ export function WeddingReelsShowcase({
 
   return (
     <section
-      ref={sectionRef}
       id="wedding-reels"
       className={compact ? "space-y-6" : "py-12 sm:py-16 bg-[#161514] text-white"}
     >
@@ -369,7 +357,9 @@ export function WeddingReelsShowcase({
                 muted={activeReel.audioSrc ? true : muted}
                 loop={!autoTour}
                 playsInline
-                preload="auto"
+                preload="none"
+                onPlay={() => setPlaying(true)}
+                onPause={() => setPlaying(false)}
                 onLoadedMetadata={(e) => {
                   const v = e.currentTarget;
                   if (activeReel.startOffset && v.currentTime < activeReel.startOffset && v.duration > activeReel.startOffset + 1) {

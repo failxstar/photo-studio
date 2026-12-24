@@ -6,6 +6,7 @@ import Link from "next/link";
 import { Expand, MapPin } from "lucide-react";
 import type { GalleryImage, GalleryItem } from "@/lib/cms";
 import { Lightbox } from "./Lightbox";
+import { PortfolioMedia } from "./PortfolioMedia";
 import { trackEvent } from "@/lib/analytics";
 
 export function GalleryGrid({
@@ -41,15 +42,14 @@ export function GalleryGrid({
   return (
     <div className="space-y-8">
       {/* Category Filter Pills */}
-      <div className="flex flex-wrap items-center gap-2" role="tablist" aria-label="Filter galleries by category">
+      <div className="flex flex-wrap items-center gap-2" role="group" aria-label="Filter galleries by category">
         {categories.map((cat) => {
           const active = activeCategory === cat;
           return (
             <button
               key={cat}
               type="button"
-              role="tab"
-              aria-selected={active}
+              aria-pressed={active}
               onClick={() => setActiveCategory(cat)}
               className={`rounded-full px-5 py-2 text-sm font-medium transition-colors cursor-pointer ${
                 active
@@ -63,7 +63,10 @@ export function GalleryGrid({
         })}
       </div>
 
-      {/* Responsive Masonry-Style Columns */}
+      <PortfolioMedia key={activeCategory} category={activeCategory} blurDataUrl={blurDataUrl} />
+      <h2 className="font-display text-2xl sm:text-3xl font-semibold text-[var(--ink)]">
+        Full galleries
+      </h2>
       <div className="columns-1 md:columns-2 lg:columns-3 gap-6 space-y-6">
         {filtered.map((gallery) => (
           <article

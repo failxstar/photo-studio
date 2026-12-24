@@ -1,4 +1,5 @@
-import type { Metadata } from "next";
+import { pageMetadata } from "@/lib/metadata";
+import { JsonLd } from "@/components/JsonLd";
 import Image from "next/image";
 import Link from "next/link";
 import { Plus } from "lucide-react";
@@ -8,11 +9,12 @@ import { buildFaqSchema } from "@/lib/schema";
 import { WeddingQuotationsSection } from "@/components/WeddingQuotationsSection";
 import { FaqAccordion } from "@/components/FaqAccordion";
 
-export const metadata: Metadata = {
-  title: "Wedding & Portrait Photography Packages & Pricing in Tiruppur",
+export const metadata = pageMetadata({
+  path: "/pricing",
+  title: "Wedding Photography Packages in Tiruppur | Avis Studio",
   description:
-    "Transparent wedding photography, candid + cinema packages, studio portrait rates, and photo editing add-ons at Avis Studio Tiruppur.",
-};
+    "Compare four wedding packages from ₹50,000 to ₹1,80,000. See which include candid photography, videography, couple shoots, HD albums and framed prints.",
+});
 
 const PACKAGE_VISUALS = [
   {
@@ -23,7 +25,7 @@ const PACKAGE_VISUALS = [
   {
     src: "/images/ig-couple-intimate.webp",
     title: "Candid & Reception",
-    alt: "Warm candid reception couple close-up portrait",
+    alt: "Backlit silhouettes of a couple against a gold background",
   },
   {
     src: "/images/ig-col-77.webp",
@@ -33,7 +35,7 @@ const PACKAGE_VISUALS = [
   {
     src: "/images/ig-col-83.webp",
     title: "Themes, Gifts & Albums",
-    alt: "Custom themed milestone & studio framing craft",
+    alt: "Child in traditional costume with a peacock in a themed studio portrait",
   },
 ];
 
@@ -45,13 +47,11 @@ export default function PricingPage() {
 
   return (
     <div className="pt-20 md:pt-24 pb-16 space-y-14">
-      <script
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(faqSchema) }}
-      />
+      <JsonLd data={faqSchema} />
 
       {/* Quotations with EN / Tamil Switch + Mobile Price Tabs + Obsidian/Gold WhatsApp CTAs */}
       <WeddingQuotationsSection
+        standalone
         packages={pricing.packages}
         urgencyNote={pricing.urgencyNote}
         whatsappNumber={studio.brand.whatsappNumber}

@@ -10,6 +10,9 @@
     "start": "next start",
     "lint": "eslint .",
     "typecheck": "tsc --noEmit",
+    "seo:check": "node scripts/check-seo.mjs",
+    "portfolio:check": "node scripts/check-portfolio.mjs",
+    "seo:queries": "node scripts/seo-queries.mjs",
     "generate:placeholders": "node scripts/generate-placeholders.mjs"
   },
   "dependencies": {

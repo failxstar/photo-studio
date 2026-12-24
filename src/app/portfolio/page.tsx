@@ -1,57 +1,16 @@
-import type { Metadata } from "next";
-import Image from "next/image";
+import { pageMetadata } from "@/lib/metadata";
 import Link from "next/link";
 import { getGalleries, getStudioConfig } from "@/lib/cms";
 import { getBlurDataUrl } from "@/lib/blur";
 import { GalleryGrid } from "@/components/GalleryGrid";
 import { WeddingReelsShowcase } from "@/components/WeddingReelsShowcase";
 
-export const metadata: Metadata = {
-  title: "Portfolio & Wedding Galleries in Tiruppur",
+export const metadata = pageMetadata({
+  path: "/portfolio",
+  title: "Wedding & Studio Photo Galleries in Tiruppur | Avis Studio",
   description:
-    "Browse candid weddings, engagements, Kumar Nagar studio family portraits, newborn shoots, and photo restorations by Avis Studio Tiruppur.",
-};
-
-const EXTRA_PORTFOLIO_SHOTS: {
-  src: string;
-  alt: string;
-  posClass?: string;
-}[] = [
-  {
-    src: "/images/ig-col-34.webp",
-    alt: "Creative family silhouette framed against glowing studio moon",
-  },
-  {
-    src: "/images/ig-col-48.webp",
-    alt: "Traditional South Indian baby shower celebration portraits",
-  },
-  {
-    src: "/images/ig-col-66.webp",
-    alt: "Festive holiday themed toddler studio portrait",
-  },
-  {
-    src: "/images/ig-col-87.webp",
-    alt: "Playful first birthday cake smash studio session",
-  },
-  {
-    src: "/images/ig-col-98.webp",
-    alt: "Newborn baby wrapped in royal blue silk inside woven nest",
-  },
-  {
-    src: "/images/ig-col-99.webp",
-    alt: "Peaceful floral basket newborn milestone portrait",
-  },
-  {
-    src: "/images/ig-col-100.webp",
-    alt: "Sleeping newborn holding pastel plush teddy bear",
-    posClass: "object-center",
-  },
-  {
-    src: "/images/ig-col-102.webp",
-    alt: "Soft studio lighting newborn close-up in azure drape",
-    posClass: "object-center",
-  },
-];
+    "Browse Tamil wedding films, engagement photos, family portraits, newborn sessions and garment photography from Avis Studio in Tiruppur.",
+});
 
 export default function PortfolioPage() {
   const galleries = getGalleries();
@@ -69,36 +28,12 @@ export default function PortfolioPage() {
             Wedding, Baby &amp; Studio Galleries
           </h1>
           <p className="text-base text-[var(--ink-muted)] leading-relaxed">
-            Pick a category below or tap any photo to view it full-screen.
+            Choose a category, open a photo or play a reel from @avisstudiotirupur.
           </p>
         </header>
 
         <GalleryGrid galleries={galleries} blurDataUrl={blur} />
 
-        {/* Extra Highlight Portraits */}
-        <section className="space-y-4 pt-4">
-          <h2 className="font-display text-2xl sm:text-3xl font-semibold text-[var(--ink)]">
-            More Studio &amp; Outdoor Highlights
-          </h2>
-          <div className="grid grid-cols-2 lg:grid-cols-4 gap-4">
-            {EXTRA_PORTFOLIO_SHOTS.map((shot) => (
-              <div
-                key={shot.src}
-                className="relative aspect-[4/5] rounded-2xl overflow-hidden border border-[var(--border-hairline)] bg-[var(--bg-sand)]"
-              >
-                <Image
-                  src={shot.src}
-                  alt={shot.alt}
-                  fill
-                  sizes="(max-width: 768px) 50vw, 25vw"
-                  placeholder="blur"
-                  blurDataURL={blur}
-                  className={`object-cover ${shot.posClass ?? "object-[center_18%]"}`}
-                />
-              </div>
-            ))}
-          </div>
-        </section>
       </div>
 
       {/* Playable Wedding & Baby Reels */}

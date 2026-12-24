@@ -35,15 +35,15 @@ const FALLBACK_POSTS = [
   },
   {
     id: "ig5",
-    caption: "Smiling newlywed couple walking through ancient stone temple mandapam",
-    image: "/images/ig-new-saree-couple-2.webp",
+    caption: "A couple in pink and white by the temple pillars",
+    image: "/images/ig-col-49.webp",
     pos: "object-top",
     permalink: "https://www.instagram.com/avisstudiotirupur/?hl=en",
   },
   {
     id: "ig6",
-    caption: "South Indian silk saree bride outdoor botanical portrait",
-    image: "/images/ig-extra-swastikk-bride.webp",
+    caption: "A close-up of the bride’s jewellery and henna",
+    image: "/images/ig-col-22.webp",
     pos: "object-top",
     permalink: "https://www.instagram.com/avisstudiotirupur/?hl=en",
   },
@@ -63,8 +63,8 @@ const FALLBACK_POSTS = [
   },
   {
     id: "ig9",
-    caption: "Golden backlit smoky silhouette reception couple",
-    image: "/images/ig-couple-intimate.webp",
+    caption: "Reception groom framed by blue curtains",
+    image: "/images/ig-extra-rec-groom.webp",
     pos: "object-center",
     permalink: "https://www.instagram.com/avisstudiotirupur/?hl=en",
   },
@@ -144,7 +144,7 @@ export function InstagramFeed({
                 src={post.image}
                 alt={post.caption}
                 fill
-                loading="eager"
+                loading="lazy"
                 sizes="(max-width: 640px) 50vw, (max-width: 1024px) 33vw, 25vw"
                 placeholder={blurDataUrl ? "blur" : "empty"}
                 blurDataURL={blurDataUrl}

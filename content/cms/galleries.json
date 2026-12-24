@@ -17,8 +17,8 @@
     "storyIntro": "Crisp, timeless bridal and wedding portraits across Tiruppur and Tamil Nadu.",
     "images": [
       { "src": "/images/gallery-engagement-1.webp", "alt": "Couple walking hand-in-hand in traditional silk attire", "width": 960, "height": 470, "caption": "Heritage courtyard couple walk after muhurtham." },
-      { "src": "/images/gallery-engagement-2.webp", "alt": "Outdoor couple ceremony portrait by AVIS STUDIO", "width": 960, "height": 720, "caption": "Relaxed outdoor post-ritual couple framing." },
-      { "src": "/images/gallery-engagement-3.webp", "alt": "Smiling traditional couple portrait in Tamil Nadu", "width": 960, "height": 720, "caption": "Candid smiles and classic Kanjeevaram silk texture." }
+      { "src": "/images/gallery-engagement-2.webp", "alt": "Woman in a pink saree standing beside a carved temple tower", "width": 960, "height": 960, "caption": "Outdoor portrait at the temple entrance." },
+      { "src": "/images/gallery-engagement-3.webp", "alt": "Bride in orange silk in front of a gold lotus", "width": 941, "height": 1254, "caption": "Warm studio lighting on silk and gold." }
     ]
   },
   {
@@ -36,10 +36,10 @@
     "featured": true,
     "challenge": "Soft window-lit depth and clean editorial posing for reception gowns and outdoor couple sessions.",
     "result": "Balanced reception lighting, candid highlights, and full cinema reels.",
-    "storyIntro": "Relaxed reception portraits, seaside pre-wedding moments, and candid couple stories.",
+    "storyIntro": "Relaxed reception portraits, outdoor pre-wedding moments and candid couple stories.",
     "images": [
       { "src": "/images/ig-bride-whitegown.webp", "alt": "Seated bridal portrait in white reception gown", "width": 1064, "height": 1418, "caption": "Embellished white reception gown portrait." },
-      { "src": "/images/ig-col-38.webp", "alt": "Couple walking along coastal shoreline against sky backdrop", "width": 1079, "height": 607, "caption": "Widescreen outdoor couple save-the-date session." },
+      { "src": "/images/ig-col-38.webp", "alt": "Couple holding hands beneath a double rainbow", "width": 1079, "height": 607, "caption": "Outdoor save-the-date portrait." },
       { "src": "/images/ig-col-47.webp", "alt": "Editorial monochrome and color composite reception spread", "width": 1078, "height": 565, "caption": "Custom composite portrait finish." }
     ]
   },
@@ -62,7 +62,7 @@
     "images": [
       { "src": "/images/ig-kids-moon.webp", "alt": "Parents smiling with newborn baby on dark canvas", "width": 1200, "height": 1200, "caption": "Family newborn studio portrait." },
       { "src": "/images/ig-col-63.webp", "alt": "Multi-generation extended family portrait spread in studio", "width": 1200, "height": 900, "caption": "Extended family reunion composite layout." },
-      { "src": "/images/ig-col-64.webp", "alt": "Extended family sisters posing in outdoor coconut grove", "width": 1200, "height": 1500, "caption": "Outdoor family group session in natural light." }
+      { "src": "/images/ig-col-64.webp", "alt": "Family dressed in cream walking together among trees", "width": 1200, "height": 1500, "caption": "Outdoor family group session in natural light." }
     ]
   },
   {
@@ -84,7 +84,7 @@
     "images": [
       { "src": "/images/ig-baby-krishna.webp", "alt": "Baby Krishna themed portrait with flute", "width": 1200, "height": 1600, "caption": "Janmashtami Baby Krishna theme." },
       { "src": "/images/ig-kid-ladder.webp", "alt": "Smiling girl in pastel pink pavadai on studio ladder", "width": 1200, "height": 1600, "caption": "Pastel pavadai studio milestone." },
-      { "src": "/images/gallery-portrait-2.webp", "alt": "Expressive child studio portrait with clean softbox light", "width": 960, "height": 1280, "caption": "Crisp kids studio framing." }
+      { "src": "/images/gallery-portrait-2.webp", "alt": "Two girls in gold and pink dresses against a blue backdrop", "width": 960, "height": 1280, "caption": "A portrait together in soft window light." }
     ]
   },
   {
@@ -96,7 +96,7 @@
     "venue": "Temple Mandapams & Family Halls",
     "date": "2026-09-25",
     "coverImage": "/images/ig-maternity-bangle.webp",
-    "coverAlt": "Traditional monochrome corridor portrait captured by AVIS STUDIO Tiruppur",
+    "coverAlt": "Black and white double portrait in traditional dress",
     "width": 720,
     "height": 1280,
     "featured": false,
@@ -104,9 +104,9 @@
     "result": "Heirloom HD non-tearable albums, wall frames, and heartfelt highlights.",
     "storyIntro": "Authentic South Indian ceremonies, temple family portraits, and cherished traditions.",
     "images": [
-      { "src": "/images/ig-maternity-bangle.webp", "alt": "Timeless monochrome ceremony corridor portrait", "width": 720, "height": 1280, "caption": "Natural-light corridor frame." },
-      { "src": "/images/ig-col-67.webp", "alt": "Traditional temple siblings celebration collage", "width": 1200, "height": 1500, "caption": "Custom family celebration layout." },
-      { "src": "/images/ig-extra-fam-silhouette.webp", "alt": "Dramatic studio family silhouette artwork", "width": 1200, "height": 1200, "caption": "Fine-art backlit studio silhouette." }
+      { "src": "/images/ig-maternity-bangle.webp", "alt": "Side profile paired with a full-length portrait in a saree", "width": 720, "height": 1280, "caption": "Two perspectives in monochrome." },
+      { "src": "/images/ig-col-67.webp", "alt": "Outdoor portrait collage of a father and child", "width": 1200, "height": 1500, "caption": "Custom family celebration layout." },
+      { "src": "/images/ig-extra-fam-silhouette.webp", "alt": "Family silhouettes against a bright crescent moon", "width": 1080, "height": 1350, "caption": "Backlit family studio portrait." }
     ]
   },
   {
@@ -124,7 +124,7 @@
     "featured": false,
     "challenge": "Capturing genuine giggles from 6-month to 2-year-old babies on custom studio props.",
     "result": "Patient 45-minute relaxed studio sessions with multiple outfit changes.",
-    "storyIntro": "Custom wooden benches, mint vintage chairs, pattu pavadai frames, and sleeping newborn wraps.",
+    "storyIntro": "Baby portraits with a curved wooden bench, mint chair and traditional pattu pavadai.",
     "images": [
       { "src": "/images/ig-extra-baby-bench.webp", "alt": "Baby girl in floral dress seated on wooden studio bench", "width": 1080, "height": 1080, "caption": "Classic curved wooden bench milestone." },
       { "src": "/images/ig-extra-baby-tulle.webp", "alt": "Baby girl in blue and pink tulle frock beside mint chair", "width": 1080, "height": 1080, "caption": "Pastel tulle & mint wooden chair set." },
@@ -135,7 +135,7 @@
     "slug": "newborn-themed-sleeper-collection",
     "title": "Newborn & Sibling Crescent Moon Themes — Tiruppur",
     "coupleNames": "Newborn & Kids Themes",
-    "category": "Candid Wedding",
+    "category": "Baby & Newborn",
     "location": "Kumar Nagar, Tiruppur",
     "venue": "AVIS STUDIO Concept Stage",
     "date": "2026-10-12",
@@ -149,8 +149,8 @@
     "storyIntro": "Festive wooden props, twin moon setups, and peaceful sleeping newborn wraps inside our studio.",
     "images": [
       { "src": "/images/ig-extra-fam-newborn.webp", "alt": "Toddler in festive outfit sitting in wooden crate", "width": 1200, "height": 1200, "caption": "Warm bokeh festive studio theme." },
-      { "src": "/images/ig-col-103.webp", "alt": "Sleeping newborn wrapped in green inside miniature wooden crib", "width": 1080, "height": 1350, "caption": "Organic green-leaf minimalist newborn setup." },
-      { "src": "/images/ig-col-94.webp", "alt": "Two young sisters posing with bright moon studio prop", "width": 1200, "height": 1200, "caption": "Custom sibling crescent moon setup." }
+      { "src": "/images/ig-col-103.webp", "alt": "Sleeping newborn wrapped in green inside a miniature wooden crib", "width": 1200, "height": 1200, "caption": "Newborn portrait with a green wrap and yellow flowers." },
+      { "src": "/images/ig-col-94.webp", "alt": "Two children posing beside a yellow crescent moon and colourful stars", "width": 1200, "height": 1200, "caption": "Custom sibling crescent moon setup." }
     ]
   },
   {
@@ -193,8 +193,8 @@
     "storyIntro": "In-house album layout, proof review, and precision print calibration for HD layflat books.",
     "images": [
       { "src": "/images/ig-col-53.webp", "alt": "Custom birthday graphic album layout for kids", "width": 1080, "height": 1350, "caption": "Custom typography & composite birthday spread." },
-      { "src": "/images/ig-col-65.webp", "alt": "First birthday studio balloon setup album collage", "width": 1200, "height": 1500, "caption": "Colorful multi-frame birthday spread." },
-      { "src": "/images/ig-col-73.webp", "alt": "Split-frame newborn & studio baby keepsake sheet", "width": 1080, "height": 1350, "caption": "Paired milestone spread ready for HD printing." }
+      { "src": "/images/ig-col-65.webp", "alt": "Second birthday collage with a large number two and balloons", "width": 1200, "height": 1500, "caption": "Colourful multi-frame birthday spread." },
+      { "src": "/images/ig-col-73.webp", "alt": "Two smiling baby portraits on a bright pink background", "width": 1080, "height": 1350, "caption": "Paired milestone spread ready for HD printing." }
     ]
   },
   {
@@ -206,7 +206,7 @@
     "venue": "AVIS STUDIO Framing Desk",
     "date": "2026-10-14",
     "coverImage": "/images/ig-extra-dad-baby.webp",
-    "coverAlt": "Father carrying smiling child on shoulders for wall frame print",
+    "coverAlt": "Family in red posing in front of a decorated Christmas tree",
     "width": 1200,
     "height": 1600,
     "featured": false,
@@ -214,7 +214,7 @@
     "result": "Large framed prints, matte lamination, table calendars, and birthday event memory books.",
     "storyIntro": "Turn favorite family hugs, kids portraits, and celebrations into framed wall art at 60 Feet Road.",
     "images": [
-      { "src": "/images/ig-extra-dad-baby.webp", "alt": "Father carrying child on shoulders with warm bokeh lights", "width": 1200, "height": 1600, "caption": "Vibrant family frame ready for living room walls." },
+      { "src": "/images/ig-extra-dad-baby.webp", "alt": "Family in matching red outfits with a child on dad’s shoulders", "width": 1200, "height": 1600, "caption": "Christmas family portrait for a wall frame." },
       { "src": "/images/ig-extra-mom-baby.webp", "alt": "High-key pure white father and baby studio frame", "width": 1200, "height": 798, "caption": "Minimal high-key print for modern wall frames." },
       { "src": "/images/ig-col-88.webp", "alt": "Joyful family cutting birthday cake at colorful hall celebration", "width": 1080, "height": 1350, "caption": "Family birthday celebration hall coverage." }
     ]

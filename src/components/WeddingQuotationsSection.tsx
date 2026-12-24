@@ -21,14 +21,17 @@ const SHORT_SUBS: Record<string, string> = {
 };
 
 export function WeddingQuotationsSection({
+  standalone = false,
   packages,
   urgencyNote,
   whatsappNumber,
 }: {
+  standalone?: boolean;
   packages: PricingPackage[];
   urgencyNote: string;
   whatsappNumber: string;
 }) {
+  const Heading = standalone ? "h1" : "h2";
   const defaultIdx = Math.max(
     0,
     packages.findIndex((p) => p.popular)
@@ -56,9 +59,9 @@ export function WeddingQuotationsSection({
             Transparent Packages • {urgencyNote}
           </p>
 
-          <h2 className="font-display text-3xl sm:text-5xl italic font-normal text-[var(--ink)]">
-            Wedding Packages
-          </h2>
+          <Heading className="font-display text-3xl sm:text-5xl italic font-normal text-[var(--ink)]">
+            {standalone ? "Wedding Photography Packages in Tiruppur" : "Wedding Packages"}
+          </Heading>
 
           <p className="text-sm sm:text-base text-[var(--ink-muted)]">
             Pick or swipe a plan below, or tap any package to see what is included. All 4 feature high-quality HD non-tearable albums.
@@ -236,8 +239,8 @@ export function WeddingQuotationsSection({
         </div>
 
         <div className="text-center">
-          <Link href="/pricing" className="btn-editorial-square">
-            View Full Package Add-Ons &amp; FAQs
+          <Link href={standalone ? "/blog/wedding-photography-cost-tiruppur" : "/pricing"} className="btn-editorial-square">
+            {standalone ? "What affects wedding photography costs?" : "View Full Package Add-Ons & FAQs"}
           </Link>
         </div>
       </div>

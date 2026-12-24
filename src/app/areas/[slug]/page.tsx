@@ -9,6 +9,8 @@ import {
   getStudioConfig,
 } from "@/lib/cms";
 import { buildBreadcrumbSchema } from "@/lib/schema";
+import { pageMetadata } from "@/lib/metadata";
+import { JsonLd } from "@/components/JsonLd";
 
 export function generateStaticParams() {
   return getLocations().map((l) => ({ slug: l.slug }));
@@ -22,10 +24,11 @@ export async function generateMetadata({
   const { slug } = await params;
   const location = getLocationBySlug(slug);
   if (!location) return {};
-  return {
+  return pageMetadata({
+    path: `/areas/${location.slug}`,
     title: location.seoTitle,
     description: location.seoDescription,
-  };
+  });
 }
 
 export default async function LocationPage({
@@ -47,10 +50,7 @@ export default async function LocationPage({
 
   return (
     <div className="pt-28 pb-16 space-y-14">
-      <script
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumb) }}
-      />
+      <JsonLd data={breadcrumb} />
 
       <header className="container-editorial max-w-4xl space-y-5">
         <span className="inline-flex items-center gap-1.5 rounded-full bg-[var(--bg-sand)] px-3.5 py-1 text-xs font-semibold text-[var(--primary)]">
@@ -114,24 +114,30 @@ export default async function LocationPage({
 
       <section className="container-editorial space-y-6">
         <h2 className="font-display text-3xl font-semibold text-[var(--ink)]">
-          Services Available in {location.city}
+          Planning a shoot in {location.city}
         </h2>
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
-          {services.map((s) => (
-            <Link
-              key={s.slug}
-              href={`/services/${s.slug}`}
-              className="rounded-xl border border-[var(--border-hairline)] bg-white p-5 hover:border-[var(--primary)] no-underline space-y-1.5"
-            >
-              <p className="text-xs font-semibold text-[var(--accent-cta)]">
-                From {s.startingPrice}
-              </p>
-              <h3 className="font-display text-2xl font-semibold text-[var(--ink)]">
-                {s.shortTitle}
-              </h3>
-              <p className="text-xs text-[var(--ink-muted)]">{s.summary}</p>
-            </Link>
-          ))}
+        <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+          {location.shoots.map((shoot) => {
+            const service = services.find((item) => item.slug === shoot.service);
+            if (!service) throw new Error(`Unknown service ${shoot.service} in ${slug}`);
+            return (
+              <Link
+                key={shoot.title}
+                href={`/services/${service.slug}`}
+                className="rounded-xl border border-[var(--border-hairline)] bg-white p-6 hover:border-[var(--primary)] no-underline space-y-3"
+              >
+                <h3 className="font-display text-2xl font-semibold text-[var(--ink)]">
+                  {shoot.title}
+                </h3>
+                <p className="text-base leading-relaxed text-[var(--ink-muted)]">{shoot.tip}</p>
+                <p className="text-sm font-semibold text-[var(--accent-cta)]">{service.shortTitle} →</p>
+              </Link>
+            );
+          })}
+        </div>
+        <div className="flex flex-wrap gap-4">
+          <Link href="/pricing" className="btn-outline">Compare wedding package prices</Link>
+          <Link href="/services" className="btn-outline">All studio services</Link>
         </div>
       </section>
 

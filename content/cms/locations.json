@@ -3,10 +3,32 @@
     "slug": "tiruppur",
     "city": "Tiruppur",
     "regionLabel": "Home Studio & Primary City",
-    "seoTitle": "Best Wedding & Portrait Photographer in Tiruppur | Avis Studio",
-    "seoDescription": "Looking for a wedding or portrait photographer in Tiruppur or anywhere in Tamil Nadu? Visit AVIS STUDIO on 60 Feet Road, Kumar Nagar East, Tiruppur 641602. Open all 7 days.",
-    "headline": "Wedding, Portrait & Commercial Studio in Tiruppur (Serving All Over Tamil Nadu)",
-    "intro": "Located on 60 Feet Road near Bishop School in Kumar Nagar East, Tiruppur 641602, AVIS STUDIO has covered over 1,000 weddings across Tiruppur and all over Tamil Nadu.",
+    "seoTitle": "Photo Studio in Kumar Nagar, Tiruppur | Avis Studio",
+    "seoDescription": "Find our photo studio near Bishop School on 60 Feet Road, Tiruppur. Walk in for passport photos, compare wedding albums or book family and garment shoots.",
+    "headline": "Visit our photo studio in Kumar Nagar, Tiruppur",
+    "intro": "Our studio is on 60 Feet Road near Bishop School in Kumar Nagar East, Tiruppur (Tirupur) 641602. We’re open every day from 9:30 am to 8:30 pm. Bring an old print for restoration or stop by to see the finish of a wedding album in person.",
+    "shoots": [
+      {
+        "service": "portrait-studio-sessions",
+        "title": "Passport and ID photos on 60 Feet Road",
+        "tip": "Bring the size, background colour and file requirements from your application. If you need prints for two different applications, show us both sets of instructions before we take the photo."
+      },
+      {
+        "service": "commercial-industrial-photography",
+        "title": "Garment photography for Tiruppur exporters",
+        "tip": "Bring one finished sample, its colour variants and an example of your buyer’s catalogue. We can plan the front, back and detail views before you send the full collection."
+      },
+      {
+        "service": "wedding-photography",
+        "title": "Wedding coverage from home to the mandapam",
+        "tip": "Share the addresses for both getting-ready locations and the hall. If family rituals overlap, mark the times so we can discuss whether you need separate crews."
+      },
+      {
+        "service": "baby-maternity-shoots",
+        "title": "Newborn and family portraits in Kumar Nagar",
+        "tip": "Tell us when your baby usually rests and which relatives will join the portrait. We can plan sibling and grandparent photos around feeding breaks."
+      }
+    ],
     "neighborhoods": [
       "Kumar Nagar",
       "T.N.K. Puram",
@@ -30,11 +52,23 @@
   {
     "slug": "coimbatore",
     "city": "Coimbatore",
-    "regionLabel": "45 Mins from Studio",
-    "seoTitle": "Wedding & Candid Photographers Serving Coimbatore | Avis Studio",
+    "regionLabel": "On location from Tiruppur",
+    "seoTitle": "Candid Wedding Photography in Coimbatore | Avis Studio",
     "seoDescription": "Candid wedding photography, pre-wedding shoots, and cinematic films in Coimbatore by Avis Studio Tiruppur. Transparent pricing and fast delivery.",
     "headline": "Candid Wedding & Portrait Photography in Coimbatore",
-    "intro": "Just under an hour via NH544, our Tiruppur crew regularly shoots grand mandapam weddings, boutique garden ceremonies, and outdoor couple sessions across Coimbatore.",
+    "intro": "Our Tiruppur crew travels to Coimbatore for mandapam weddings, garden receptions and outdoor couple portraits. Send the venue pin and time of your first ceremony when checking dates.",
+    "shoots": [
+      {
+        "service": "wedding-photography",
+        "title": "Candid photos and reception films in Coimbatore",
+        "tip": "If the bride is getting ready in Peelamedu and the reception is in Neelambur, allow time for the drive and a lighting check at the hall. A separate candid photographer can cover arrivals while the traditional team takes stage portraits."
+      },
+      {
+        "service": "commercial-industrial-photography",
+        "title": "Corporate events and exhibitions",
+        "tip": "For a trade show at CODISSIA, include the hall, stall number and exhibitor entry time in your brief. Plan a clean stand photograph before visitors arrive, then schedule demonstrations and team photos."
+      }
+    ],
     "neighborhoods": [
       "RS Puram",
       "Race Course",
@@ -52,16 +86,28 @@
       "Brookefields & Race Course Heritage Venues"
     ],
     "travelNote": "Seamless coverage across Coimbatore with our full multi-camera crew and dedicated backup gear.",
-    "localHighlight": "Coimbatore families love our blend of Tiruppur hospitality, honest transparent pricing, and editorial skin-tone editing without luxury-agency markups."
+    "localHighlight": "Ask the hall manager when the stage lights will be switched on so we can check how the colours look on silk and jewellery before the reception."
   },
   {
     "slug": "erode",
     "city": "Erode",
-    "regionLabel": "50 Mins from Studio",
+    "regionLabel": "Erode & Perundurai",
     "seoTitle": "Wedding & Event Photography in Erode | Avis Studio",
     "seoDescription": "Trusted wedding photography, traditional + candid teams, and family portraits in Erode and Perundurai by Avis Studio.",
     "headline": "Wedding & Family Photography Across Erode & Perundurai",
     "intro": "From vibrant Kongu weddings in Perundurai and Bhavani to multi-day celebrations in Erode town, Avis Studio brings calm coordination and rich documentary imagery.",
+    "shoots": [
+      {
+        "service": "wedding-photography",
+        "title": "Early muhurtham photography in Perundurai",
+        "tip": "For a dawn wedding, share the hall opening time as well as the muhurtham. Tell us which side of the family has rituals before sunrise and nominate a relative to gather elders for group photos."
+      },
+      {
+        "service": "baby-maternity-shoots",
+        "title": "Valaikappu and baby shower photography in Erode",
+        "tip": "Share the order in which relatives will present bangles. Set aside a few minutes before guests arrive for a maternity portrait, then plan a family photograph while everyone is together."
+      }
+    ],
     "neighborhoods": [
       "Perundurai",
       "Brough Road",
@@ -82,11 +128,23 @@
   {
     "slug": "pollachi-avinashi",
     "city": "Pollachi & Avinashi",
-    "regionLabel": "20–60 Mins from Studio",
-    "seoTitle": "Pre-Wedding & Wedding Photography in Avinashi & Pollachi | Avis Studio",
+    "regionLabel": "Outdoor & temple sessions",
+    "seoTitle": "Pollachi Pre-Wedding Shoots & Avinashi Weddings | Avis Studio",
     "seoDescription": "Scenic coconut grove pre-wedding shoots in Pollachi and temple weddings in Avinashi photographed by Avis Studio Tiruppur.",
     "headline": "Temple Weddings in Avinashi & Scenic Shoots in Pollachi",
-    "intro": "Whether you are tying the knot at Avinashiappar Temple or dreaming of misty coconut-grove pre-wedding portraits in Pollachi and Valparai foothills, our team knows the exact golden-hour light.",
+    "intro": "Plan a pre-wedding portrait session among Pollachi’s coconut groves or family wedding photographs in Avinashi. Our crew travels from Kumar Nagar, Tiruppur.",
+    "shoots": [
+      {
+        "service": "portrait-studio-sessions",
+        "title": "Pre-wedding portraits in Pollachi",
+        "tip": "For a sunrise shoot, confirm the estate’s gate opening time, permission for a professional camera and a private space to change. Ask about a covered veranda as a backup if it rains."
+      },
+      {
+        "service": "wedding-photography",
+        "title": "Temple wedding photography in Avinashi",
+        "tip": "Check with the temple office where photography, video and lighting are permitted. Choose a meeting spot outside the restricted areas for family portraits after the ceremony."
+      }
+    ],
     "neighborhoods": [
       "Avinashi",
       "Palladam",

@@ -1,4 +1,4 @@
-import type { Metadata } from "next";
+import { pageMetadata } from "@/lib/metadata";
 import Image from "next/image";
 import Link from "next/link";
 import { Award, Camera, Heart, MapPin, ShieldCheck } from "lucide-react";
@@ -6,11 +6,14 @@ import { getStudioConfig } from "@/lib/cms";
 import { getBlurDataUrl } from "@/lib/blur";
 import { StudioMapCard } from "@/components/StudioMapCard";
 
-export const metadata: Metadata = {
-  title: "About AVIS STUDIO Tiruppur | Dhanapal (Siva) • 13+ Years, 1,000+ Weddings",
+export const metadata = pageMetadata({
+  path: "/about",
+  title: "About Avis Studio Tiruppur | Meet Dhanapal (Siva)",
+  image: "/images/siva-avis-studio.webp",
+  imageAlt: "Dhanapal (Siva), owner of Avis Studio Tiruppur, holding his Nikon camera",
   description:
-    "Meet Dhanapal (Siva) and AVIS Photography & Digital Studio in Tiruppur. 13+ years experience, 1,000+ weddings covered with latest full-frame cameras and studio gear.",
-};
+    "Meet Dhanapal (Siva) and the photography team behind 1,000+ weddings. Explore our Kumar Nagar studio, portrait lighting and in-house album work.",
+});
 
 const STUDIO_PHOTOS = [
   {
@@ -21,8 +24,8 @@ const STUDIO_PHOTOS = [
   },
   {
     src: "/images/gallery-portrait-3.webp",
-    alt: "Studio group portrait session on dark slate backdrop",
-    label: "Studio Group Portraits",
+    alt: "Four people at a corporate presentation on stage",
+    label: "Corporate Event Photography",
     pos: "object-center",
   },
   {
@@ -86,16 +89,16 @@ export default function AboutPage() {
           </div>
         </div>
 
-        <div className="lg:col-span-6 relative aspect-[4/5] max-w-md mx-auto w-full rounded-2xl overflow-hidden border border-[var(--border-hairline)] bg-[var(--bg-sand)]">
+        <div className="lg:col-span-6 relative aspect-square max-w-md mx-auto w-full rounded-2xl overflow-hidden border border-[var(--border-hairline)] bg-[var(--bg-sand)]">
           <Image
-            src="/images/about-studio.webp"
-            alt="Dhanapal (Siva), owner of AVIS STUDIO Tiruppur"
+            src="/images/siva-avis-studio.webp"
+            alt="Dhanapal (Siva), owner of Avis Studio Tiruppur, holding his Nikon camera"
             fill
             priority
             sizes="(max-width: 1024px) 100vw, 448px"
             placeholder="blur"
             blurDataURL={blur}
-            className="object-cover object-[center_12%]"
+            className="object-cover"
           />
         </div>
       </section>

@@ -54,6 +54,7 @@ export function RevealSection({
   return (
     <div
       ref={ref}
+      data-reveal=""
       style={{ transitionDelay: `${delayMs}ms` }}
       className={`will-change-[opacity,transform] transition-[opacity,transform] duration-[650ms] ease-[cubic-bezier(0.22,1,0.36,1)] ${
         visible ? visibleClass : hiddenClass

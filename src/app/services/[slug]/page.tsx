@@ -4,13 +4,16 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { Check, Images, MapPin, Phone } from "lucide-react";
 import {
+  getBlogPosts,
   getLocations,
   getServiceBySlug,
   getServices,
   getStudioConfig,
 } from "@/lib/cms";
 import { getBlurDataUrl } from "@/lib/blur";
-import { buildBreadcrumbSchema, buildFaqSchema } from "@/lib/schema";
+import { buildBreadcrumbSchema, buildFaqSchema, buildServiceSchema } from "@/lib/schema";
+import { pageMetadata } from "@/lib/metadata";
+import { JsonLd } from "@/components/JsonLd";
 import { FaqAccordion } from "@/components/FaqAccordion";
 
 const SERVICE_GALLERY_MAP: Record<
@@ -23,7 +26,7 @@ const SERVICE_GALLERY_MAP: Record<
       { src: "/images/ig-new-madhu-wedding.webp", alt: "Crimson silk South Indian bridal portrait by AVIS STUDIO" },
       { src: "/images/ig-new-saree-couple-1.webp", alt: "Temple mandapam couple walking in lotus garlands" },
       { src: "/images/ig-extra-swastikk-bride.webp", alt: "Vibrant handloom silk bridal garden portrait" },
-      { src: "/images/ig-col-62.webp", alt: "South Indian wedding ceremony candid storytelling" },
+      { src: "/images/ig-col-62.webp", alt: "Couple seated on the steps of a wooden doorway" },
     ],
   },
   "portrait-studio-sessions": {
@@ -31,7 +34,7 @@ const SERVICE_GALLERY_MAP: Record<
     samples: [
       { src: "/images/ig-boy-chair.webp", alt: "Expecting couple studio portrait" },
       { src: "/images/ig-col-85.webp", alt: "Boy in brown jacket fine-art moody studio portrait" },
-      { src: "/images/ig-col-75.webp", alt: "Young girl seated studio portrait in classic navy skirt" },
+      { src: "/images/ig-col-75.webp", alt: "Young boy in blue shorts seated on a white studio chair" },
       { src: "/images/ig-extra-dad-profile.webp", alt: "Siblings crescent moon dark canvas portrait at AVIS STUDIO" },
     ],
   },
@@ -72,8 +75,8 @@ const SERVICE_GALLERY_MAP: Record<
   "baby-maternity-shoots": {
     category: "Baby & Newborn",
     samples: [
-      { src: "/images/ig-new-murugan-baby-1.webp", alt: "Traditional Murugan & Amman themed kids studio portrait" },
-      { src: "/images/reel-candid-tease-poster.webp", alt: "Joyful baby shower ceremony celebration captured by AVIS STUDIO" },
+      { src: "/images/ig-new-murugan-baby-1.webp", alt: "Two children in traditional costumes and gold crowns" },
+      { src: "/images/ig-kids-moon.webp", alt: "Parents holding their newborn in a studio family portrait" },
       { src: "/images/ig-new-birthday-boy.webp", alt: "First birthday boy split-frame balloon backdrop portrait" },
       { src: "/images/reel-newborn-15days-poster.webp", alt: "15-day newborn swaddled studio session at AVIS STUDIO" },
     ],
@@ -92,11 +95,13 @@ export async function generateMetadata({
   const { slug } = await params;
   const service = getServiceBySlug(slug);
   if (!service) return {};
-  return {
+  return pageMetadata({
+    path: `/services/${service.slug}`,
     title: service.seoTitle,
     description: service.seoDescription,
-    openGraph: { images: [service.heroImage] },
-  };
+    image: service.heroImage,
+    imageAlt: service.heroAlt,
+  });
 }
 
 export default async function ServiceDetailPage({
@@ -118,17 +123,13 @@ export default async function ServiceDetailPage({
     { name: service.title, path: `/services/${service.slug}` },
   ]);
   const sampleInfo = SERVICE_GALLERY_MAP[service.slug];
+  const guides = getBlogPosts().filter((post) => post.relatedService === slug);
 
   return (
     <div className="pt-28 pb-16 space-y-16">
-      <script
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(faqSchema) }}
-      />
-      <script
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumb) }}
-      />
+      <JsonLd data={buildServiceSchema(service)} />
+      <JsonLd data={faqSchema} />
+      <JsonLd data={breadcrumb} />
 
       {/* Hero Section */}
       <section className="container-editorial grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
@@ -153,6 +154,9 @@ export default async function ServiceDetailPage({
             </p>
           </div>
           <div className="flex flex-wrap gap-3 pt-1">
+            {slug === "wedding-photography" && (
+              <Link href="/pricing" className="btn-outline">Compare wedding packages</Link>
+            )}
             <Link
               href={`/contact?service=${encodeURIComponent(service.title)}`}
               className="btn-cta"
@@ -299,6 +303,15 @@ export default async function ServiceDetailPage({
           Common Questions About {service.shortTitle}
         </h2>
         <FaqAccordion items={service.faqs} />
+        {guides.length > 0 && (
+          <nav aria-label="Planning guides" className="grid gap-3">
+            {guides.map((post) => (
+              <Link key={post.slug} href={`/blog/${post.slug}`} className="underline underline-offset-4">
+                {post.title}
+              </Link>
+            ))}
+          </nav>
+        )}
       </section>
     </div>
   );

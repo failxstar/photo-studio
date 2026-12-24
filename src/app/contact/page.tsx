@@ -1,5 +1,5 @@
 import React, { Suspense } from "react";
-import type { Metadata } from "next";
+import { pageMetadata } from "@/lib/metadata";
 import Image from "next/image";
 import { Clock, Instagram, MapPin, Phone } from "lucide-react";
 import { getBookedDates, getStudioConfig } from "@/lib/cms";
@@ -7,11 +7,12 @@ import { getBlurDataUrl } from "@/lib/blur";
 import { BookingForm } from "@/components/BookingForm";
 import { StudioMapCard } from "@/components/StudioMapCard";
 
-export const metadata: Metadata = {
-  title: "Contact & Check Availability | Avis Studio Tiruppur",
+export const metadata = pageMetadata({
+  path: "/contact",
+  title: "Contact Avis Studio Tiruppur | Book a Shoot & Get Directions",
   description:
-    "Check wedding and portrait availability across Tamil Nadu, request a custom photography quote, or visit AVIS STUDIO at 60 Feet Road, Kumar Nagar East, Tiruppur 641602. Open all 7 days.",
-};
+    "Call +91 95979 73182 to check your date or get a quote. Visit 60 Feet Road near Bishop School, Kumar Nagar East, Tiruppur, daily from 9:30 am to 8:30 pm.",
+});
 
 const STUDIO_THUMBS = [
   { src: "/images/service-wedding.webp", alt: "Traditional Tamil wedding coverage by AVIS STUDIO" },

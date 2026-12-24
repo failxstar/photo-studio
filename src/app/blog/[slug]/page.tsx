@@ -1,4 +1,6 @@
 import type { Metadata } from "next";
+import { pageMetadata } from "@/lib/metadata";
+import { JsonLd } from "@/components/JsonLd";
 import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
@@ -28,14 +30,14 @@ export async function generateMetadata({
   const { slug } = await params;
   const post = getBlogPostBySlug(slug);
   if (!post) return {};
-  return {
+  return pageMetadata({
+    path: `/blog/${post.slug}`,
     title: post.title,
     description: post.excerpt,
-    openGraph: {
-      type: "article",
-      images: [post.coverImage],
-    },
-  };
+    publishedTime: post.date,
+    image: post.coverImage,
+    imageAlt: post.coverAlt || post.title,
+  });
 }
 
 export default async function BlogPostPage({
@@ -64,14 +66,8 @@ export default async function BlogPostPage({
 
   return (
     <article className="pt-28 pb-16 space-y-12">
-      <script
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(articleSchema) }}
-      />
-      <script
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumb) }}
-      />
+      <JsonLd data={articleSchema} />
+      <JsonLd data={breadcrumb} />
 
       <header className="container-editorial max-w-3xl space-y-5">
         <div className="flex flex-wrap items-center gap-3 text-xs font-semibold uppercase tracking-wider text-[var(--primary)]">
@@ -105,7 +101,7 @@ export default async function BlogPostPage({
             sizes="(max-width: 768px) 100vw, 768px"
             placeholder="blur"
             blurDataURL={getBlurDataUrl(16, 9)}
-            className="object-cover"
+            className="object-cover object-[center_40%]"
           />
         </div>
       </header>

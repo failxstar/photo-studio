@@ -1,12 +1,13 @@
-import type { Metadata } from "next";
+import { pageMetadata } from "@/lib/metadata";
 import { getBlogPosts } from "@/lib/cms";
 import { BlogIndexFilter } from "@/components/BlogIndexFilter";
 
-export const metadata: Metadata = {
-  title: "Wedding & Portrait Planning Journal | Avis Studio Tiruppur",
+export const metadata = pageMetadata({
+  path: "/blog",
+  title: "Photography Guides & Wedding Planning | Avis Studio Tiruppur",
   description:
     "Local guides on Tiruppur wedding photography pricing, choosing a candid photographer, and pre-wedding shoot locations near Pollachi & Avinashi.",
-};
+});
 
 export default function BlogIndexPage() {
   const posts = getBlogPosts();

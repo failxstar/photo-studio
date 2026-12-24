@@ -1,7 +1,8 @@
 import type { Metadata, Viewport } from "next";
 import { Playfair_Display, Montserrat, Lato, Great_Vibes } from "next/font/google";
 import "./globals.css";
-import { getReviews, getStudioConfig } from "@/lib/cms";
+import { getStudioConfig } from "@/lib/cms";
+import { JsonLd } from "@/components/JsonLd";
 import { buildLocalBusinessSchema, getSiteUrl } from "@/lib/schema";
 import { Header } from "@/components/Header";
 import { Footer } from "@/components/Footer";
@@ -47,48 +48,16 @@ export const viewport: Viewport = {
   themeColor: "#FFFFFF",
 };
 
-export function generateMetadata(): Metadata {
-  const studio = getStudioConfig();
-  const siteUrl = getSiteUrl();
-  const title = "AVIS STUDIO Tiruppur | Clear View, Clear Click";
-  const description =
-    "AVIS Photography & Digital Studio in Tiruppur (13+ years, 1,000+ weddings). Updated full-frame wedding photo & video, studio portraits, garment/industrial shoots & premium HD albums.";
+export const metadata: Metadata = {
+  metadataBase: new URL(getSiteUrl()),
+  title: "Avis Studio Tiruppur",
+  robots: process.env.VERCEL_ENV === "preview"
+    ? { index: false, follow: false }
+    : { "max-image-preview": "large", "max-video-preview": -1, "max-snippet": -1 },
+  verification: { google: process.env.GOOGLE_SITE_VERIFICATION || undefined },
+};
 
-  return {
-    metadataBase: new URL(siteUrl),
-    title: {
-      default: title,
-      template: `%s | ${studio.brand.name} Tiruppur`,
-    },
-    description,
-    openGraph: {
-      type: "website",
-      locale: "en_IN",
-      url: siteUrl,
-      siteName: studio.brand.name,
-      title,
-      description,
-      images: [
-        {
-          url: "/images/og-preview.jpg",
-          width: 1200,
-          height: 630,
-          type: "image/jpeg",
-          alt: "Avis Studio Tiruppur — Candid Wedding & Portrait Photography",
-        },
-      ],
-    },
-    twitter: {
-      card: "summary_large_image",
-      title,
-      description,
-      images: ["/images/og-preview.jpg"],
-    },
-    alternates: {
-      canonical: "/",
-    },
-  };
-}
+const showIntro = process.env.ENABLE_LOGO_INTRO === "true";
 
 export default function RootLayout({
   children,
@@ -96,24 +65,22 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   const studio = getStudioConfig();
-  const reviews = getReviews();
-  const jsonLd = buildLocalBusinessSchema(studio, reviews);
 
   return (
     <html
-      lang="en"
+      lang="en-IN"
       suppressHydrationWarning
       className={`${displayFont.variable} ${labelFont.variable} ${sansFont.variable} ${scriptFont.variable}`}
     >
       <head>
-        <script
+        {showIntro && <script
           dangerouslySetInnerHTML={{
             __html: `try{if(window.location.pathname!=='/'||window.sessionStorage.getItem('avis_splash_shown')==='1'){document.documentElement.classList.add('avis-splash-skip');}}catch(e){}`,
           }}
-        />
+        />}
       </head>
       <body className="min-h-screen flex flex-col bg-[var(--bg-ivory)] text-[var(--ink)]">
-        <LogoSplashIntro />
+        {showIntro && <LogoSplashIntro />}
         <a
           href="#main-content"
           className="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-[100] focus:rounded-full focus:bg-[var(--ink)] focus:px-4 focus:py-2 focus:text-white"
@@ -121,10 +88,7 @@ export default function RootLayout({
           Skip to main content
         </a>
 
-        <script
-          type="application/ld+json"
-          dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
-        />
+        <JsonLd data={buildLocalBusinessSchema(studio)} />
 
         <Header studio={studio} />
 

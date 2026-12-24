@@ -37,7 +37,7 @@ export function Footer({ studio }: { studio: StudioConfig }) {
           </p>
           {studio.brand.owner && (
             <p className="text-xs text-white/85">
-              Proprietor: {studio.brand.owner} • {studio.brand.websiteDisplay || "www.avisstudio.in"}
+              Proprietor: {studio.brand.owner} • {studio.brand.websiteDisplay || "avisstudio.in"}
             </p>
           )}
           <div className="flex items-center justify-center md:justify-start gap-2 text-xs text-amber-300 pt-1">
@@ -75,7 +75,7 @@ export function Footer({ studio }: { studio: StudioConfig }) {
             <Link href="/areas/tiruppur" className="hover:text-white">Tiruppur</Link>
             <Link href="/areas/coimbatore" className="hover:text-white">Coimbatore</Link>
             <Link href="/areas/erode" className="hover:text-white">Erode</Link>
-            <Link href="/areas/pollachi-avinashi" className="hover:text-white">All Tamil Nadu</Link>
+            <Link href="/areas/pollachi-avinashi" className="hover:text-white">Pollachi &amp; Avinashi</Link>
           </div>
 
           <div className="space-y-2.5 max-w-xs mx-auto pt-1">

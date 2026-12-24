@@ -23,11 +23,12 @@ npm run build
 
 ## 2. Environment Variables
 
-Copy `.env.example` to `.env.local` if you want to override the canonical site URL:
+See `.env.example` for optional local configuration. The canonical origin is `https://avisstudio.in` in `src/lib/schema.ts`, with a permanent www redirect in `next.config.ts`.
 
 | Variable | Purpose |
 | --- | --- |
-| `NEXT_PUBLIC_SITE_URL` | Canonical production domain (`https://www.avisstudio.in`) |
+| `GOOGLE_SITE_VERIFICATION` | Optional Search Console URL-prefix verification token |
+| `ENABLE_LOGO_INTRO` | Set to `true` to restore the full-screen welcome animation |
 
 ---
 
@@ -46,7 +47,7 @@ All studio copy, services, pricing, reviews, galleries, blocked dates, and blog 
 
 ### Adding a New Location Page
 1. Open `content/cms/locations.json`.
-2. Duplicate any city object and update `slug` (e.g., `"salem"`), `city`, `seoTitle`, `seoDescription`, `neighborhoods`, `popularVenues`, and unique `localHighlight` copy.
+2. Add a city object with a new `slug` (e.g., `"salem"`), title, description, verified venues and original travel advice. Each `shoots` entry needs a `service` slug from `services.json`, a `title` and a practical local `tip`.
 3. Next.js automatically generates `/areas/salem` and includes it in `sitemap.xml`.
 
 ### Replacing Placeholder Images

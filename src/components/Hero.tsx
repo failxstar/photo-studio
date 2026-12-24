@@ -9,8 +9,9 @@ import {
   ChevronDown,
   ChevronLeft,
   ChevronRight,
+  Pause,
   Phone,
-  Star,
+  Play,
 } from "lucide-react";
 import type { StudioConfig } from "@/lib/cms";
 import { trackEvent } from "@/lib/analytics";
@@ -25,7 +26,7 @@ const HERO_SLIDES: HeroSlide[] = [
   {
     src: "/images/ig-extra-kerala-couple.webp",
     alt: "Heritage kasavu saree and veshti wedding couple portrait — AVIS STUDIO",
-    posClass: "object-[center_20%]",
+    posClass: "object-[60%_20%] sm:object-[center_20%]",
   },
   {
     src: "/images/hero-ig-DLVEA0svpW.webp",
@@ -54,6 +55,14 @@ const HERO_SLIDES: HeroSlide[] = [
   },
 ];
 
+function moveSlide(active: number, step: number) {
+  return {
+    active: (active + step + HERO_SLIDES.length) % HERO_SLIDES.length,
+    prev: active,
+    forward: step > 0,
+  };
+}
+
 export function Hero({
   studio,
   blurDataUrl,
@@ -61,84 +70,74 @@ export function Hero({
   studio: StudioConfig;
   blurDataUrl: string;
 }) {
-  const [slideState, setSlideState] = useState({ active: 0, prev: 0 });
-  const activeSlide = slideState.active;
-  const prevSlide = slideState.prev;
+  const [{ active: activeSlide, prev, forward }, setSlideState] = useState({
+    active: 0, prev: -1, forward: true,
+  });
   const [paused, setPaused] = useState(false);
-  const touchStartX = useRef<number | null>(null);
+  const touchStart = useRef<{ x: number; y: number } | null>(null);
+
+  useEffect(() => {
+    const motion = window.matchMedia("(prefers-reduced-motion: reduce)");
+    const syncMotion = () => setPaused(motion.matches);
+    syncMotion();
+    motion.addEventListener("change", syncMotion);
+    return () => motion.removeEventListener("change", syncMotion);
+  }, []);
 
   useEffect(() => {
     if (paused) return;
-    const reduceMotion =
-      typeof window !== "undefined" &&
-      window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-    if (reduceMotion) return;
+    const timer = window.setTimeout(() => setSlideState(moveSlide(activeSlide, 1)), 4200);
+    return () => window.clearTimeout(timer);
+  }, [activeSlide, paused]);
 
-    const timer = window.setInterval(() => {
-      setSlideState((curr) => ({
-        active: (curr.active + 1) % HERO_SLIDES.length,
-        prev: curr.active,
-      }));
-    }, 4200);
-    return () => window.clearInterval(timer);
-  }, [paused]);
-
-  const selectSlide = (next: number) =>
-    setSlideState((curr) =>
-      curr.active === next ? curr : { active: next, prev: curr.active }
-    );
-  const goPrev = () =>
-    setSlideState((curr) => ({
-      active: (curr.active - 1 + HERO_SLIDES.length) % HERO_SLIDES.length,
-      prev: curr.active,
-    }));
-  const goNext = () =>
-    setSlideState((curr) => ({
-      active: (curr.active + 1) % HERO_SLIDES.length,
-      prev: curr.active,
-    }));
+  const goPrev = () => setSlideState(moveSlide(activeSlide, -1));
+  const goNext = () => setSlideState(moveSlide(activeSlide, 1));
 
   return (
     <section className="bg-white">
       {/* Upper Black Full-Screen Auto-Sliding Multi-Genre Editorial Hero */}
       <div
         className="relative min-h-[100dvh] pt-20 md:pt-28 flex items-end bg-[#090706] text-white overflow-hidden touch-pan-y"
-        onMouseEnter={() => setPaused(true)}
-        onMouseLeave={() => setPaused(false)}
-        onTouchStart={(e) => {
-          touchStartX.current = e.touches[0]?.clientX ?? null;
+        role="region"
+        aria-roledescription="carousel"
+        aria-label="Featured photography"
+        onKeyDown={(e) => {
+          if (e.key === "ArrowLeft") goPrev();
+          if (e.key === "ArrowRight") goNext();
         }}
+        onTouchStart={(e) => {
+          const touch = e.touches[0];
+          touchStart.current = e.touches.length === 1 ? { x: touch.clientX, y: touch.clientY } : null;
+        }}
+        onTouchCancel={() => { touchStart.current = null; }}
         onTouchEnd={(e) => {
-          if (touchStartX.current === null) return;
-          const delta =
-            (e.changedTouches[0]?.clientX ?? touchStartX.current) -
-            touchStartX.current;
-          if (delta > 45) goPrev();
-          if (delta < -45) goNext();
-          touchStartX.current = null;
+          const start = touchStart.current;
+          touchStart.current = null;
+          const end = e.changedTouches[0];
+          if (!start || !end) return;
+          const dx = end.clientX - start.x;
+          if (Math.abs(dx) <= Math.max(45, Math.abs(end.clientY - start.y))) return;
+          if (dx > 0) goPrev();
+          else goNext();
         }}
       >
         {HERO_SLIDES.map((slide, idx) => {
           const isActive = idx === activeSlide;
-          const isPrev = idx === prevSlide && idx !== activeSlide;
+          const isPrev = idx === prev;
           return (
             <div
               key={slide.src}
               aria-hidden={!isActive}
-              className={`absolute inset-0 ${
-                isActive
-                  ? "z-[2] opacity-85 transition-opacity duration-700 ease-out"
-                  : isPrev
-                    ? "z-[1] opacity-85"
-                    : "z-0 opacity-0 pointer-events-none"
-              }`}
+              className="absolute inset-0 pointer-events-none opacity-85"
+              data-hero-slide={isActive ? (prev === -1 ? "initial" : "enter") : isPrev ? "exit" : "hidden"}
+              style={{ "--slide-offset": forward ? "100%" : "-100%" } as React.CSSProperties}
             >
               <Image
                 src={slide.src}
                 alt={slide.alt}
                 fill
-                priority
-                loading="eager"
+                priority={idx === 0}
+                fetchPriority={isActive ? "high" : "low"}
                 sizes="100vw"
                 placeholder="blur"
                 blurDataURL={blurDataUrl}
@@ -172,30 +171,15 @@ export function Hero({
         </button>
 
         <div className="container-editorial relative z-10 pt-24 pb-24 sm:pt-32 sm:pb-6 md:pt-36 md:pb-8 text-center max-w-4xl mx-auto space-y-3 sm:space-y-3.5">
-          <div className="animate-hero-stagger-1 inline-flex flex-wrap items-center justify-center gap-2 sm:gap-3 border border-white/30 bg-black/45 backdrop-blur-sm px-3 sm:px-4 py-1.5 text-[10px] sm:text-[11px] font-label uppercase tracking-[0.14em] sm:tracking-[0.18em] text-white">
-            <a
-              href={studio.brand.address.directionsUrl}
-              target="_blank"
-              rel="noopener noreferrer"
-              title="View verified Google Maps reviews for AVIS STUDIO"
-              className="inline-flex items-center gap-1 text-amber-300 hover:text-amber-200 underline decoration-amber-300/40 underline-offset-4 no-underline hover:underline"
-            >
-              <Star className="h-3.5 w-3.5 fill-amber-300" aria-hidden="true" />
-              {studio.brand.googleRating} ({studio.brand.googleReviewCount}+ Reviews)
-            </a>
-            <span aria-hidden="true">•</span>
-            <span>{studio.hero.badge}</span>
-          </div>
-
-          <h1 className="animate-hero-stagger-2 font-display text-3xl sm:text-5xl lg:text-[64px] font-normal italic text-white leading-[1.12]">
+          <h1 className="animate-hero-stagger-1 font-display text-balance text-3xl sm:text-5xl lg:text-[64px] font-normal italic text-white leading-[1.12]">
             {studio.hero.headline}
           </h1>
 
-          <p className="animate-hero-stagger-3 text-sm sm:text-base text-white/85 max-w-2xl mx-auto font-light leading-relaxed">
+          <p className="animate-hero-stagger-2 text-sm sm:text-base text-white/85 max-w-2xl mx-auto font-light leading-relaxed">
             {studio.hero.subheadline}
           </p>
 
-          <div className="animate-hero-stagger-4 flex flex-col sm:flex-row items-stretch sm:items-center justify-center gap-3 sm:gap-4 pt-2">
+          <div className="animate-hero-stagger-3 flex flex-col sm:flex-row items-stretch sm:items-center justify-center gap-3 sm:gap-4 pt-2">
             <Link
               href="/contact"
               onClick={() => trackEvent("cta_click", { location: "hero_primary" })}
@@ -217,25 +201,34 @@ export function Hero({
 
           {/* Slide Dots */}
           <div
-            className="flex items-center justify-center gap-1.5 pt-1"
-            role="tablist"
+            className="flex items-center justify-center"
+            role="group"
             aria-label="Hero showcase slides"
           >
             {HERO_SLIDES.map((s, idx) => (
               <button
                 key={s.src}
                 type="button"
-                role="tab"
-                aria-selected={idx === activeSlide}
+                aria-current={idx === activeSlide ? "true" : undefined}
                 aria-label={`Hero photo ${idx + 1}`}
-                onClick={() => selectSlide(idx)}
-                className={`h-1.5 rounded-full transition-all duration-300 cursor-pointer ${
-                  idx === activeSlide
-                    ? "w-6 bg-[#f6c453]"
-                    : "w-1.5 bg-white/40 hover:bg-white/75"
-                }`}
-              />
+                onClick={() => {
+                  if (idx !== activeSlide) setSlideState(moveSlide(activeSlide, idx - activeSlide));
+                }}
+                className="group grid h-8 w-7 place-items-center cursor-pointer"
+              >
+                <span className={`h-1.5 rounded-full transition-all duration-300 ${
+                  idx === activeSlide ? "w-6 bg-[#f6c453]" : "w-1.5 bg-white/55 group-hover:bg-white"
+                }`} />
+              </button>
             ))}
+            <button
+              type="button"
+              aria-label={paused ? "Play slideshow" : "Pause slideshow"}
+              onClick={() => setPaused((value) => !value)}
+              className="ml-1 grid h-8 w-8 place-items-center rounded-full border border-white/30 bg-black/35 hover:bg-black/70 cursor-pointer"
+            >
+              {paused ? <Play className="h-3.5 w-3.5" /> : <Pause className="h-3.5 w-3.5" />}
+            </button>
           </div>
 
           {/* Scroll More cue below slide dots */}

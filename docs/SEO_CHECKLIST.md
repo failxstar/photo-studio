@@ -12,7 +12,7 @@
   - Monday: 1 wedding/portrait highlight photo + link to `/portfolio`
   - Thursday: 1 before/after editing comparison or seasonal availability update linking to `/contact`
 - **Post-Job Review Request Script (WhatsApp):**
-  > "Hi [Name], thank you for celebrating with Avis Studio! Here is your 7-day sneak-peek link. If you loved the experience, could you spare 30 seconds to share a quick Google review? [Google Review Link]"
+   > "Hi [Name], thank you for choosing Avis Studio. Would you share an honest review of your experience? [Google Review Link]"
 
 ---
 
@@ -27,9 +27,9 @@ Keep Name, Address, and Phone identical across:
 ---
 
 ## 3. Deployment Checklist (Vercel)
-1. **Domain & SSL:** Connect `www.avisstudio.in` in Vercel Dashboard -> Domains (auto-provisioned TLS/SSL).
+1. **Domain & SSL:** Connect both domains. Serve `https://avisstudio.in` directly. The app permanently redirects `www.avisstudio.in` to the same path and query on the main domain. Remove any conflicting redirect to www before release.
 2. **Environment Variables:** Add all production keys from `.env.example` in Vercel -> Project Settings.
-3. **Google Search Console:** Verify domain ownership via DNS TXT record and submit `https://www.avisstudio.in/sitemap.xml`.
+3. **Google Search Console:** Verify the `avisstudio.in` domain property via DNS TXT and submit `https://avisstudio.in/sitemap.xml` once it is live. For URL-prefix verification, use the `GOOGLE_SITE_VERIFICATION` token from the HTML tag. Inspect `/`, `/pricing`, `/services/wedding-photography` and `/areas/coimbatore`. Check Google's selected canonical after recrawling. Test a service page and an article with Google's Rich Results Test.
 4. **Form & Email Testing:**
    - Submit a live test inquiry on `/contact`
    - Verify owner receives notification email (`STUDIO_NOTIFICATION_EMAIL`)
@@ -39,8 +39,10 @@ Keep Name, Address, and Phone identical across:
 
 ---
 
-## 4. 30-Day Launch Plan
-- **Week 1 — Setup & Tracking:** Replace placeholder `.webp` images with real Avis Studio galleries, connect Resend/Formspree + GA4 + Clarity, deploy to Vercel, submit `sitemap.xml` to Search Console.
-- **Week 2 — Google Business Profile & Reviews:** Update GBP categories, upload 20 geo-tagged studio & wedding photos, message the last 15 happy couples/families for Google reviews.
-- **Week 3 — Content & Local Links:** Publish 2 new local case studies in `content/blog/` (e.g., Velan Greenfields wedding timeline, Pollachi pre-wedding permit tips) and link them to `/services/wedding-photography`.
-- **Week 4 — Review & Optimize:** Inspect GA4 conversion paths (`form_start` vs `form_submit`, `click_to_call`), review Microsoft Clarity scroll/drop-off recordings, and refine hero CTA or pricing copy based on top-converting pages.
+## 4. Checks and search terms
+
+- Run `npm run build`, then `npm start`. In another terminal run `npm run seo:check` (or `npm run seo:check -- 43168` for a custom port). It reads the local production site and checks all sitemap pages, links, markup, images, redirects and exclusions.
+- Run `npm run --silent seo:queries > queries.csv` for service-first and location-first phrases. These are research suggestions without volume or ranking data. Keep the CSV offline. Treat Tirupur and Tiruppur as the same market.
+- Before publishing, confirm current prices, client permissions for public photography, studio hours, contact details and review sources against the actual Business Profile. Ask all clients for honest feedback.
+- After launch, record Search Console clicks, impressions, click-through rate and bookings by landing page for 28 days. Compare to the prior period, accounting for wedding season. Check Web and Image results separately. Match real queries to the suggested destinations and improve answers for the highest-impression gaps.
+- Only add a location page when the studio has specific coverage and useful local information. Add a real, authorised shoot example when available. Keep one page for each distinct customer need.

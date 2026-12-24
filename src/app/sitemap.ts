@@ -10,65 +10,19 @@ import { getSiteUrl } from "@/lib/schema";
 
 export default function sitemap(): MetadataRoute.Sitemap {
   const baseUrl = getSiteUrl();
-  const now = new Date();
-
-  const staticRoutes = [
-    "/",
-    "/portfolio",
-    "/services",
-    "/pricing",
-    "/about",
-    "/reviews",
-    "/blog",
-    "/contact",
-  ].map((route) => ({
-    url: `${baseUrl}${route}`,
-    lastModified: now,
-    changeFrequency: "weekly" as const,
-    priority: route === "/" ? 1 : 0.85,
-  }));
-
-  const packageRoutes = getPricing().packages.map((pkg) => ({
-    url: `${baseUrl}/packages/${pkg.id}`,
-    lastModified: now,
-    changeFrequency: "monthly" as const,
-    priority: 0.9,
-  }));
-
-  const serviceRoutes = getServices().map((s) => ({
-    url: `${baseUrl}/services/${s.slug}`,
-    lastModified: now,
-    changeFrequency: "monthly" as const,
-    priority: 0.9,
-  }));
-
-  const locationRoutes = getLocations().map((l) => ({
-    url: `${baseUrl}/areas/${l.slug}`,
-    lastModified: now,
-    changeFrequency: "monthly" as const,
-    priority: 0.85,
-  }));
-
-  const galleryRoutes = getGalleries().map((g) => ({
-    url: `${baseUrl}/portfolio/${g.slug}`,
-    lastModified: now,
-    changeFrequency: "monthly" as const,
-    priority: 0.75,
-  }));
-
-  const blogRoutes = getBlogPosts().map((p) => ({
-    url: `${baseUrl}/blog/${p.slug}`,
-    lastModified: new Date(p.date),
-    changeFrequency: "monthly" as const,
-    priority: 0.8,
-  }));
-
+  // A rebuild or a shoot date is not a content modification date.
+  const page = (path: string, images: string[] = []) => ({
+    url: `${baseUrl}${path}`,
+    images: images.map((image) => `${baseUrl}${image}`),
+  });
   return [
-    ...staticRoutes,
-    ...packageRoutes,
-    ...serviceRoutes,
-    ...locationRoutes,
-    ...galleryRoutes,
-    ...blogRoutes,
+    page("/", ["/images/ig-extra-kerala-couple.webp"]),
+    page("/about", ["/images/siva-avis-studio.webp"]),
+    ...["/portfolio", "/services", "/pricing", "/reviews", "/blog", "/contact"].map((path) => page(path)),
+    ...getPricing().packages.map((pkg) => page(`/packages/${pkg.id}`)),
+    ...getServices().map((s) => page(`/services/${s.slug}`, [s.heroImage])),
+    ...getLocations().map((l) => page(`/areas/${l.slug}`)),
+    ...getGalleries().map((g) => page(`/portfolio/${g.slug}`, g.images.map((image) => image.src))),
+    ...getBlogPosts().map((p) => page(`/blog/${p.slug}`, [p.coverImage])),
   ];
 }

@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useCallback, useEffect, useRef, useState } from "react";
+import React, { useCallback, useEffect, useLayoutEffect, useRef, useState } from "react";
 import Image from "next/image";
 import {
   ChevronLeft,
@@ -13,8 +13,9 @@ import {
 } from "lucide-react";
 import type { GalleryImage } from "@/lib/cms";
 
-export interface LightboxImage extends GalleryImage {
+export interface LightboxImage extends Pick<GalleryImage, "src" | "alt" | "caption"> {
   permalink?: string;
+  video?: string;
 }
 
 export function Lightbox({
@@ -30,6 +31,24 @@ export function Lightbox({
   const [zoomed, setZoomed] = useState(false);
   const [playing, setPlaying] = useState(false);
   const touchStartX = useRef<number | null>(null);
+  const dialog = useRef<HTMLDialogElement>(null);
+  const current = images[index];
+  const hasVideos = images.some((image) => image.video);
+  const [failedVideo, setFailedVideo] = useState<string>();
+
+  useLayoutEffect(() => {
+    const element = dialog.current;
+    if (!element) return;
+    const trigger = document.activeElement;
+    const previous = document.body.style.overflow;
+    document.body.style.overflow = "hidden";
+    element.showModal();
+    return () => {
+      element.close();
+      document.body.style.overflow = previous;
+      if (trigger instanceof HTMLElement) trigger.focus({ preventScroll: true });
+    };
+  }, []);
 
   const next = useCallback(() => {
     setZoomed(false);
@@ -43,15 +62,16 @@ export function Lightbox({
 
   useEffect(() => {
     const onKey = (e: KeyboardEvent) => {
-      if (e.key === "Escape") onClose();
+      if (e.target instanceof HTMLVideoElement) return;
       if (e.key === "ArrowRight") next();
       if (e.key === "ArrowLeft") prev();
+      if (current?.video) return;
       if (e.key === "+" || e.key === "=") setZoomed(true);
       if (e.key === "-") setZoomed(false);
     };
     window.addEventListener("keydown", onKey);
     return () => window.removeEventListener("keydown", onKey);
-  }, [next, prev, onClose]);
+  }, [next, prev, current?.video]);
 
   useEffect(() => {
     if (!playing) return;
@@ -59,17 +79,16 @@ export function Lightbox({
     return () => clearInterval(id);
   }, [playing, next]);
 
-  const current = images[index];
   if (!current) return null;
 
   return (
-    <div
-      role="dialog"
-      aria-modal="true"
-      aria-label="Gallery photo lightbox"
-      className="fixed inset-0 z-[90] bg-black/95 text-white flex flex-col justify-between p-4 sm:p-6 animate-page-enter"
+    <dialog
+      ref={dialog}
+      onCancel={onClose}
+      aria-label="Gallery viewer"
+      className="fixed inset-0 m-0 h-dvh w-full max-h-none max-w-none bg-black/95 backdrop:bg-transparent text-white open:flex flex-col justify-between p-4 sm:p-6 animate-page-enter"
       onTouchStart={(e) => {
-        touchStartX.current = e.touches[0]?.clientX ?? null;
+        touchStartX.current = e.target instanceof HTMLVideoElement ? null : e.touches[0]?.clientX ?? null;
       }}
       onTouchEnd={(e) => {
         if (touchStartX.current === null) return;
@@ -87,25 +106,29 @@ export function Lightbox({
         </span>
 
         <div className="flex items-center gap-2">
-          <button
-            type="button"
-            onClick={() => setZoomed((z) => !z)}
-            className="inline-flex items-center gap-1.5 rounded-full bg-white/10 hover:bg-white/20 px-3.5 py-2 text-xs font-medium"
-            aria-label={zoomed ? "Zoom out" : "Zoom in"}
-          >
-            {zoomed ? <ZoomOut className="h-4 w-4" /> : <ZoomIn className="h-4 w-4" />}
-            <span className="hidden sm:inline">{zoomed ? "Reset Zoom" : "Zoom"}</span>
-          </button>
+          {!current.video && (
+            <button
+              type="button"
+              onClick={() => setZoomed((z) => !z)}
+              className="inline-flex items-center gap-1.5 rounded-full bg-white/10 hover:bg-white/20 px-3.5 py-2 text-xs font-medium"
+              aria-label={zoomed ? "Zoom out" : "Zoom in"}
+            >
+              {zoomed ? <ZoomOut className="h-4 w-4" /> : <ZoomIn className="h-4 w-4" />}
+              <span className="hidden sm:inline">{zoomed ? "Reset Zoom" : "Zoom"}</span>
+            </button>
+          )}
 
-          <button
-            type="button"
-            onClick={() => setPlaying((p) => !p)}
-            className="inline-flex items-center gap-1.5 rounded-full bg-white/10 hover:bg-white/20 px-3.5 py-2 text-xs font-medium"
-            aria-label={playing ? "Pause slideshow" : "Play slideshow"}
-          >
-            {playing ? <Pause className="h-4 w-4" /> : <Play className="h-4 w-4" />}
-            <span className="hidden sm:inline">{playing ? "Pause" : "Slideshow"}</span>
-          </button>
+          {!hasVideos && (
+            <button
+              type="button"
+              onClick={() => setPlaying((p) => !p)}
+              className="inline-flex items-center gap-1.5 rounded-full bg-white/10 hover:bg-white/20 px-3.5 py-2 text-xs font-medium"
+              aria-label={playing ? "Pause slideshow" : "Play slideshow"}
+            >
+              {playing ? <Pause className="h-4 w-4" /> : <Play className="h-4 w-4" />}
+              <span className="hidden sm:inline">{playing ? "Pause" : "Slideshow"}</span>
+            </button>
+          )}
 
           <button
             type="button"
@@ -118,36 +141,54 @@ export function Lightbox({
         </div>
       </div>
 
-      {/* Main Image Frame */}
-      <div className="relative flex-1 my-4 flex items-center justify-center overflow-hidden">
+      <div className="relative min-h-0 flex-1 my-4 flex items-center justify-center overflow-hidden">
         <button
           type="button"
           onClick={prev}
-          aria-label="Previous photo"
+          aria-label={hasVideos ? "Previous item" : "Previous photo"}
           className="absolute left-2 sm:left-4 z-10 rounded-full bg-black/55 hover:bg-black/80 p-3 text-white border border-white/20"
         >
           <ChevronLeft className="h-6 w-6" />
         </button>
 
-        <div
-          className={`relative h-full w-full max-w-5xl transition-transform duration-300 ${
-            zoomed ? "scale-125 cursor-zoom-out" : "scale-100 cursor-zoom-in"
-          }`}
-          onClick={() => setZoomed((z) => !z)}
-        >
-          <Image
-            src={current.src}
-            alt={current.alt}
-            fill
-            sizes="95vw"
-            className="object-contain"
-          />
-        </div>
+        {current.video ? (
+          failedVideo === current.video ? (
+            <p role="alert" className="px-16 text-center">This reel couldn’t play in your browser.</p>
+          ) : (
+            <video
+              key={current.video}
+              src={current.video}
+              poster={current.src}
+              aria-label={current.alt}
+              className="max-h-full max-w-full object-contain"
+              controls
+              playsInline
+              muted
+              autoPlay
+              onError={() => setFailedVideo(current.video)}
+            />
+          )
+        ) : (
+          <div
+            className={`relative h-full w-full max-w-5xl transition-transform duration-300 ${
+              zoomed ? "scale-125 cursor-zoom-out" : "scale-100 cursor-zoom-in"
+            }`}
+            onClick={() => setZoomed((z) => !z)}
+          >
+            <Image
+              src={current.src}
+              alt={current.alt}
+              fill
+              sizes="95vw"
+              className="object-contain"
+            />
+          </div>
+        )}
 
         <button
           type="button"
           onClick={next}
-          aria-label="Next photo"
+          aria-label={hasVideos ? "Next item" : "Next photo"}
           className="absolute right-2 sm:right-4 z-10 rounded-full bg-black/55 hover:bg-black/80 p-3 text-white border border-white/20"
         >
           <ChevronRight className="h-6 w-6" />
@@ -168,6 +209,6 @@ export function Lightbox({
           </a>
         )}
       </div>
-    </div>
+    </dialog>
   );
 }

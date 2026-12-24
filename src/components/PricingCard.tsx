@@ -5,6 +5,9 @@ import Link from "next/link";
 import { ArrowRight, Check, Clock, Crown, MessageCircle } from "lucide-react";
 import { trackEvent } from "@/lib/analytics";
 
+const packageButton =
+  "inline-flex w-full min-h-11 items-center justify-center gap-1.5 rounded-full border px-2 py-2 text-center text-[13px] leading-5 font-bold tracking-normal no-underline transition-colors";
+
 export interface PricingPackage {
   id: string;
   name: string;
@@ -35,12 +38,12 @@ export function PricingCard({
   const cardClasses = isPopular
     ? "bg-[var(--primary)] text-white border-[var(--primary)] shadow-md"
     : isSignature
-      ? "bg-gradient-to-b from-[#fbf6ea] via-[#f6edd6] to-[#efe0bd] text-[#1a1816] border-2 border-[#c8963e] shadow-[0_14px_34px_rgba(180,130,50,0.16)]"
+      ? "bg-gradient-to-b from-[#fbf6ea] via-[#f6edd6] to-[#efe0bd] text-[#1a1816] border-[#c8963e] inset-ring inset-ring-[#c8963e] shadow-[0_14px_34px_rgba(180,130,50,0.16)]"
       : "bg-white text-[var(--ink)] border-[var(--border-hairline)]";
 
   return (
     <div
-      className={`relative flex flex-col justify-between rounded-2xl p-6 sm:p-7 border transition-colors ${cardClasses}`}
+      className={`relative flex flex-col md:grid md:grid-cols-1 md:row-span-4 md:grid-rows-subgrid md:gap-y-0 rounded-2xl p-6 sm:p-7 border transition-colors ${cardClasses}`}
     >
       {isPopular && (
         <span className="absolute -top-3.5 left-6 rounded-full bg-[var(--accent-cta)] px-4 py-1 text-xs font-semibold text-white shadow-sm whitespace-nowrap">
@@ -142,8 +145,11 @@ export function PricingCard({
             </li>
           ))}
         </ul>
+      </div>
 
-        <div className="pt-1">
+      {/* Share the three action rows across adjacent cards, even when text wraps. */}
+      <div className="contents">
+        <div className="pt-5 pb-6">
           <Link
             href={`/packages/${pkg.id}`}
             onClick={() =>
@@ -164,9 +170,7 @@ export function PricingCard({
             <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
           </Link>
         </div>
-      </div>
 
-      <div className="pt-6 space-y-2.5">
         <a
           href={whatsappHref}
           target="_blank"
@@ -177,12 +181,12 @@ export function PricingCard({
               package_name: pkg.name,
             })
           }
-          className={`inline-flex w-full items-center justify-center gap-2 rounded-full py-3 px-4 text-xs font-semibold transition-colors no-underline ${
+          className={`${packageButton} ${
             isPopular
-              ? "bg-[#f6c453] text-[#161514] hover:bg-[#e5b340]"
+              ? "border-transparent bg-[#f6c453] text-[#161514] hover:bg-[#e5b340]"
               : isSignature
-                ? "bg-[#1a1816] text-[#f6c453] border border-[#c8963e]/70 hover:bg-black"
-                : "bg-[var(--ink)] text-white hover:bg-black"
+                ? "border-[#c8963e]/70 bg-[#1a1816] text-[#f6c453] hover:bg-black"
+                : "border-transparent bg-[var(--ink)] text-white hover:bg-black"
           }`}
         >
           <MessageCircle
@@ -201,13 +205,13 @@ export function PricingCard({
               package_name: pkg.name,
             })
           }
-          className={
+          className={`${packageButton} mt-2.5 ${
             isPopular
-              ? "btn-cta w-full text-center text-xs py-3 px-4 no-underline whitespace-nowrap"
+              ? "border-transparent bg-[var(--accent-cta)] text-white hover:bg-[var(--accent-cta-hover)]"
               : isSignature
-                ? "inline-flex w-full items-center justify-center rounded-full border border-[#8a5d17] bg-white/75 px-4 py-3 text-xs font-semibold text-[#1a1816] hover:bg-[#8a5d17] hover:text-white transition-colors no-underline whitespace-nowrap"
-                : "btn-outline w-full text-center text-xs py-3 px-4 no-underline whitespace-nowrap"
-          }
+                ? "border-[#8a5d17] bg-white/75 text-[#1a1816] hover:bg-[#8a5d17] hover:text-white"
+                : "border-[var(--ink)] text-[var(--ink)] hover:bg-[var(--ink)] hover:text-white"
+          }`}
         >
           {pkg.ctaLabel}
         </Link>

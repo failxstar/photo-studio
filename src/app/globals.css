@@ -237,6 +237,29 @@
   animation: avisSlideFadeLeft 340ms cubic-bezier(0.22, 1, 0.36, 1) both;
 }
 
+@keyframes heroEnter {
+  from { transform: translateX(var(--slide-offset)); }
+  to { transform: translateX(0); }
+}
+
+@keyframes heroExit {
+  from { transform: translateX(0); }
+  to { transform: translateX(calc(-1 * var(--slide-offset))); }
+}
+
+[data-hero-slide="hidden"] {
+  visibility: hidden;
+}
+
+[data-hero-slide="enter"],
+[data-hero-slide="exit"] {
+  animation: heroEnter 700ms cubic-bezier(0.65, 0, 0.35, 1) both;
+}
+
+[data-hero-slide="exit"] {
+  animation-name: heroExit;
+}
+
 .animate-hero-stagger-1 {
   animation: avisPageEnter 480ms cubic-bezier(0.22, 1, 0.36, 1) 40ms both;
 }
@@ -245,9 +268,6 @@
 }
 .animate-hero-stagger-3 {
   animation: avisPageEnter 560ms cubic-bezier(0.22, 1, 0.36, 1) 200ms both;
-}
-.animate-hero-stagger-4 {
-  animation: avisPageEnter 560ms cubic-bezier(0.22, 1, 0.36, 1) 280ms both;
 }
 
 @keyframes avisLogoReveal {
@@ -280,6 +300,11 @@
 
 .avis-splash-skip #avis-logo-splash {
   display: none !important;
+}
+
+@media (scripting: none) {
+  #avis-logo-splash { display: none; }
+  [data-reveal] { opacity: 1; transform: none; }
 }
 
 @media (prefers-reduced-motion: reduce) {

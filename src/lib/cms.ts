@@ -104,6 +104,7 @@ export interface LocationItem {
   popularVenues: string[];
   travelNote: string;
   localHighlight: string;
+  shoots: { service: string; title: string; tip: string }[];
 }
 
 export interface PricingData {

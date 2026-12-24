@@ -1,10 +1,10 @@
 "use client";
 
 import React, { useEffect, useState } from "react";
-import Image from "next/image";
 import Link from "next/link";
 import { Pause, Play } from "lucide-react";
 import type { GalleryItem } from "@/lib/cms";
+import { PortfolioMedia } from "./PortfolioMedia";
 
 const HOME_TABS = [
   { id: "All", label: "All" },
@@ -23,7 +23,7 @@ export function HomeGalleriesSection({
   blurDataUrl: string;
 }) {
   const [activeTab, setActiveTab] = useState("All");
-  const [autoCycle, setAutoCycle] = useState(true);
+  const [autoCycle, setAutoCycle] = useState(false);
   const [hoverPaused, setHoverPaused] = useState(false);
 
   useEffect(() => {
@@ -40,25 +40,26 @@ export function HomeGalleriesSection({
   const visible =
     activeTab === "All"
       ? galleries.slice(0, 4)
-      : galleries.filter((g) => g.category === activeTab).slice(0, 4);
+      : galleries.filter((g) => g.category === activeTab);
 
   return (
     <section
-      className="py-12 sm:py-16 bg-[var(--bg-alabaster)]"
+      id="selected-work"
+      className="scroll-mt-20 py-12 sm:py-16 bg-[var(--bg-alabaster)]"
       onMouseEnter={() => setHoverPaused(true)}
       onMouseLeave={() => setHoverPaused(false)}
     >
       <div className="container-editorial space-y-6">
-        <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-3">
+        <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-3">
           <div>
             <p className="font-label text-[11px] uppercase tracking-[0.22em] text-[var(--ink-muted)]">
-              Selected Work
+              Selected Work · @avisstudiotirupur
             </p>
             <h2 className="font-display text-3xl sm:text-4xl italic font-normal text-[var(--ink)]">
-              Best Wedding, Baby &amp; Family Galleries
+              Wedding, Baby &amp; Family Photos and Films
             </h2>
           </div>
-          <div className="flex items-center gap-2.5">
+          <div className="flex flex-wrap items-center gap-2.5 shrink-0">
             <button
               type="button"
               onClick={() => setAutoCycle((p) => !p)}
@@ -83,7 +84,7 @@ export function HomeGalleriesSection({
         </div>
 
         <div
-          role="tablist"
+          role="group"
           aria-label="Filter home galleries by category"
           className="flex flex-wrap gap-2"
         >
@@ -93,8 +94,7 @@ export function HomeGalleriesSection({
               <button
                 key={tab.id}
                 type="button"
-                role="tab"
-                aria-selected={active}
+                aria-pressed={active}
                 onClick={() => {
                   setAutoCycle(false);
                   setActiveTab(tab.id);
@@ -111,38 +111,23 @@ export function HomeGalleriesSection({
           })}
         </div>
 
-        <div
+        <PortfolioMedia
           key={activeTab}
-          className={`animate-slide-fade grid grid-cols-2 ${
-            activeTab === "All" ? "lg:grid-cols-4" : "lg:grid-cols-3"
-          } gap-3.5 sm:gap-5`}
-        >
+          category={activeTab}
+          blurDataUrl={blurDataUrl}
+          onOpen={() => setAutoCycle(false)}
+        />
+        <div className="flex items-center flex-wrap gap-x-6 gap-y-3 text-sm">
+          <span className="font-label text-[11px] uppercase tracking-[0.18em] text-[var(--ink-muted)]">
+            Full galleries
+          </span>
           {visible.map((item) => (
             <Link
               key={item.slug}
               href={`/portfolio/${item.slug}`}
-              className="group block h-full bg-white border border-[var(--border-hairline)] overflow-hidden no-underline transition-all duration-300 hover:shadow-md hover:-translate-y-0.5"
+              className="text-[var(--ink)] underline underline-offset-4 hover:text-[var(--accent-cta)]"
             >
-              <div className="relative aspect-[4/5] bg-[var(--bg-stone)] overflow-hidden">
-                <Image
-                  src={item.coverImage}
-                  alt={item.coverAlt}
-                  fill
-                  loading="eager"
-                  sizes="(max-width: 768px) 50vw, 25vw"
-                  placeholder="blur"
-                  blurDataURL={blurDataUrl}
-                  className="object-cover object-top transition-transform duration-500 group-hover:scale-105"
-                />
-              </div>
-              <div className="p-3.5 sm:p-4 space-y-1">
-                <p className="font-label text-[9px] sm:text-[10px] uppercase tracking-[0.14em] text-[var(--ink-muted)]">
-                  {item.category}
-                </p>
-                <h3 className="font-display text-lg sm:text-xl italic font-normal text-[var(--ink)] group-hover:text-[var(--accent-cta)] transition-colors">
-                  {item.coupleNames}
-                </h3>
-              </div>
+              {item.coupleNames}
             </Link>
           ))}
         </div>

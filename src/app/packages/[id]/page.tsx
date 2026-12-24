@@ -13,7 +13,9 @@ import {
 } from "lucide-react";
 import { getPricing, getStudioConfig } from "@/lib/cms";
 import { getBlurDataUrl } from "@/lib/blur";
-import { buildBreadcrumbSchema } from "@/lib/schema";
+import { buildBreadcrumbSchema, buildPackageSchema } from "@/lib/schema";
+import { pageMetadata } from "@/lib/metadata";
+import { JsonLd } from "@/components/JsonLd";
 import {
   PackagePointMedia,
   type PackagePointItem,
@@ -93,7 +95,7 @@ const PACKAGE_POINTS_BY_ID: Record<string, PackagePointItem[]> = {
       description:
         "Moves freely around the couple and crowd to capture unscripted laughter, joyful tears, and creative bridal & groom close-ups.",
       photoSrc: "/images/ig-col-55.webp",
-      photoAlt: "Bride and groom exchanging wedding garlands under fairy lights — AVIS STUDIO",
+      photoAlt: "Couple exchanging rings beneath strings of lights",
       videoSrc: "/videos/reel-wed-candid-moments.mp4",
       posterSrc: "/images/reel-wed-candid-moments-poster.webp",
       videoDuration: "0:27",
@@ -155,8 +157,8 @@ const PACKAGE_POINTS_BY_ID: Record<string, PackagePointItem[]> = {
       heading: "Full 4-Member Traditional + Candid Cinema Team",
       description:
         "Pairs traditional coverage with a dedicated Candid Photographer and Candid Videographer so every angle is cinematic and complete.",
-      photoSrc: "/images/ig-couple-reception.webp",
-      photoAlt: "Reception evening couple portrait in Tamil Nadu — AVIS STUDIO",
+      photoSrc: "/images/ig-extra-rec-couple.webp",
+      photoAlt: "Reception couple in a cream jacket and blue gown",
       photoPos: "object-[center_20%]",
       videoSrc: "/videos/reel-couple-moment.mp4",
       posterSrc: "/images/reel-couple-moment-poster.webp",
@@ -222,7 +224,7 @@ const PACKAGE_POINTS_BY_ID: Record<string, PackagePointItem[]> = {
       description:
         "Simultaneously covers bride prep, groom procession, VIP stage greetings, and bustling dining hall moments with zero missed events.",
       photoSrc: "/images/ig-col-37.webp",
-      photoAlt: "Editorial luminous silk saree bridal filmstrip — AVIS STUDIO",
+      photoAlt: "Bridal portrait paired with close-ups of jewellery in a dark album layout",
       videoSrc: "/videos/reel-user-DJ9LYUxvOLP.mp4",
       posterSrc: "/images/reel-user-DJ9LYUxvOLP-poster.webp",
       isLandscape: true,
@@ -292,10 +294,14 @@ export async function generateMetadata({
   const { id } = await params;
   const pkg = getPricing().packages.find((p) => p.id === id);
   if (!pkg) return {};
-  return {
-    title: `${pkg.name} (${pkg.price}) Wedding Package Breakdown | AVIS STUDIO`,
-    description: `${pkg.subtitle}. See sample photos, playable Instagram reels, and full deliverables for the ${pkg.name} wedding quotation in Tiruppur & Tamil Nadu.`,
-  };
+  const sample = PACKAGE_POINTS_BY_ID[pkg.id]?.[0];
+  return pageMetadata({
+    path: `/packages/${pkg.id}`,
+    title: `${pkg.price} ${pkg.name} Package | Avis Studio Tiruppur`,
+    description: `${pkg.subtitle}. Explore sample photos, films and the full list of inclusions for this ${pkg.price} wedding package in Tiruppur.`,
+    image: sample?.photoSrc,
+    imageAlt: sample?.photoAlt,
+  });
 }
 
 export default async function PackageDetailPage({
@@ -332,10 +338,8 @@ export default async function PackageDetailPage({
 
   return (
     <div className="pt-28 pb-16 space-y-14">
-      <script
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumb) }}
-      />
+      <JsonLd data={breadcrumb} />
+      <JsonLd data={buildPackageSchema(pkg, pricing.currency)} />
 
       {/* Package Hero Header */}
       <section className="container-editorial space-y-6">

@@ -2,7 +2,9 @@ import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { getGalleries, getGalleryBySlug } from "@/lib/cms";
 import { getBlurDataUrl } from "@/lib/blur";
-import { buildBreadcrumbSchema } from "@/lib/schema";
+import { buildBreadcrumbSchema, buildGallerySchema } from "@/lib/schema";
+import { pageMetadata } from "@/lib/metadata";
+import { JsonLd } from "@/components/JsonLd";
 import { GalleryDetailView } from "@/components/GalleryDetailView";
 
 export function generateStaticParams() {
@@ -17,13 +19,13 @@ export async function generateMetadata({
   const { slug } = await params;
   const gallery = getGalleryBySlug(slug);
   if (!gallery) return {};
-  return {
-    title: gallery.title,
-    description: `${gallery.storyIntro} Photographed at ${gallery.venue}.`,
-    openGraph: {
-      images: [gallery.coverImage],
-    },
-  };
+  return pageMetadata({
+    path: `/portfolio/${gallery.slug}`,
+    title: `${gallery.title} | Avis Studio`,
+    description: `${gallery.storyIntro} ${gallery.venue}.`,
+    image: gallery.coverImage,
+    imageAlt: gallery.coverAlt,
+  });
 }
 
 export default async function PortfolioDetailPage({
@@ -46,10 +48,8 @@ export default async function PortfolioDetailPage({
 
   return (
     <>
-      <script
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumb) }}
-      />
+      <JsonLd data={breadcrumb} />
+      <JsonLd data={buildGallerySchema(gallery)} />
       <GalleryDetailView
         gallery={gallery}
         nextGallery={nextGallery}

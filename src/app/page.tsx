@@ -19,6 +19,16 @@ import { TestimonialSlider } from "@/components/TestimonialSlider";
 import { GoogleReviewsWidget } from "@/components/GoogleReviewsWidget";
 import { InstagramFeed } from "@/components/InstagramFeed";
 import { RevealSection } from "@/components/RevealSection";
+import { pageMetadata } from "@/lib/metadata";
+import { buildWebsiteSchema } from "@/lib/schema";
+import { JsonLd } from "@/components/JsonLd";
+import { FaqAccordion } from "@/components/FaqAccordion";
+
+export const metadata = pageMetadata({
+  path: "/",
+  title: "Wedding Photographers & Photo Studio in Tiruppur | Avis Studio",
+  description: "Book candid wedding photography and films across Tamil Nadu or visit Avis Studio in Kumar Nagar, Tiruppur for family portraits, passport photos and prints.",
+});
 
 export default async function HomePage() {
   const studio = getStudioConfig();
@@ -61,6 +71,7 @@ export default async function HomePage() {
 
   return (
     <>
+      <JsonLd data={buildWebsiteSchema(studio)} />
       {/* 1. Hero + Best-of Triptych */}
       <Hero studio={studio} blurDataUrl={blur} />
 
@@ -120,15 +131,15 @@ export default async function HomePage() {
               className="absolute -top-3 -left-3 sm:-top-4 sm:-left-4 w-full h-full bg-[var(--bg-charcoal)] transition-transform duration-500 ease-out group-hover:-translate-x-1 group-hover:-translate-y-1"
               aria-hidden="true"
             />
-            <div className="relative aspect-[4/5] overflow-hidden bg-[var(--bg-alabaster)]">
+            <div className="relative aspect-square overflow-hidden bg-[var(--bg-alabaster)]">
               <Image
-                src="/images/about-studio.webp"
-                alt="Dhanapal (Siva), owner of AVIS STUDIO Tiruppur"
+                src="/images/siva-avis-studio.webp"
+                alt="Dhanapal (Siva), owner of Avis Studio Tiruppur, holding his Nikon camera"
                 fill
                 sizes="(max-width: 1024px) 90vw, 380px"
                 placeholder="blur"
                 blurDataURL={blur}
-                className="object-cover object-[center_12%] transition-transform duration-700 ease-out group-hover:scale-[1.03]"
+                className="object-cover transition-transform duration-700 ease-out group-hover:scale-[1.03]"
               />
             </div>
           </div>
@@ -141,10 +152,10 @@ export default async function HomePage() {
               Clear View, Clear Click
             </h2>
             <p className="text-base text-[var(--ink-muted)] leading-relaxed max-w-xl">
-              <strong className="font-bold">
-                With {studio.brand.yearsInBusiness} years of experience and over {studio.brand.clientsServed} wedding functions covered across Tiruppur and Tamil Nadu,
-              </strong>{" "}
-              we capture your big days using updated full-frame cameras and studio gear—from candid weddings and studio portraits to garment shoots and high-quality HD albums.
+              Since {studio.brand.establishedYear}, our team has photographed {studio.brand.clientsServed} weddings across Tamil Nadu.
+              Visit our Kumar Nagar studio to compare printed wedding albums, plan a{" "}
+              <Link className="underline" href="/services/baby-maternity-shoots">newborn or maternity shoot</Link>{" "}
+              or discuss a garment catalogue for your business.
             </p>
             <div className="flex flex-wrap items-center justify-center lg:justify-start gap-4 pt-2">
               <Link href="/about" className="btn-editorial-square">
@@ -277,6 +288,11 @@ export default async function HomePage() {
           profileUrl={studio.brand.instagramUrl}
         />
       </RevealSection>
+
+      <section className="container-editorial max-w-4xl py-12 space-y-6">
+        <h2 className="font-display text-3xl sm:text-4xl italic">Visiting or booking Avis Studio</h2>
+        <FaqAccordion items={studio.homeFaqs} />
+      </section>
 
       {/* 9. Clean Final CTA & Service Cities */}
       <section className="py-12 sm:py-16 bg-white">
