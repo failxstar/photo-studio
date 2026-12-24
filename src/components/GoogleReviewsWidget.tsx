@@ -25,7 +25,7 @@ export function GoogleReviewsWidget({
               ))}
             </div>
             <span className="text-xs text-[var(--ink-muted)]">
-              ({reviewCount}+ verified Google Reviews)
+              ({reviewCount} verified Google Reviews)
             </span>
           </div>
           <p className="text-xs text-[var(--ink-muted)]">

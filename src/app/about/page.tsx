@@ -174,7 +174,7 @@ export default function AboutPage() {
             {(studio.equipment || studio.credentials).map((item) => (
               <li key={item}>• {item}</li>
             ))}
-            <li>• Rated {studio.brand.googleRating}★ across {studio.brand.googleReviewCount}+ local reviews</li>
+            <li>• Rated {studio.brand.googleRating}★ across {studio.brand.googleReviewCount} Google Maps reviews</li>
           </ul>
         </div>
 

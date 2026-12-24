@@ -36,7 +36,7 @@ export default function ReviewsPage() {
             Trusted by {studio.brand.clientsServed} Families Across Tamil Nadu
           </h1>
           <p className="text-base text-[var(--ink-muted)]">
-            Filter client reviews by wedding, engagement, newborn, or photo restoration below.
+            Filter verified Google Maps reviews covering weddings, kids &amp; baby shoots, albums, framing, and commercial portraits.
           </p>
         </header>
 
