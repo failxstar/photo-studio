@@ -5,7 +5,7 @@ import Link from "next/link";
 import { Plus } from "lucide-react";
 import { getPricing, getStudioConfig } from "@/lib/cms";
 import { getBlurDataUrl } from "@/lib/blur";
-import { buildFaqSchema } from "@/lib/schema";
+import { buildBreadcrumbSchema, buildFaqSchema, buildOfferCatalogSchema } from "@/lib/schema";
 import { WeddingQuotationsSection } from "@/components/WeddingQuotationsSection";
 import { FaqAccordion } from "@/components/FaqAccordion";
 
@@ -44,9 +44,15 @@ export default function PricingPage() {
   const studio = getStudioConfig();
   const blur = getBlurDataUrl();
   const faqSchema = buildFaqSchema(pricing.faqs);
+  const breadcrumb = buildBreadcrumbSchema([
+    { name: "Home", path: "/" },
+    { name: "Wedding Packages & Pricing", path: "/pricing" },
+  ]);
 
   return (
     <div className="pt-20 md:pt-24 pb-16 space-y-14">
+      <JsonLd data={breadcrumb} />
+      <JsonLd data={buildOfferCatalogSchema(pricing, studio)} />
       <JsonLd data={faqSchema} />
 
       {/* Quotations with EN / Tamil Switch + Mobile Price Tabs + Obsidian/Gold WhatsApp CTAs */}

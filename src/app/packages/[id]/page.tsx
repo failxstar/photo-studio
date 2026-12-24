@@ -322,6 +322,7 @@ export default async function PackageDetailPage({
   const nextPkg = pricing.packages[(pkgIndex + 1) % pricing.packages.length];
   const isSignature = pkg.id === "royal-180k";
 
+  const sample = PACKAGE_POINTS_BY_ID[pkg.id]?.[0];
   const breadcrumb = buildBreadcrumbSchema([
     { name: "Home", path: "/" },
     { name: "Packages", path: "/pricing" },
@@ -339,7 +340,7 @@ export default async function PackageDetailPage({
   return (
     <div className="pt-28 pb-16 space-y-14">
       <JsonLd data={breadcrumb} />
-      <JsonLd data={buildPackageSchema(pkg, pricing.currency)} />
+      <JsonLd data={buildPackageSchema(pkg, pricing.currency, sample?.photoSrc)} />
 
       {/* Package Hero Header */}
       <section className="container-editorial space-y-6">

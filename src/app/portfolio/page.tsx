@@ -2,6 +2,8 @@ import { pageMetadata } from "@/lib/metadata";
 import Link from "next/link";
 import { getGalleries, getStudioConfig } from "@/lib/cms";
 import { getBlurDataUrl } from "@/lib/blur";
+import { buildBreadcrumbSchema, buildCollectionSchema, buildVideoReelsSchema } from "@/lib/schema";
+import { JsonLd } from "@/components/JsonLd";
 import { GalleryGrid } from "@/components/GalleryGrid";
 import { WeddingReelsShowcase } from "@/components/WeddingReelsShowcase";
 
@@ -16,9 +18,22 @@ export default function PortfolioPage() {
   const galleries = getGalleries();
   const studio = getStudioConfig();
   const blur = getBlurDataUrl();
+  const breadcrumb = buildBreadcrumbSchema([
+    { name: "Home", path: "/" },
+    { name: "Portfolio", path: "/portfolio" },
+  ]);
+  const collectionSchema = buildCollectionSchema(
+    "Wedding & Studio Photo Galleries in Tiruppur | Avis Studio",
+    "Browse Tamil wedding films, engagement photos, family portraits, newborn sessions and garment photography from Avis Studio in Tiruppur.",
+    "/portfolio",
+    galleries
+  );
 
   return (
     <div className="pt-28 pb-16 space-y-14">
+      <JsonLd data={breadcrumb} />
+      <JsonLd data={collectionSchema} />
+      <JsonLd data={buildVideoReelsSchema(studio)} />
       <div className="container-editorial space-y-10">
         <header className="max-w-3xl space-y-4">
           <p className="text-xs font-semibold uppercase tracking-wider text-[var(--primary)]">

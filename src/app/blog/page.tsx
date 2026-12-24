@@ -1,5 +1,7 @@
 import { pageMetadata } from "@/lib/metadata";
 import { getBlogPosts } from "@/lib/cms";
+import { buildBreadcrumbSchema } from "@/lib/schema";
+import { JsonLd } from "@/components/JsonLd";
 import { BlogIndexFilter } from "@/components/BlogIndexFilter";
 
 export const metadata = pageMetadata({
@@ -11,9 +13,14 @@ export const metadata = pageMetadata({
 
 export default function BlogIndexPage() {
   const posts = getBlogPosts();
+  const breadcrumb = buildBreadcrumbSchema([
+    { name: "Home", path: "/" },
+    { name: "Journal & Planning Guides", path: "/blog" },
+  ]);
 
   return (
     <div className="pt-28 pb-16">
+      <JsonLd data={breadcrumb} />
       <div className="container-editorial space-y-10">
         <header className="max-w-3xl space-y-4">
           <p className="text-xs font-semibold uppercase tracking-wider text-[var(--primary)]">

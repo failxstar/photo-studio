@@ -5,6 +5,7 @@ const isDev = process.env.NODE_ENV === "development";
 const nextConfig: NextConfig = {
   // Keep dev cache isolated from `next build` so warm dev restarts stay instant
   distDir: isDev ? ".next-dev" : ".next",
+  poweredByHeader: false,
   async redirects() {
     return [
       {
@@ -17,6 +18,30 @@ const nextConfig: NextConfig = {
         source: "/weddings/:slug",
         destination: "/portfolio/:slug",
         permanent: true,
+      },
+    ];
+  },
+  async headers() {
+    return [
+      {
+        source: "/:path*",
+        headers: [
+          { key: "X-Content-Type-Options", value: "nosniff" },
+          { key: "Referrer-Policy", value: "strict-origin-when-cross-origin" },
+          { key: "X-Frame-Options", value: "SAMEORIGIN" },
+        ],
+      },
+      {
+        source: "/images/:path*",
+        headers: [
+          { key: "Cache-Control", value: "public, max-age=31536000, immutable" },
+        ],
+      },
+      {
+        source: "/videos/:path*",
+        headers: [
+          { key: "Cache-Control", value: "public, max-age=31536000, immutable" },
+        ],
       },
     ];
   },

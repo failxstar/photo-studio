@@ -4,12 +4,14 @@ import Link from "next/link";
 import { ArrowRight, Check, Images } from "lucide-react";
 import { getServices, getStudioConfig } from "@/lib/cms";
 import { getBlurDataUrl } from "@/lib/blur";
+import { buildBreadcrumbSchema, buildServicesListSchema } from "@/lib/schema";
+import { JsonLd } from "@/components/JsonLd";
 
 export const metadata = pageMetadata({
   path: "/services",
-  title: "Photography & Printing Services in Tiruppur | Avis Studio",
+  title: "Photo Studio, Wedding, Passport & Printing Services | Avis Studio",
   description:
-    "Explore wedding & candid photography, studio portraits, baby & maternity shoots, commercial garment shoots, and high-quality HD albums at Avis Studio Tiruppur.",
+    "Full-service photo studio in Tiruppur for wedding & candid photography, studio portraits, baby photo shoots, passport photos, photo framing, lamination, editing & HD albums.",
 });
 
 const SERVICE_EXTRAS: Record<
@@ -62,9 +64,15 @@ export default function ServicesIndexPage() {
   const services = getServices();
   const studio = getStudioConfig();
   const blur = getBlurDataUrl();
+  const breadcrumb = buildBreadcrumbSchema([
+    { name: "Home", path: "/" },
+    { name: "Services", path: "/services" },
+  ]);
 
   return (
     <div className="pt-28 pb-16">
+      <JsonLd data={breadcrumb} />
+      <JsonLd data={buildServicesListSchema(services)} />
       <div className="container-editorial space-y-12">
         <header className="max-w-3xl space-y-4">
           <p className="text-xs font-semibold uppercase tracking-wider text-[var(--primary)]">

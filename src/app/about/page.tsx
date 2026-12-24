@@ -4,13 +4,15 @@ import Link from "next/link";
 import { Award, Camera, Heart, MapPin, ShieldCheck } from "lucide-react";
 import { getStudioConfig } from "@/lib/cms";
 import { getBlurDataUrl } from "@/lib/blur";
+import { buildAboutPageSchema, buildBreadcrumbSchema } from "@/lib/schema";
+import { JsonLd } from "@/components/JsonLd";
 import { StudioMapCard } from "@/components/StudioMapCard";
 
 export const metadata = pageMetadata({
   path: "/about",
   title: "About Avis Studio Tiruppur | Meet Dhanapal (Siva)",
   image: "/images/siva-avis-studio.webp",
-  imageAlt: "Dhanapal (Siva), owner of Avis Studio Tiruppur, holding his Nikon camera",
+  imageAlt: "Dhanapal (Siva), founder and lead photographer at Avis Studio Tiruppur",
   description:
     "Meet Dhanapal (Siva) and the photography team behind 1,000+ weddings. Explore our Kumar Nagar studio, portrait lighting and in-house album work.",
 });
@@ -66,8 +68,15 @@ export default function AboutPage() {
     },
   ];
 
+  const breadcrumb = buildBreadcrumbSchema([
+    { name: "Home", path: "/" },
+    { name: "About Avis Studio", path: "/about" },
+  ]);
+
   return (
     <div className="pt-28 pb-16 space-y-16">
+      <JsonLd data={breadcrumb} />
+      <JsonLd data={buildAboutPageSchema(studio)} />
       <section className="container-editorial grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
         <div className="lg:col-span-6 space-y-5">
           <p className="text-xs font-semibold uppercase tracking-wider text-[var(--primary)]">
@@ -92,7 +101,7 @@ export default function AboutPage() {
         <div className="lg:col-span-6 relative aspect-square max-w-md mx-auto w-full rounded-2xl overflow-hidden border border-[var(--border-hairline)] bg-[var(--bg-sand)]">
           <Image
             src="/images/siva-avis-studio.webp"
-            alt="Dhanapal (Siva), owner of Avis Studio Tiruppur, holding his Nikon camera"
+            alt="Dhanapal (Siva), founder and lead photographer at Avis Studio Tiruppur"
             fill
             priority
             sizes="(max-width: 1024px) 100vw, 448px"

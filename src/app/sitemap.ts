@@ -10,19 +10,55 @@ import { getSiteUrl } from "@/lib/schema";
 
 export default function sitemap(): MetadataRoute.Sitemap {
   const baseUrl = getSiteUrl();
-  // A rebuild or a shoot date is not a content modification date.
-  const page = (path: string, images: string[] = []) => ({
+  const page = (
+    path: string,
+    {
+      images = [],
+      priority = 0.8,
+      changeFrequency = "monthly",
+    }: {
+      images?: string[];
+      priority?: number;
+      changeFrequency?: MetadataRoute.Sitemap[number]["changeFrequency"];
+    } = {}
+  ) => ({
     url: `${baseUrl}${path}`,
+    changeFrequency,
+    priority,
     images: images.map((image) => `${baseUrl}${image}`),
   });
+
   return [
-    page("/", ["/images/ig-extra-kerala-couple.webp"]),
-    page("/about", ["/images/siva-avis-studio.webp"]),
-    ...["/portfolio", "/services", "/pricing", "/reviews", "/blog", "/contact"].map((path) => page(path)),
-    ...getPricing().packages.map((pkg) => page(`/packages/${pkg.id}`)),
-    ...getServices().map((s) => page(`/services/${s.slug}`, [s.heroImage])),
-    ...getLocations().map((l) => page(`/areas/${l.slug}`)),
-    ...getGalleries().map((g) => page(`/portfolio/${g.slug}`, g.images.map((image) => image.src))),
-    ...getBlogPosts().map((p) => page(`/blog/${p.slug}`, [p.coverImage])),
+    page("/", {
+      images: ["/images/ig-extra-kerala-couple.webp", "/images/og-preview.jpg"],
+      priority: 1.0,
+      changeFrequency: "weekly",
+    }),
+    page("/pricing", { priority: 0.9, changeFrequency: "weekly" }),
+    page("/services", { priority: 0.9, changeFrequency: "monthly" }),
+    page("/portfolio", { priority: 0.9, changeFrequency: "weekly" }),
+    page("/reviews", { priority: 0.85, changeFrequency: "weekly" }),
+    page("/blog", { priority: 0.8, changeFrequency: "weekly" }),
+    page("/about", { images: ["/images/siva-avis-studio.webp"], priority: 0.7, changeFrequency: "monthly" }),
+    page("/contact", { priority: 0.85, changeFrequency: "monthly" }),
+    ...getPricing().packages.map((pkg) =>
+      page(`/packages/${pkg.id}`, { priority: 0.9, changeFrequency: "monthly" })
+    ),
+    ...getServices().map((s) =>
+      page(`/services/${s.slug}`, { images: [s.heroImage], priority: 0.9, changeFrequency: "monthly" })
+    ),
+    ...getLocations().map((l) =>
+      page(`/areas/${l.slug}`, { priority: 0.85, changeFrequency: "monthly" })
+    ),
+    ...getGalleries().map((g) =>
+      page(`/portfolio/${g.slug}`, {
+        images: g.images.map((image) => image.src),
+        priority: 0.8,
+        changeFrequency: "monthly",
+      })
+    ),
+    ...getBlogPosts().map((p) =>
+      page(`/blog/${p.slug}`, { images: [p.coverImage], priority: 0.8, changeFrequency: "monthly" })
+    ),
   ];
 }

@@ -8,7 +8,7 @@ import {
   getServices,
   getStudioConfig,
 } from "@/lib/cms";
-import { buildBreadcrumbSchema } from "@/lib/schema";
+import { buildAreaServiceSchema, buildBreadcrumbSchema } from "@/lib/schema";
 import { pageMetadata } from "@/lib/metadata";
 import { JsonLd } from "@/components/JsonLd";
 
@@ -28,6 +28,8 @@ export async function generateMetadata({
     path: `/areas/${location.slug}`,
     title: location.seoTitle,
     description: location.seoDescription,
+    image: "/images/ig-extra-kerala-couple.webp",
+    imageAlt: `Avis Studio wedding and portrait photography coverage in ${location.city}`,
   });
 }
 
@@ -51,6 +53,7 @@ export default async function LocationPage({
   return (
     <div className="pt-28 pb-16 space-y-14">
       <JsonLd data={breadcrumb} />
+      <JsonLd data={buildAreaServiceSchema(location, studio)} />
 
       <header className="container-editorial max-w-4xl space-y-5">
         <span className="inline-flex items-center gap-1.5 rounded-full bg-[var(--bg-sand)] px-3.5 py-1 text-xs font-semibold text-[var(--primary)]">

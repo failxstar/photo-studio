@@ -20,14 +20,34 @@ import { GoogleReviewsWidget } from "@/components/GoogleReviewsWidget";
 import { InstagramFeed } from "@/components/InstagramFeed";
 import { RevealSection } from "@/components/RevealSection";
 import { pageMetadata } from "@/lib/metadata";
-import { buildWebsiteSchema } from "@/lib/schema";
+import { buildFaqSchema, buildOfferCatalogSchema, buildWebsiteSchema } from "@/lib/schema";
 import { JsonLd } from "@/components/JsonLd";
 import { FaqAccordion } from "@/components/FaqAccordion";
 
 export const metadata = pageMetadata({
   path: "/",
-  title: "Wedding Photographers & Photo Studio in Tiruppur | Avis Studio",
-  description: "Book candid wedding photography and films across Tamil Nadu or visit Avis Studio in Kumar Nagar, Tiruppur for family portraits, passport photos and prints.",
+  title: "Avis Studio — Photo Studio & Wedding Photography in Tiruppur",
+  description:
+    "Top-rated photo studio on 60 Feet Road, Kumar Nagar, Tiruppur for wedding photography, candid photos, passport photos, photo framing, photo editing & HD albums across Tamil Nadu.",
+  keywords: [
+    "photo studio",
+    "photo studio near me",
+    "photo studio in Tiruppur",
+    "photo studio in Tirupur",
+    "photo studio Kumar Nagar Tiruppur",
+    "photo shop Tiruppur",
+    "wedding photography Tiruppur",
+    "wedding photography Tirupur",
+    "candid photo Tiruppur",
+    "passport photo Tiruppur",
+    "photo framing and lamination Tiruppur",
+    "photo editing and album printing Tiruppur",
+    "baby newborn photo shoot Tiruppur",
+    "family portrait photo studio",
+    "commercial garment photo shoot Tiruppur",
+    "Avis Studio Tiruppur",
+    "Avis Photography",
+  ],
 });
 
 export default async function HomePage() {
@@ -72,6 +92,8 @@ export default async function HomePage() {
   return (
     <>
       <JsonLd data={buildWebsiteSchema(studio)} />
+      <JsonLd data={buildFaqSchema(studio.homeFaqs)} />
+      <JsonLd data={buildOfferCatalogSchema(pricing, studio)} />
       {/* 1. Hero + Best-of Triptych */}
       <Hero studio={studio} blurDataUrl={blur} />
 
@@ -152,10 +174,11 @@ export default async function HomePage() {
               Clear View, Clear Click
             </h2>
             <p className="text-base text-[var(--ink-muted)] leading-relaxed max-w-xl">
-              Since {studio.brand.establishedYear}, our team has photographed {studio.brand.clientsServed} weddings across Tamil Nadu.
-              Visit our Kumar Nagar studio to compare printed wedding albums, plan a{" "}
-              <Link className="underline" href="/services/baby-maternity-shoots">newborn or maternity shoot</Link>{" "}
-              or discuss a garment catalogue for your business.
+              Since {studio.brand.establishedYear}, our photo studio has captured {studio.brand.clientsServed} weddings across Tamil Nadu.
+              Visit our Kumar Nagar photo studio on 60 Feet Road for instant passport photos, custom photo framing &amp; lamination,{" "}
+              <Link className="underline" href="/services/photo-editing-restoration">photo editing &amp; HD wedding albums</Link>, a{" "}
+              <Link className="underline" href="/services/baby-maternity-shoots">newborn or maternity photo shoot</Link>, or a{" "}
+              <Link className="underline" href="/services/commercial-industrial-photography">garment product photo catalogue</Link>.
             </p>
             <div className="flex flex-wrap items-center justify-center lg:justify-start gap-4 pt-2">
               <Link href="/about" className="btn-editorial-square">

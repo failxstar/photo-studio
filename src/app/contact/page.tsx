@@ -4,6 +4,8 @@ import Image from "next/image";
 import { Clock, Instagram, MapPin, Phone } from "lucide-react";
 import { getBookedDates, getStudioConfig } from "@/lib/cms";
 import { getBlurDataUrl } from "@/lib/blur";
+import { buildBreadcrumbSchema, buildContactPageSchema } from "@/lib/schema";
+import { JsonLd } from "@/components/JsonLd";
 import { BookingForm } from "@/components/BookingForm";
 import { StudioMapCard } from "@/components/StudioMapCard";
 
@@ -24,9 +26,15 @@ export default function ContactPage() {
   const studio = getStudioConfig();
   const bookedDates = getBookedDates();
   const blur = getBlurDataUrl();
+  const breadcrumb = buildBreadcrumbSchema([
+    { name: "Home", path: "/" },
+    { name: "Contact & Booking", path: "/contact" },
+  ]);
 
   return (
     <div className="pt-28 pb-16">
+      <JsonLd data={breadcrumb} />
+      <JsonLd data={buildContactPageSchema(studio)} />
       <div className="container-editorial space-y-12">
         <header className="max-w-3xl space-y-4">
           <p className="text-xs font-semibold uppercase tracking-wider text-[var(--primary)]">

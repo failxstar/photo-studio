@@ -9,19 +9,24 @@ type PageInfo = {
   image?: string;
   imageAlt?: string;
   publishedTime?: string;
+  keywords?: string[];
 };
 
 export function pageMetadata({
-  path, title, description, image, imageAlt, publishedTime,
+  path, title, description, image, imageAlt, publishedTime, keywords,
 }: PageInfo): Metadata {
   const canonical = new URL(path, getSiteUrl()).href;
   const images = [{
     url: new URL(image ?? "/images/og-preview.jpg", getSiteUrl()).href,
+    width: 1200,
+    height: 630,
     alt: imageAlt ?? "Avis Studio wedding photography in Tiruppur",
   }];
   return {
     title,
     description,
+    ...(keywords ? { keywords } : {}),
+    category: "Photography Studio",
     alternates: { canonical },
     openGraph: {
       ...(publishedTime ? { type: "article", publishedTime } : { type: "website" }),
