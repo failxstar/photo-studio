@@ -7,6 +7,7 @@ import {
   getServices,
 } from "@/lib/cms";
 import { getSiteUrl } from "@/lib/schema";
+import media from "../../content/cms/portfolio-media.json";
 
 export default function sitemap(): MetadataRoute.Sitemap {
   const baseUrl = getSiteUrl();
@@ -30,13 +31,26 @@ export default function sitemap(): MetadataRoute.Sitemap {
 
   return [
     page("/", {
-      images: ["/images/ig-extra-kerala-couple.webp", "/images/og-preview.jpg"],
+      images: [
+        "/images/ig-extra-kerala-couple.webp",
+        "/images/ig-extra-garland-bride.webp",
+        "/images/ig-extra-sisters-moon.webp",
+        "/images/ig-col-90.webp",
+        "/images/service-editing.webp",
+      ],
       priority: 1.0,
       changeFrequency: "weekly",
     }),
     page("/pricing", { priority: 0.9, changeFrequency: "weekly" }),
     page("/services", { priority: 0.9, changeFrequency: "monthly" }),
-    page("/portfolio", { priority: 0.9, changeFrequency: "weekly" }),
+    page("/portfolio", {
+      images: [
+        ...media.slice(0, 8).filter((item) => !item.video).map((item) => item.src),
+        ...getGalleries().map((gallery) => gallery.coverImage),
+      ],
+      priority: 0.9,
+      changeFrequency: "weekly",
+    }),
     page("/reviews", { priority: 0.85, changeFrequency: "weekly" }),
     page("/blog", { priority: 0.8, changeFrequency: "weekly" }),
     page("/about", { images: ["/images/siva-avis-studio.webp"], priority: 0.7, changeFrequency: "monthly" }),

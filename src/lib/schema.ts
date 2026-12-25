@@ -3,7 +3,6 @@ import type {
   GalleryItem,
   LocationItem,
   PricingData,
-  ReviewItem,
   ServiceItem,
   StudioConfig,
 } from "./cms";
@@ -179,33 +178,6 @@ export function buildOfferCatalogSchema(
   };
 }
 
-export function buildReviewsSchema(reviews: ReviewItem[], studio: StudioConfig) {
-  const siteUrl = getSiteUrl();
-  return {
-    "@context": "https://schema.org",
-    "@type": "ItemList",
-    name: `Verified Google Reviews for ${studio.brand.name}`,
-    url: `${siteUrl}/reviews`,
-    itemListElement: reviews.map((rev, idx) => ({
-      "@type": "ListItem",
-      position: idx + 1,
-      item: {
-        "@type": "Review",
-        author: { "@type": "Person", name: rev.reviewer },
-        datePublished: rev.date,
-        reviewBody: rev.quote,
-        reviewRating: {
-          "@type": "Rating",
-          ratingValue: rev.rating,
-          bestRating: 5,
-          worstRating: 1,
-        },
-        itemReviewed: { "@id": `${siteUrl}/#business` },
-      },
-    })),
-  };
-}
-
 export function buildServicesListSchema(services: ServiceItem[]) {
   const siteUrl = getSiteUrl();
   return {
@@ -269,21 +241,22 @@ export function buildAreaServiceSchema(
     "@type": "Service",
     "@id": `${url}#service`,
     url,
-    name: `Wedding Photography & Photo Studio Coverage in ${location.city}`,
+    name: location.headline,
     serviceType: "Wedding Photography, Candid Cinema & Studio Portraits",
     description: location.seoDescription,
     image: `${siteUrl}/images/ig-extra-kerala-couple.webp`,
     provider: { "@id": `${siteUrl}/#business` },
-    areaServed: {
+    areaServed: location.city.split(" & ").map((city) => ({
       "@type": "City",
-      name: location.city,
+      name: city,
       containedInPlace: { "@type": "State", name: studio.brand.address.state },
-    },
+    })),
   };
 }
 
 export function buildVideoReelsSchema(studio: StudioConfig) {
   const siteUrl = getSiteUrl();
+  // Only include reels with a confirmed publication date on the studio's Instagram.
   const reels = [
     {
       name: "Grand Tamil Muhurtham & Flower Shower Film — AVIS STUDIO",
@@ -291,7 +264,8 @@ export function buildVideoReelsSchema(studio: StudioConfig) {
         "Full stage choreography, auspicious South Indian muhurtham rituals, and cinema lighting by Avis Studio Tiruppur.",
       thumbnailUrl: `${siteUrl}/images/reel-wed-grand-poster.webp`,
       contentUrl: `${siteUrl}/videos/reel-wed-grand.mp4`,
-      duration: "PT1M12S",
+      uploadDate: "2026-12-07",
+      duration: "PT1M12.537S",
     },
     {
       name: "Traditional Silk Bridal Portrait Reel — AVIS STUDIO",
@@ -299,23 +273,8 @@ export function buildVideoReelsSchema(studio: StudioConfig) {
         "Warm golden temple lamps and classic South Indian bridal jewellery portrait reel by Avis Studio.",
       thumbnailUrl: `${siteUrl}/images/reel-traditional-bride-poster.webp`,
       contentUrl: `${siteUrl}/videos/reel-traditional-bride.mp4`,
+      uploadDate: "2026-10-01",
       duration: "PT13S",
-    },
-    {
-      name: "Bridal Lehenga & Mehndi Cinema Film — AVIS STUDIO",
-      description:
-        "Slow-motion silk embroidery and candid bridal moments captured in Tamil Nadu.",
-      thumbnailUrl: `${siteUrl}/images/reel-wed-extra-37s-poster.webp`,
-      contentUrl: `${siteUrl}/videos/reel-wed-extra-37s.mp4`,
-      duration: "PT37S",
-    },
-    {
-      name: "Courtyard Silk & Veshti Wedding Walk — AVIS STUDIO",
-      description:
-        "Dynamic courtyard couple entrance and traditional South Indian wedding cinema.",
-      thumbnailUrl: `${siteUrl}/images/reel-wed-celebration-clip-poster.webp`,
-      contentUrl: `${siteUrl}/videos/reel-wed-celebration-clip.mp4`,
-      duration: "PT11S",
     },
   ];
   return {
@@ -331,7 +290,7 @@ export function buildVideoReelsSchema(studio: StudioConfig) {
         description: reel.description,
         thumbnailUrl: reel.thumbnailUrl,
         contentUrl: reel.contentUrl,
-        uploadDate: "2026-10-01T00:00:00+05:30",
+        uploadDate: reel.uploadDate,
         duration: reel.duration,
         publisher: { "@id": `${siteUrl}/#business` },
       },

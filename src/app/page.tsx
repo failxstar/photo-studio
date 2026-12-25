@@ -28,7 +28,7 @@ export const metadata = pageMetadata({
   path: "/",
   title: "Avis Studio — Photo Studio & Wedding Photography in Tiruppur",
   description:
-    "Top-rated photo studio on 60 Feet Road, Kumar Nagar, Tiruppur for wedding photography, candid photos, passport photos, photo framing, photo editing & HD albums across Tamil Nadu.",
+    "Book wedding photography and films across Tamil Nadu or visit Avis Studio on 60 Feet Road, Kumar Nagar, Tiruppur for portraits, passport photos and framing.",
   keywords: [
     "photo studio",
     "photo studio near me",

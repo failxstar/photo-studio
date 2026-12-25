@@ -18,8 +18,7 @@ export function pageMetadata({
   const canonical = new URL(path, getSiteUrl()).href;
   const images = [{
     url: new URL(image ?? "/images/og-preview.jpg", getSiteUrl()).href,
-    width: 1200,
-    height: 630,
+    ...(!image ? { width: 1200, height: 630 } : {}),
     alt: imageAlt ?? "Avis Studio wedding photography in Tiruppur",
   }];
   return {

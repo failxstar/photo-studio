@@ -11,6 +11,7 @@
     "lint": "eslint .",
     "typecheck": "tsc --noEmit",
     "seo:check": "node scripts/check-seo.mjs",
+    "seo:live": "node scripts/check-seo.mjs --live",
     "portfolio:check": "node scripts/check-portfolio.mjs",
     "seo:queries": "node scripts/seo-queries.mjs",
     "generate:placeholders": "node scripts/generate-placeholders.mjs"

@@ -55,7 +55,13 @@ export const metadata: Metadata = {
     process.env.VERCEL_ENV === "preview"
       ? { index: false, follow: false }
       : { "max-image-preview": "large", "max-video-preview": -1, "max-snippet": -1 },
-  verification: { google: process.env.GOOGLE_SITE_VERIFICATION || undefined },
+  // Public Search Console ownership tag. Keep it in place after verification.
+  verification: {
+    google: [
+      "mAzqf_IfYpC9kk08ck83PaxRxlMO62mXPbdHkNM0p7s",
+      ...(process.env.GOOGLE_SITE_VERIFICATION ? [process.env.GOOGLE_SITE_VERIFICATION] : []),
+    ],
+  },
 };
 
 export default function RootLayout({

@@ -6,9 +6,21 @@ import { readFileSync } from "node:fs";
 const require = createRequire(import.meta.url);
 const { parse } = require("next/dist/compiled/node-html-parser");
 const site = "https://avisstudio.in";
+const live = process.argv[2] === "--live";
 const port = Number(process.argv[2] || 3000);
 
-function request(path, host = "avisstudio.in") {
+async function request(path, host = "avisstudio.in") {
+  if (live) {
+    const response = await fetch(`https://${host}${path}`, {
+      redirect: "manual",
+      signal: AbortSignal.timeout(20000),
+    });
+    return {
+      status: response.status,
+      headers: Object.fromEntries(response.headers),
+      html: await response.text(),
+    };
+  }
   return new Promise((resolve, reject) => {
     get({ hostname: "127.0.0.1", port, path, headers: { host } }, (res) => {
       let html = "";
@@ -33,10 +45,12 @@ assert.ok(images.size > 0);
 const routes = new Set(urls.map((url) => new URL(url).pathname));
 assert.equal(routes.size, urls.length);
 assert.ok(routes.has("/") && !routes.has("/thank-you"));
-const built = JSON.parse(readFileSync(".next/prerender-manifest.json", "utf8"));
-for (const route of Object.keys(built.routes)) {
-  if (route !== "/thank-you" && built.routes[route].dataRoute?.endsWith(".rsc") && !route.startsWith("/_")) {
-    assert.ok(routes.has(route), `Page missing from sitemap: ${route}`);
+if (!live) {
+  const built = JSON.parse(readFileSync(".next/prerender-manifest.json", "utf8"));
+  for (const route of Object.keys(built.routes)) {
+    if (route !== "/thank-you" && built.routes[route].dataRoute?.endsWith(".rsc") && !route.startsWith("/_")) {
+      assert.ok(routes.has(route), `Page missing from sitemap: ${route}`);
+    }
   }
 }
 const titles = new Set();
@@ -48,6 +62,7 @@ for (const url of urls) {
   assert.equal(url, site + path);
   const response = await request(path);
   assert.equal(response.status, 200, path);
+  assert.doesNotMatch(response.headers["x-robots-tag"] || "", /noindex|none/i, path);
   const dom = parse(response.html);
   const one = (selector) => {
     const nodes = dom.querySelectorAll(selector);
@@ -70,6 +85,7 @@ for (const url of urls) {
   const business = schemas.find((s) => s["@type"] === "LocalBusiness");
   assert.equal(business?.["@id"], `${site}/#business`);
   assert.ok(!business.aggregateRating && !business.review);
+  assert.doesNotMatch(JSON.stringify(schemas), /"@type":"(?:Review|AggregateRating)"/, path);
   const types = { services: "Service", packages: "Service", portfolio: "ImageGallery", blog: "BlogPosting" };
   const [, group, slug] = path.split("/");
   if (slug) {
@@ -77,6 +93,9 @@ for (const url of urls) {
     if (group !== "areas") assert.ok(schemas.some((s) => s["@type"] === types[group]), path);
   }
   if (path === "/") {
+    assert.ok(dom.querySelectorAll('head meta[name="google-site-verification"]').some(
+      (tag) => tag.getAttribute("content") === "mAzqf_IfYpC9kk08ck83PaxRxlMO62mXPbdHkNM0p7s"
+    ), "Missing Google Search Console ownership tag");
     assert.ok(schemas.some((s) => s["@type"] === "WebSite"));
     preloads = dom.querySelectorAll('link[rel="preload"][as="image"]').length;
     assert.ok(preloads <= 2, `Excess homepage image preloads: ${preloads}`);
@@ -106,7 +125,7 @@ assert.match(confirmation.html, /name="robots" content="noindex/);
 assert.equal((await request("/services/does-not-exist")).status, 404);
 const legacy = await request("/weddings/arjun-keerthana-tiruppur-wedding");
 assert.equal(legacy.status, 308);
-assert.equal(legacy.headers.location, "/portfolio/arjun-keerthana-tiruppur-wedding");
+assert.equal(new URL(legacy.headers.location, site).href, `${site}/portfolio/arjun-keerthana-tiruppur-wedding`);
 const www = await request("/pricing?source=test", "www.avisstudio.in");
 assert.equal(www.status, 308);
 assert.equal(www.headers.location, `${site}/pricing?source=test`);

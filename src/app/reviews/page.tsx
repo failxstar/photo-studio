@@ -3,7 +3,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { getReviews, getStudioConfig } from "@/lib/cms";
 import { getBlurDataUrl } from "@/lib/blur";
-import { buildBreadcrumbSchema, buildReviewsSchema } from "@/lib/schema";
+import { buildBreadcrumbSchema } from "@/lib/schema";
 import { JsonLd } from "@/components/JsonLd";
 import { GoogleReviewsWidget } from "@/components/GoogleReviewsWidget";
 import { ReviewsDirectory } from "@/components/ReviewsDirectory";
@@ -34,7 +34,6 @@ export default function ReviewsPage() {
   return (
     <div className="pt-28 pb-16 space-y-10">
       <JsonLd data={breadcrumb} />
-      <JsonLd data={buildReviewsSchema(reviews, studio)} />
       <div className="container-editorial space-y-8">
         <header className="max-w-3xl space-y-4">
           <p className="text-xs font-semibold uppercase tracking-wider text-[var(--primary)]">
