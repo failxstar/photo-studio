@@ -6,6 +6,7 @@ import { readFileSync } from "node:fs";
 const require = createRequire(import.meta.url);
 const { parse } = require("next/dist/compiled/node-html-parser");
 const site = "https://avisstudio.in";
+const studio = require("../content/cms/studio.json");
 const live = process.argv[2] === "--live";
 const port = Number(process.argv[2] || 3000);
 
@@ -84,6 +85,8 @@ for (const url of urls) {
   const schemas = dom.querySelectorAll('script[type="application/ld+json"]').map((s) => JSON.parse(s.rawText));
   const business = schemas.find((s) => s["@type"] === "LocalBusiness");
   assert.equal(business?.["@id"], `${site}/#business`);
+  assert.equal(business.address.postalCode, studio.brand.address.postalCode, path);
+  assert.doesNotMatch(dom.text, /Tirup+ur(?: \(Tirupur\))?(?:, Tamil Nadu)?\s+641602/i, path);
   assert.ok(!business.aggregateRating && !business.review);
   assert.doesNotMatch(JSON.stringify(schemas), /"@type":"(?:Review|AggregateRating)"/, path);
   const types = { services: "Service", packages: "Service", portfolio: "ImageGallery", blog: "BlogPosting" };

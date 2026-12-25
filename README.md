@@ -1,6 +1,6 @@
 # Avis Studio Tiruppur — Photography & Lead-Generation Website
 
-Production-ready, SEO-optimized multi-page website built with **Next.js (App Router)**, **React**, **TypeScript**, and **Tailwind CSS** for **AVIS STUDIO** (60 Feet Road, near Bishop School, Kumar Nagar East, Tiruppur, Tamil Nadu 641602 — serving all over Tamil Nadu, open all 7 days).
+Production-ready, SEO-optimized multi-page website built with **Next.js (App Router)**, **React**, **TypeScript**, and **Tailwind CSS** for **AVIS STUDIO** (60 Feet Road, near Bishop School, Kumar Nagar East, Tiruppur, Tamil Nadu 641603 — serving all over Tamil Nadu, open all 7 days).
 
 ---
 

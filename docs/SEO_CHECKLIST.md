@@ -5,7 +5,7 @@
 - **Secondary Categories:** `Portrait Studio`, `Video Production Service`, `Photo Restoration Service`, `Commercial Photographer`
 - **Exact NAP (must match website footer & citations):**
   - **Name:** Avis Studio
-  - **Address:** LG Shop, 60 Feet Road, near Bishop School, Kumar Nagar East, Tiruppur, Tamil Nadu 641602
+  - **Address:** LG Shop, 60 Feet Road, near Bishop School, Kumar Nagar East, Tiruppur, Tamil Nadu 641603
   - **Phone:** +91 95979 73182
 - **Service Areas:** Tiruppur, Avinashi, Palladam, Coimbatore, Erode, Pollachi, Kangeyam
 - **Weekly Posting Schedule:**
@@ -29,7 +29,7 @@ Keep Name, Address, and Phone identical across:
 ## 3. Deployment Checklist (Vercel)
 1. **Domain & SSL:** Connect both domains. Serve `https://avisstudio.in` directly. The app permanently redirects `www.avisstudio.in` to the same path and query on the main domain. Remove any conflicting redirect to www before release.
 2. **Environment Variables:** Add all production keys from `.env.example` in Vercel -> Project Settings.
-3. **Google Search Console:** Verify the `avisstudio.in` domain property via DNS TXT and submit `https://avisstudio.in/sitemap.xml` once it is live. For URL-prefix verification, use the `GOOGLE_SITE_VERIFICATION` token from the HTML tag. Inspect `/`, `/pricing`, `/services/wedding-photography` and `/areas/coimbatore`. Check Google's selected canonical after recrawling. Test a service page and an article with Google's Rich Results Test.
+3. **Google Search Console:** The `https://avisstudio.in/` URL-prefix property was verified by HTML tag on 25 December 2026. Keep the public tag in `src/app/layout.tsx`. Google read `https://avisstudio.in/sitemap.xml` successfully and discovered 36 pages. Run `npm run seo:live` after deployments. Check Google's selected canonical after recrawling. DNS verification is optional for a domain property covering all protocols and subdomains.
 4. **Form & Email Testing:**
    - Submit a live test inquiry on `/contact`
    - Verify owner receives notification email (`STUDIO_NOTIFICATION_EMAIL`)

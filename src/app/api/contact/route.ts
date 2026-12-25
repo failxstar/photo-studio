@@ -1,4 +1,5 @@
 import { NextResponse } from "next/server";
+import studio from "../../../../content/cms/studio.json";
 
 interface InquiryPayload {
   name?: string;
@@ -86,7 +87,7 @@ export async function POST(request: Request) {
               text: [
                 `Hi ${body.name},`,
                 ``,
-                `Thank you for contacting AVIS STUDIO (60 Feet Road, Kumar Nagar East, Tiruppur 641602).`,
+                `Thank you for contacting AVIS STUDIO (60 Feet Road, Kumar Nagar East, Tiruppur ${studio.brand.address.postalCode}).`,
                 `We received your inquiry for ${body.eventType || "your session"} (${body.eventDate || "flexible date"}).`,
                 ``,
                 `Open all 7 days (9:30 AM – 8:30 PM). Call +91 95979 73182 or reply on WhatsApp to confirm your date.`,

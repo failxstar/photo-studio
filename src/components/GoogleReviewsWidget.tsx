@@ -1,5 +1,6 @@
 import React from "react";
 import { ExternalLink, Star } from "lucide-react";
+import studio from "../../content/cms/studio.json";
 
 export function GoogleReviewsWidget({
   rating,
@@ -29,7 +30,7 @@ export function GoogleReviewsWidget({
             </span>
           </div>
           <p className="text-xs text-[var(--ink-muted)]">
-            AVIS STUDIO • 60 Feet Road, Kumar Nagar East, Tiruppur 641602
+            AVIS STUDIO • 60 Feet Road, Kumar Nagar East, Tiruppur {studio.brand.address.postalCode}
           </p>
         </div>
       </div>
