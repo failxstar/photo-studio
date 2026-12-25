@@ -144,7 +144,9 @@ for (const url of urls) {
     assert.equal(film.name, fields["video:title"]);
     assert.equal(film.description, fields["video:description"]);
     assert.equal(film.duration, `PT${fields["video:duration"]}S`);
-    assert.equal(film.uploadDate, fields["video:publication_date"]);
+    assert.equal(film.datePublished, fields["video:publication_date"]);
+    assert.match(film.uploadDate, /^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}(?:Z|[+-]\d{2}:\d{2})$/);
+    assert.ok(Date.parse(film.datePublished) <= Date.parse(film.uploadDate));
     assert.ok(Date.parse(film.uploadDate) <= Date.now());
     assert.equal(film.thumbnailUrl, fields["video:thumbnail_loc"]);
     assert.equal(film.contentUrl, fields["video:content_loc"]);

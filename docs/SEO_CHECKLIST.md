@@ -51,5 +51,5 @@ Keep Name, Address, and Phone identical across:
 ## 5. Video indexing
 
 - `src/lib/films.ts` drives `/films`, the individual watch pages and `/video-sitemap.xml`. Each entry needs an authorised MP4, a unique poster and title, an accurate description, a publication date and duration. Four entries (newborn basket, yellow collection, baby with parents and mehndi portraits) use the web asset’s first recorded upload date because the original social post date was unavailable.
-- Check `npm run seo:live` after publishing. It compares watch page markup with the video sitemap, tests poster availability and requests the first 64 bytes of each MP4. Expect HTTP 206. Keep `/videos/` and `/images/` crawlable.
+- Record the original publication day as `datePublished` and the first successful website deployment containing the MP4 as `uploadDate` with time and time zone. Check `npm run seo:live` after publishing. It compares watch page markup with the video sitemap, tests poster availability and requests the first 64 bytes of each MP4. Expect HTTP 206. Keep `/videos/` and `/images/` crawlable.
 - Track `/video-sitemap.xml` in Search Console → Sitemaps, then check Video indexing and individual watch URLs. A successful sitemap submission or a valid VideoObject does not confirm inclusion in Google Video.

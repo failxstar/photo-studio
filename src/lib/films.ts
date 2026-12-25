@@ -3,13 +3,40 @@
 // unlinked reels use the first recorded upload of the studio's web copy.
 type Format = "portrait" | "wide" | "rotated" | "letterbox";
 
+// First successful production deployment containing each hosted MP4.
+// These timestamps are distinct from the original social publication dates.
+const uploads = new Map<string, string>();
+function released(at: string, assets: string[]) {
+  for (const asset of assets) uploads.set(asset, at);
+}
+released("2026-12-20T14:32:57Z", [ // 2510848
+  "reel-baby-smile", "reel-couple-moment", "reel-traditional-bride", "reel-white-gown",
+]);
+released("2026-12-23T11:26:09Z", [ // ac10a50
+  "reel-newborn-15days", "reel-fashion-commercial", "reel-stage-wedding",
+]);
+released("2026-12-23T13:42:57Z", [ // 3a4ec2d
+  "reel-user-C1LpvbwPvqv", "reel-user-Cls-defvUEd", "reel-user-Co9sgU2rz1z", "reel-user-DJ9LYUxvOLP",
+]);
+released("2026-12-23T13:43:43Z", [ // 9d67b9b
+  "reel-user-DLh6_IHvvY_", "reel-user-DMLJZyZvOaz", "reel-user-Db7P9hNPFoK",
+]);
+released("2026-12-23T13:46:34Z", [ // ae07c2a
+  "reel-wed-celebration-clip", "reel-wed-ceremony-highlights", "reel-wed-extra-37s",
+  "reel-wed-full-film", "reel-wed-golden-hour", "reel-wed-grand", "reel-wed-groom-moment",
+  "reel-wed-new-chapter", "reel-wed-save-date",
+]);
+released("2026-12-24T17:23:55Z", ["ig-DfsTdzfTT3w", "ig-DeEDW8wvvM-"]); // 457c66e
+
 function film(
   slug: string, asset: string, title: string, description: string,
   date: string, seconds: number, format: Format = "portrait",
   poster = asset,
 ) {
+  const uploadDate = uploads.get(asset);
+  if (!uploadDate) throw new Error(`Missing web upload timestamp for ${asset}`);
   return {
-    slug, title, description, date, seconds, format,
+    slug, title, description, date, uploadDate, seconds, format,
     path: `/films/${slug}` as const,
     src: `/videos/${asset}.mp4`,
     poster: `/images/${poster}-poster.webp`,
