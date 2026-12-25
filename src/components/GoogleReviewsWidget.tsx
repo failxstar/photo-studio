@@ -17,8 +17,8 @@ export function GoogleReviewsWidget({
         </div>
         <div>
           <div className="flex items-center gap-1.5">
-            <span className="font-semibold text-[var(--ink)]">{rating.toFixed(1)}</span>
-            <div className="flex items-center text-amber-500" aria-label={`${rating} stars`}>
+            <span aria-hidden="true" className="font-semibold text-[var(--ink)]">{rating.toFixed(1)}</span>
+            <div role="img" className="flex items-center text-amber-500" aria-label={`${rating} out of 5 stars`}>
               {Array.from({ length: 5 }).map((_, i) => (
                 <Star key={i} className="h-4 w-4 fill-amber-500" aria-hidden="true" />
               ))}

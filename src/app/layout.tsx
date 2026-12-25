@@ -15,7 +15,7 @@ import { PageTransition } from "@/components/PageTransition";
 
 const displayFont = Playfair_Display({
   subsets: ["latin"],
-  weight: ["400", "500", "600", "700"],
+  weight: "variable",
   style: ["normal", "italic"],
   variable: "--font-display",
   display: "swap",
@@ -23,7 +23,7 @@ const displayFont = Playfair_Display({
 
 const labelFont = Montserrat({
   subsets: ["latin"],
-  weight: ["400", "500", "600"],
+  weight: "variable",
   variable: "--font-label",
   display: "swap",
 });
@@ -31,6 +31,7 @@ const labelFont = Montserrat({
 const sansFont = Lato({
   subsets: ["latin"],
   weight: ["300", "400", "700"],
+  preload: false,
   variable: "--font-sans",
   display: "swap",
 });
@@ -38,6 +39,7 @@ const sansFont = Lato({
 const scriptFont = Great_Vibes({
   subsets: ["latin"],
   weight: ["400"],
+  preload: false,
   variable: "--font-script",
   display: "swap",
 });
@@ -77,13 +79,6 @@ export default function RootLayout({
       suppressHydrationWarning
       className={`${displayFont.variable} ${labelFont.variable} ${sansFont.variable} ${scriptFont.variable}`}
     >
-      <head>
-        <script
-          dangerouslySetInnerHTML={{
-            __html: `try{if(window.location.pathname!=='/'){document.documentElement.classList.add('avis-splash-skip');}}catch(e){}`,
-          }}
-        />
-      </head>
       <body className="min-h-screen flex flex-col bg-[var(--bg-ivory)] text-[var(--ink)]">
         <LogoSplashIntro />
         <a

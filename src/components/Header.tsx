@@ -69,7 +69,7 @@ export function Header({ studio }: { studio: StudioConfig }) {
               <Link
                 key={item.href}
                 href={item.href}
-                prefetch={true}
+                prefetch={false}
                 className={`font-label text-[11px] uppercase tracking-[0.18em] transition-colors no-underline ${
                   active
                     ? overDarkHero
@@ -125,7 +125,7 @@ export function Header({ studio }: { studio: StudioConfig }) {
                 <Link
                   key={item.href}
                   href={item.href}
-                  prefetch={true}
+                  prefetch={false}
                   className={`font-label text-[11px] uppercase tracking-[0.18em] transition-colors no-underline ${
                     active
                       ? overDarkHero
@@ -193,6 +193,7 @@ export function Header({ studio }: { studio: StudioConfig }) {
       {/* Mobile Menu */}
       <div
         id="mobile-nav-drawer"
+        inert={!mobileOpen}
         className={`lg:hidden overflow-y-auto transition-all duration-300 bg-white text-[var(--ink)] border-b border-[var(--border-hairline)] ${
           mobileOpen ? "max-h-[calc(100dvh-4rem)] opacity-100" : "max-h-0 opacity-0 pointer-events-none overflow-hidden"
         }`}
@@ -203,7 +204,7 @@ export function Header({ studio }: { studio: StudioConfig }) {
               <Link
                 key={item.href}
                 href={item.href}
-                prefetch={true}
+                prefetch={false}
                 className="py-3 font-label text-xs uppercase tracking-[0.18em] border-b border-[var(--border-hairline)]/60 no-underline text-[var(--ink)]"
               >
                 {item.label}

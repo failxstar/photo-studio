@@ -83,6 +83,8 @@ const SERVICE_GALLERY_MAP: Record<
   },
 };
 
+export const dynamicParams = false;
+
 export function generateStaticParams() {
   return getServices().map((s) => ({ slug: s.slug }));
 }

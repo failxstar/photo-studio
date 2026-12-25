@@ -285,7 +285,7 @@ export function BookingForm({
       </div>
 
       {/* 2-Step Progress */}
-      <div className="grid grid-cols-2 gap-3" aria-label="Form progress">
+      <div role="group" className="grid grid-cols-2 gap-3" aria-label="Form progress">
         {["1. Name, Phone & Date", "2. Package & Details"].map((label, i) => {
           const num = i + 1;
           const active = num <= step;

@@ -41,8 +41,6 @@ export function WeddingQuotationsSection({
   const [showAllMobile, setShowAllMobile] = useState(false);
   const touchStartX = useRef<number | null>(null);
 
-  const activePackage = packages[selectedIdx] ?? packages[0];
-
   function selectIndex(nextIdx: number) {
     setDirection(nextIdx < selectedIdx ? "prev" : "next");
     setSelectedIdx(nextIdx);
@@ -68,14 +66,13 @@ export function WeddingQuotationsSection({
           </p>
         </div>
 
-        {/* Mobile Compact Price Tabs + Touch Swipe Card (< 768px) */}
-        <div className="md:hidden space-y-5">
+        {/* One set of cards for the mobile tabs, comparison view and desktop grid. */}
+        <div className="max-md:space-y-5">
           {!showAllMobile && (
-            <>
               <div
                 role="tablist"
                 aria-label="Select wedding quotation package"
-                className="grid grid-cols-4 gap-1.5 rounded-2xl border border-[var(--border-hairline)] bg-white p-1.5 shadow-sm"
+                className="grid md:hidden grid-cols-4 gap-1.5 rounded-2xl border border-[var(--border-hairline)] bg-white p-1.5 shadow-sm"
               >
                 {packages.map((pkg, idx) => {
                   const selected = idx === selectedIdx;
@@ -117,54 +114,35 @@ export function WeddingQuotationsSection({
                   );
                 })}
               </div>
-
-              {activePackage && (
-                <div
-                  className="pt-2 touch-pan-y"
-                  onTouchStart={(e) => {
-                    touchStartX.current = e.touches[0]?.clientX ?? null;
-                  }}
-                  onTouchEnd={(e) => {
-                    if (touchStartX.current === null) return;
-                    const endX = e.changedTouches[0]?.clientX ?? touchStartX.current;
-                    const delta = endX - touchStartX.current;
-                    if (delta < -45 && selectedIdx < packages.length - 1) {
-                      selectIndex(selectedIdx + 1);
-                    } else if (delta > 45 && selectedIdx > 0) {
-                      selectIndex(selectedIdx - 1);
-                    }
-                    touchStartX.current = null;
-                  }}
-                >
-                  <div
-                    key={`${activePackage.id}-${direction}`}
-                    className={
-                      direction === "prev" ? "animate-slide-fade-left" : "animate-slide-fade"
-                    }
-                  >
-                    <PricingCard
-                      pkg={activePackage}
-                      whatsappNumber={whatsappNumber}
-                    />
-                  </div>
-                </div>
-              )}
-            </>
           )}
 
-          {showAllMobile && (
-            <div className="grid grid-cols-1 gap-6 pt-2">
-              {packages.map((pkg) => (
-                <PricingCard
-                  key={pkg.id}
-                  pkg={pkg}
-                  whatsappNumber={whatsappNumber}
-                />
-              ))}
-            </div>
-          )}
+          <div
+            className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-4 gap-6 items-stretch pt-2 max-md:touch-pan-y"
+            onTouchStart={(e) => {
+              touchStartX.current = !showAllMobile && e.touches.length === 1 &&
+                window.matchMedia("(width < 48rem)").matches ? e.touches[0].clientX : null;
+            }}
+            onTouchCancel={() => { touchStartX.current = null; }}
+            onTouchEnd={(e) => {
+              if (touchStartX.current === null) return;
+              const delta = (e.changedTouches[0]?.clientX ?? touchStartX.current) - touchStartX.current;
+              touchStartX.current = null;
+              if (delta < -45 && selectedIdx < packages.length - 1) selectIndex(selectedIdx + 1);
+              if (delta > 45 && selectedIdx > 0) selectIndex(selectedIdx - 1);
+            }}
+          >
+            {packages.map((pkg, index) => (
+              <PricingCard
+                key={pkg.id}
+                pkg={pkg}
+                whatsappNumber={whatsappNumber}
+                className={showAllMobile ? "" : index !== selectedIdx ? "max-md:hidden" :
+                  direction === "prev" ? "mobile-slide-left" : "mobile-slide-right"}
+              />
+            ))}
+          </div>
 
-          <div className="flex justify-center">
+          <div className="flex md:hidden justify-center">
             <button
               type="button"
               onClick={() => setShowAllMobile((v) => !v)}
@@ -183,17 +161,6 @@ export function WeddingQuotationsSection({
               )}
             </button>
           </div>
-        </div>
-
-        {/* Desktop & Tablet Full 4-Column Comparison */}
-        <div className="hidden md:grid md:grid-cols-2 xl:grid-cols-4 gap-6 items-stretch pt-2">
-          {packages.map((pkg) => (
-            <PricingCard
-              key={pkg.id}
-              pkg={pkg}
-              whatsappNumber={whatsappNumber}
-            />
-          ))}
         </div>
 
         {/* Customise Package Call / WhatsApp Column */}

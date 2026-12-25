@@ -70,7 +70,7 @@ export function Footer({ studio }: { studio: StudioConfig }) {
         {/* Column 2: Connect + Newsletter */}
         <div className="md:px-8 md:border-x md:border-white/20 space-y-4 text-center">
           <h2 className="font-display text-2xl sm:text-3xl font-normal text-white">Connect</h2>
-          <div className="flex flex-wrap justify-center gap-x-4 gap-y-1.5 text-xs text-white/80">
+          <div className="flex flex-wrap justify-center gap-x-4 text-xs text-white/80 [&>a]:inline-flex [&>a]:min-h-11 [&>a]:min-w-11 [&>a]:items-center [&>a]:justify-center">
             <Link href="/contact" className="hover:text-white">Book / Call</Link>
             <Link href="/films" className="hover:text-white">Films</Link>
             <Link href="/areas/tiruppur" className="hover:text-white">Tiruppur</Link>

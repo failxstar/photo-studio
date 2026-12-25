@@ -319,7 +319,7 @@ export default async function HomePage() {
               <p className="text-white/80 text-sm max-w-xl">
                 Walk in any day for Passport photos, Framing &amp; Gifts at {studio.brand.address.street}, {studio.brand.address.city} {studio.brand.address.postalCode} — or book us across Tamil Nadu.
               </p>
-              <div className="flex flex-wrap gap-2 pt-1">
+              <div id="service-areas" className="flex flex-wrap gap-2 pt-1 scroll-mt-32 [&>a]:min-h-11">
                 <a
                   href={studio.brand.address.directionsUrl}
                   target="_blank"

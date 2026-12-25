@@ -2,9 +2,11 @@
 
 import { useState } from "react";
 import Image from "next/image";
+import dynamic from "next/dynamic";
 import { Expand, Play } from "lucide-react";
 import media from "../../content/cms/portfolio-media.json";
-import { Lightbox } from "./Lightbox";
+
+const Lightbox = dynamic(() => import("./Lightbox").then((module) => module.Lightbox));
 
 const PAGE_SIZE = 8;
 

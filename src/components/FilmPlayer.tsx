@@ -3,6 +3,7 @@
 import { useEffect, useRef, useState } from "react";
 import { Maximize, Pause, Play, Volume2, VolumeX } from "lucide-react";
 import type { Film } from "@/lib/films";
+import { useReelCaptions } from "./useReelCaptions";
 
 // Some Instagram exports contain a sideways picture or a horizontal film
 // inside a vertical frame. Keep the original MP4 and orient only the picture.
@@ -19,6 +20,7 @@ export function FilmPlayer({ film }: { film: Film }) {
 
   const fitted = film.format === "rotated" || film.format === "letterbox";
   const custom = ready && fitted;
+  const captions = useReelCaptions(film.src, custom);
   async function toggle() {
     const player = video.current;
     if (!player) return;
@@ -52,7 +54,10 @@ export function FilmPlayer({ film }: { film: Film }) {
           onEnded={() => setPlaying(false)}
           onTimeUpdate={(e) => setPosition(e.currentTarget.currentTime)}
           onError={() => setFailed(true)}
-        />
+        >
+          {captions.track}
+        </video>
+        {captions.overlay}
         {custom && (
           <button type="button" aria-label={playing ? "Pause film" : "Play film"} onClick={toggle}
             className="absolute inset-0 grid place-items-center cursor-pointer focus-visible:outline-2 -outline-offset-4">
@@ -71,6 +76,7 @@ export function FilmPlayer({ film }: { film: Film }) {
               if (video.current) video.current.currentTime = event.target.valueAsNumber;
             }} />
           <span className="mx-2 text-xs tabular-nums">{Math.floor(position / 60)}:{String(Math.floor(position % 60)).padStart(2, "0")} / {film.duration}</span>
+          {captions.toggle}
           {film.format !== "letterbox" && (
             <button type="button" aria-label={muted ? "Unmute" : "Mute"} className={button}
               onClick={() => { if (video.current) video.current.muted = !muted; setMuted(!muted); }}>

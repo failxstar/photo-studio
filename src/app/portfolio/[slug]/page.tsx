@@ -7,6 +7,8 @@ import { pageMetadata } from "@/lib/metadata";
 import { JsonLd } from "@/components/JsonLd";
 import { GalleryDetailView } from "@/components/GalleryDetailView";
 
+export const dynamicParams = false;
+
 export function generateStaticParams() {
   return getGalleries().map((g) => ({ slug: g.slug }));
 }

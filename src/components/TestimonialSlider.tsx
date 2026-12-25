@@ -111,7 +111,8 @@ export function TestimonialSlider({ reviews }: { reviews: ReviewItem[] }) {
             </div>
           </div>
 
-          <div className="flex items-center gap-1.5 text-amber-600" aria-label={`${current.rating} out of 5 stars`}>
+          <div className="flex items-center gap-1.5 text-amber-600">
+            <span className="sr-only">{current.rating} out of 5 stars</span>
             {Array.from({ length: current.rating }).map((_, idx) => (
               <Star key={idx} className="h-4 w-4 fill-amber-500" aria-hidden="true" />
             ))}

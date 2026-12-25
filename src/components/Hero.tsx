@@ -74,6 +74,7 @@ export function Hero({
     active: 0, prev: -1, forward: true,
   });
   const [paused, setPaused] = useState(false);
+  const [firstLoaded, setFirstLoaded] = useState(false);
   const touchStart = useRef<{ x: number; y: number } | null>(null);
 
   useEffect(() => {
@@ -124,6 +125,10 @@ export function Hero({
         {HERO_SLIDES.map((slide, idx) => {
           const isActive = idx === activeSlide;
           const isPrev = idx === prev;
+          // Warm adjacent photos only after the first one loads.
+          const distance = Math.abs(activeSlide - idx);
+          const adjacent = distance === 1 || distance === HERO_SLIDES.length - 1;
+          if (idx !== 0 && !isActive && !isPrev && !(firstLoaded && adjacent)) return null;
           return (
             <div
               key={slide.src}
@@ -137,10 +142,11 @@ export function Hero({
                 alt={slide.alt}
                 fill
                 priority={idx === 0}
-                fetchPriority={isActive ? "high" : "low"}
+                fetchPriority={idx === 0 || isActive ? "high" : "low"}
+                onLoad={idx === 0 ? () => setFirstLoaded(true) : undefined}
                 sizes="100vw"
-                placeholder="blur"
-                blurDataURL={blurDataUrl}
+                placeholder={idx === 0 ? "empty" : "blur"}
+                blurDataURL={idx === 0 ? undefined : blurDataUrl}
                 className={`object-cover ${slide.posClass}`}
               />
             </div>
@@ -171,15 +177,15 @@ export function Hero({
         </button>
 
         <div className="container-editorial relative z-10 pt-24 pb-24 sm:pt-32 sm:pb-6 md:pt-36 md:pb-8 text-center max-w-4xl mx-auto space-y-3 sm:space-y-3.5">
-          <h1 className="animate-hero-stagger-1 font-display text-balance text-3xl sm:text-5xl lg:text-[64px] font-normal italic text-white leading-[1.12]">
+          <h1 className="font-display text-balance text-3xl sm:text-5xl lg:text-[64px] font-normal italic text-white leading-[1.12]">
             {studio.hero.headline}
           </h1>
 
-          <p className="animate-hero-stagger-2 text-sm sm:text-base text-white/85 max-w-2xl mx-auto font-light leading-relaxed">
+          <p className="text-sm sm:text-base text-white/85 max-w-2xl mx-auto font-light leading-relaxed">
             {studio.hero.subheadline}
           </p>
 
-          <div className="animate-hero-stagger-3 flex flex-col sm:flex-row items-stretch sm:items-center justify-center gap-3 sm:gap-4 pt-2">
+          <div className="flex flex-col sm:flex-row items-stretch sm:items-center justify-center gap-3 sm:gap-4 pt-2">
             <Link
               href="/contact"
               onClick={() => trackEvent("cta_click", { location: "hero_primary" })}
@@ -263,7 +269,7 @@ export function Hero({
                   src="/images/ig-bride-pastel.webp"
                   alt="Pastel and gold reception duo portrait in blue window light by Avis Studio Tiruppur"
                   fill
-                  sizes="(max-width: 768px) 50vw, 33vw"
+                  sizes="(min-width: 1200px) 352px, (min-width: 768px) calc(33vw - 36px), calc(50vw - 23px)"
                   placeholder="blur"
                   blurDataURL={blurDataUrl}
                   className="object-cover object-top transition-transform duration-700 ease-out group-hover:scale-105"
@@ -277,7 +283,7 @@ export function Hero({
                   src="/images/triptych-center.webp"
                   alt="Golden backlit couple silhouette portrait by Avis Studio Tiruppur"
                   fill
-                  sizes="(max-width: 768px) 50vw, 33vw"
+                  sizes="(min-width: 1200px) 352px, (min-width: 768px) calc(33vw - 36px), calc(50vw - 23px)"
                   placeholder="blur"
                   blurDataURL={blurDataUrl}
                   className="object-cover object-center transition-transform duration-700 ease-out group-hover:scale-105"
@@ -291,7 +297,7 @@ export function Hero({
                   src="/images/ig-extra-kerala-bride.webp"
                   alt="Bride in golden kasavu silk saree beside white heritage columns"
                   fill
-                  sizes="(max-width: 768px) 100vw, 33vw"
+                  sizes="(min-width: 1200px) 352px, (min-width: 768px) calc(33vw - 36px), 94vw"
                   placeholder="blur"
                   blurDataURL={blurDataUrl}
                   className="object-cover object-[center_18%] transition-transform duration-700 ease-out group-hover:scale-105"

@@ -23,9 +23,11 @@ export interface PricingPackage {
 export function PricingCard({
   pkg,
   whatsappNumber = "919597973182",
+  className = "",
 }: {
   pkg: PricingPackage;
   whatsappNumber?: string;
+  className?: string;
 }) {
   const isPopular = pkg.popular;
   const isSignature = pkg.id === "royal-180k";
@@ -43,7 +45,7 @@ export function PricingCard({
 
   return (
     <div
-      className={`relative flex flex-col md:grid md:grid-cols-1 md:row-span-4 md:grid-rows-subgrid md:gap-y-0 rounded-2xl p-6 sm:p-7 border transition-colors ${cardClasses}`}
+      className={`relative flex flex-col md:grid md:grid-cols-1 md:row-span-4 md:grid-rows-subgrid md:gap-y-0 rounded-2xl p-6 sm:p-7 border transition-colors ${cardClasses} ${className}`}
     >
       {isPopular && (
         <span className="absolute -top-3.5 left-6 rounded-full bg-[var(--accent-cta)] px-4 py-1 text-xs font-semibold text-white shadow-sm whitespace-nowrap">
@@ -152,6 +154,7 @@ export function PricingCard({
         <div className="pt-5 pb-6">
           <Link
             href={`/packages/${pkg.id}`}
+            aria-label={`See Photos, Reels & Details for ${pkg.name} (${pkg.price})`}
             onClick={() =>
               trackEvent("cta_click", {
                 location: "pricing_card_details",

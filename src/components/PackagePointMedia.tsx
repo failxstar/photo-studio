@@ -1,6 +1,7 @@
 "use client";
 
 import React, { useEffect, useRef, useState } from "react";
+import { createPortal } from "react-dom";
 import Image from "next/image";
 import {
   Camera,
@@ -45,8 +46,15 @@ export function PackagePointMedia({
   const [muted, setMuted] = useState(true);
   const [progress, setProgress] = useState(0);
   const [lightbox, setLightbox] = useState<"video" | "photo" | null>(null);
+  const [modalPlaying, setModalPlaying] = useState(true);
+  const [modalMuted, setModalMuted] = useState(false);
+  const [mounted, setMounted] = useState(false);
   const [userPaused, setUserPaused] = useState(false);
   const [videoReadyFrame, setVideoReadyFrame] = useState(false);
+
+  useEffect(() => {
+    setMounted(true);
+  }, []);
 
   const containerRef = useRef<HTMLDivElement>(null);
   const videoRef = useRef<HTMLVideoElement>(null);
@@ -174,14 +182,82 @@ export function PackagePointMedia({
     videoRef.current?.pause();
     audioRef.current?.pause();
     setPlaying(false);
+    setModalPlaying(true);
+    setModalMuted(false);
     setLightbox(mode);
+  };
+
+  // Start fullscreen modal video & companion audio reliably on desktop + mobile
+  useEffect(() => {
+    if (lightbox !== "video") return;
+    const v = modalVideoRef.current;
+    const a = modalAudioRef.current;
+    if (!v) return;
+
+    v.muted = item.audioSrc ? true : modalMuted;
+    v.play()
+      .then(() => {
+        setModalPlaying(true);
+        if (a && !modalMuted) {
+          a.muted = false;
+          a.currentTime = v.currentTime;
+          a.play().catch(() => {});
+        }
+      })
+      .catch(() => {
+        // Mobile browsers may block unmuted programmatic play; fall back to muted so frame still plays visibly
+        v.muted = true;
+        setModalMuted(true);
+        v.play().then(() => setModalPlaying(true)).catch(() => setModalPlaying(false));
+      });
+  }, [lightbox, item.audioSrc]);
+
+  const toggleModalPlay = () => {
+    const v = modalVideoRef.current;
+    const a = modalAudioRef.current;
+    if (!v) return;
+    if (v.paused) {
+      v.play()
+        .then(() => {
+          setModalPlaying(true);
+          if (a && !modalMuted) {
+            a.currentTime = v.currentTime;
+            a.play().catch(() => {});
+          }
+        })
+        .catch(() => {});
+    } else {
+      v.pause();
+      a?.pause();
+      setModalPlaying(false);
+    }
+  };
+
+  const toggleModalMute = () => {
+    const nextMuted = !modalMuted;
+    setModalMuted(nextMuted);
+    const v = modalVideoRef.current;
+    const a = modalAudioRef.current;
+    if (v && !item.audioSrc) {
+      v.muted = nextMuted;
+    }
+    if (a) {
+      a.muted = nextMuted;
+      if (!nextMuted && v && !v.paused) {
+        a.currentTime = v.currentTime;
+        a.play().catch(() => {});
+      } else if (nextMuted) {
+        a.pause();
+      }
+    }
   };
 
   const renderVideoElement = (
     vRef: React.RefObject<HTMLVideoElement | null>,
     isMuted: boolean,
     onProgress?: (pct: number) => void,
-    withAutoPlay = false
+    withAutoPlay = false,
+    isModal = false
   ) => {
     const classBase =
       item.rotateVideo === -90
@@ -192,6 +268,9 @@ export function PackagePointMedia({
             ? "w-full h-full object-cover scale-[1.32]"
             : "w-full h-full object-cover";
 
+    const useNativeControls =
+      isModal && item.rotateVideo !== -90 && !item.crop16x9 && !item.audioSrc;
+
     return (
       <video
         ref={vRef}
@@ -200,8 +279,26 @@ export function PackagePointMedia({
         loop
         muted={item.audioSrc ? true : isMuted}
         autoPlay={withAutoPlay}
+        controls={useNativeControls}
         playsInline
         preload="metadata"
+        onPlay={() => {
+          if (isModal) {
+            setModalPlaying(true);
+            const v = vRef.current;
+            const a = modalAudioRef.current;
+            if (v && a && !modalMuted) {
+              a.currentTime = v.currentTime;
+              a.play().catch(() => {});
+            }
+          }
+        }}
+        onPause={() => {
+          if (isModal) {
+            setModalPlaying(false);
+            modalAudioRef.current?.pause();
+          }
+        }}
         onLoadedMetadata={(e) => {
           const v = e.currentTarget;
           if (item.startOffset && v.currentTime < item.startOffset && v.duration > item.startOffset + 1) {
@@ -219,6 +316,11 @@ export function PackagePointMedia({
           if (!v) return;
           if (v.currentTime > 0.2 && !videoReadyFrame) {
             setVideoReadyFrame(true);
+          }
+          if (isModal && modalAudioRef.current && !modalMuted && !v.paused) {
+            if (Math.abs(modalAudioRef.current.currentTime - v.currentTime) > 0.35) {
+              modalAudioRef.current.currentTime = v.currentTime;
+            }
           }
           if (v.duration && onProgress) {
             onProgress((v.currentTime / v.duration) * 100);
@@ -460,80 +562,117 @@ export function PackagePointMedia({
         </button>
       </div>
 
-      {/* Theater / Fullscreen Modal */}
-      {lightbox && (
-        <div
-          className="fixed inset-0 z-50 flex items-center justify-center bg-black/92 p-4 backdrop-blur-sm animate-page-enter"
-          onClick={() => setLightbox(null)}
-          role="dialog"
-          aria-modal="true"
-          aria-label={lightbox === "video" ? item.videoLabel : item.photoAlt}
-        >
-          <button
-            type="button"
-            onClick={() => setLightbox(null)}
-            aria-label="Close fullscreen view"
-            className="absolute top-4 right-4 z-10 inline-flex h-11 w-11 items-center justify-center rounded-full bg-white/15 text-white hover:bg-white/30 cursor-pointer"
-          >
-            <X className="h-5 w-5" aria-hidden="true" />
-          </button>
-
+      {/* Theater / Fullscreen Modal — rendered into document.body to escape ancestor transform/will-change stacking contexts */}
+      {mounted &&
+        lightbox &&
+        createPortal(
           <div
-            className="w-full max-w-4xl flex flex-col items-center gap-3"
-            onClick={(e) => e.stopPropagation()}
+            data-fullscreen-modal="package-point"
+            className="fixed inset-0 z-[120] flex flex-col items-center justify-center bg-black/95 p-3 sm:p-6 backdrop-blur-sm overscroll-contain"
+            onClick={() => setLightbox(null)}
+            role="dialog"
+            aria-modal="true"
+            aria-label={lightbox === "video" ? item.videoLabel : item.photoAlt}
           >
-            <div className="flex items-center gap-2 rounded-full bg-white/10 p-1 text-xs">
-              <button
-                type="button"
-                onClick={() => setLightbox("video")}
-                className={`rounded-full px-4 py-1.5 font-semibold cursor-pointer transition-colors ${
-                  lightbox === "video" ? "bg-[#f6c453] text-black" : "text-white hover:bg-white/10"
-                }`}
-              >
-                Watch Reel
-              </button>
-              <button
-                type="button"
-                onClick={() => setLightbox("photo")}
-                className={`rounded-full px-4 py-1.5 font-semibold cursor-pointer transition-colors ${
-                  lightbox === "photo" ? "bg-[#f6c453] text-black" : "text-white hover:bg-white/10"
-                }`}
-              >
-                Inspect Photo
-              </button>
+            <button
+              type="button"
+              onClick={() => setLightbox(null)}
+              aria-label="Close fullscreen view"
+              className="fixed top-3 right-3 sm:top-5 sm:right-5 z-[130] inline-flex h-11 w-11 items-center justify-center rounded-full bg-white/15 text-white hover:bg-white/30 cursor-pointer"
+            >
+              <X className="h-5 w-5" aria-hidden="true" />
+            </button>
+
+            <div
+              className="w-full max-w-4xl flex flex-col items-center gap-3"
+              onClick={(e) => e.stopPropagation()}
+            >
+              <div className="flex items-center gap-2 rounded-full bg-white/10 p-1 text-xs">
+                <button
+                  type="button"
+                  onClick={() => setLightbox("video")}
+                  className={`rounded-full px-4 py-1.5 font-semibold cursor-pointer transition-colors ${
+                    lightbox === "video" ? "bg-[#f6c453] text-black" : "text-white hover:bg-white/10"
+                  }`}
+                >
+                  Watch Reel
+                </button>
+                <button
+                  type="button"
+                  onClick={() => setLightbox("photo")}
+                  className={`rounded-full px-4 py-1.5 font-semibold cursor-pointer transition-colors ${
+                    lightbox === "photo" ? "bg-[#f6c453] text-black" : "text-white hover:bg-white/10"
+                  }`}
+                >
+                  Inspect Photo
+                </button>
+              </div>
+
+              {lightbox === "video" ? (
+                <div
+                  className={`relative overflow-hidden rounded-2xl bg-black border border-white/15 shadow-2xl ${
+                    isWidescreen
+                      ? "w-[min(92vw,840px)] aspect-video max-h-[70dvh]"
+                      : "h-[min(70dvh,640px)] max-w-[90vw] aspect-[9/16]"
+                  }`}
+                >
+                  {renderVideoElement(modalVideoRef, modalMuted, undefined, true, true)}
+                  {item.audioSrc && (
+                    <audio
+                      ref={modalAudioRef}
+                      src={item.audioSrc}
+                      muted={modalMuted}
+                      loop
+                    />
+                  )}
+                  {(item.rotateVideo === -90 || item.crop16x9 || item.audioSrc) && (
+                    <div className="absolute bottom-3 left-3 z-10 flex items-center gap-2">
+                      <button
+                        type="button"
+                        onClick={toggleModalPlay}
+                        aria-label={modalPlaying ? "Pause video" : "Play video"}
+                        className="inline-flex h-10 w-10 items-center justify-center rounded-full bg-black/70 text-white hover:bg-black border border-white/20 cursor-pointer"
+                      >
+                        {modalPlaying ? (
+                          <Pause className="h-4 w-4" aria-hidden="true" />
+                        ) : (
+                          <Play className="h-4 w-4 fill-current" aria-hidden="true" />
+                        )}
+                      </button>
+                      <button
+                        type="button"
+                        onClick={toggleModalMute}
+                        aria-label={modalMuted ? "Unmute sound" : "Mute sound"}
+                        className="inline-flex h-10 w-10 items-center justify-center rounded-full bg-black/70 text-white hover:bg-black border border-white/20 cursor-pointer"
+                      >
+                        {modalMuted ? (
+                          <VolumeX className="h-4 w-4" aria-hidden="true" />
+                        ) : (
+                          <Volume2 className="h-4 w-4 text-[#f6c453]" aria-hidden="true" />
+                        )}
+                      </button>
+                    </div>
+                  )}
+                </div>
+              ) : (
+                <div className="relative w-[min(92vw,720px)] h-[min(72dvh,640px)] rounded-2xl overflow-hidden bg-black border border-white/15">
+                  <Image
+                    src={item.photoSrc}
+                    alt={item.photoAlt}
+                    fill
+                    sizes="90vw"
+                    className="object-contain"
+                  />
+                </div>
+              )}
+
+              <p className="text-xs sm:text-sm text-white/85 text-center max-w-xl px-2">
+                {item.heading} — <span className="text-[#f6c453]">{item.point}</span>
+              </p>
             </div>
-
-            {lightbox === "video" ? (
-              <div
-                className={`relative overflow-hidden rounded-2xl bg-black border border-white/15 ${
-                  isWidescreen
-                    ? "w-full max-w-3xl aspect-video"
-                    : "w-full max-w-[400px] aspect-[9/16] max-h-[78vh]"
-                }`}
-              >
-                {renderVideoElement(modalVideoRef, false, undefined, true)}
-                {item.audioSrc && (
-                  <audio ref={modalAudioRef} src={item.audioSrc} autoPlay loop />
-                )}
-              </div>
-            ) : (
-              <div className="relative w-full max-w-2xl h-[75vh] rounded-2xl overflow-hidden bg-black">
-                <Image
-                  src={item.photoSrc}
-                  alt={item.photoAlt}
-                  fill
-                  sizes="90vw"
-                  className="object-contain"
-                />
-              </div>
-            )}
-
-            <p className="text-sm text-white/85 text-center max-w-xl">
-              {item.heading} — <span className="text-[#f6c453]">{item.point}</span>
-            </p>
-          </div>
-        </div>
-      )}
+          </div>,
+          document.body
+        )}
     </div>
   );
 }

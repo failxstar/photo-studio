@@ -1,4 +1,5 @@
 import assert from "node:assert/strict";
+import { createHash } from "node:crypto";
 import { get } from "node:http";
 import { createRequire } from "node:module";
 import { readFileSync } from "node:fs";
@@ -34,6 +35,24 @@ async function request(path, host = "avisstudio.in") {
   });
 }
 
+function checkHeaders(response, path) {
+  const headers = response.headers;
+  assert.equal(headers["cross-origin-opener-policy"], "same-origin", path);
+  assert.match(headers["strict-transport-security"], /^max-age=63072000; includeSubDomains; preload$/i);
+  const csp = headers["content-security-policy"];
+  assert.match(csp, /object-src 'none'/);
+  assert.match(csp, /base-uri 'none'/);
+  const scripts = csp.split(";").find((d) => d.trim().startsWith("script-src "));
+  assert.match(scripts, /'strict-dynamic'/);
+  assert.doesNotMatch(scripts, /'unsafe-inline'|'unsafe-eval'/);
+  for (const script of parse(response.html).querySelectorAll("script")) {
+    if (script.getAttribute("type") === "application/ld+json") continue;
+    const hash = script.hasAttribute("src") ? script.getAttribute("integrity")
+      : "sha256-" + createHash("sha256").update(script.rawText.replace(/\r\n?/g, "\n")).digest("base64");
+    assert.ok(hash && scripts.includes(`'${hash}'`), `${path}: missing script hash ${hash}`);
+  }
+}
+
 const robots = await request("/robots.txt");
 assert.equal(robots.status, 200);
 assert.ok(robots.html.includes(`Sitemap: ${site}/sitemap.xml`));
@@ -48,6 +67,19 @@ assert.ok(images.size > 0);
 const routes = new Set(urls.map((url) => new URL(url).pathname));
 assert.equal(routes.size, urls.length);
 assert.ok(routes.has("/") && !routes.has("/thank-you"));
+const llms = await request("/llms.txt");
+assert.equal(llms.status, 200);
+assert.match(llms.html, /^# Avis Studio\r?\n/);
+const pages = new Map([...llms.html.matchAll(/^- \[([^\]]+)\]\((https:\/\/avisstudio\.in\/[^)]*)\)/gm)]
+  .map(([, label, href]) => [label, new URL(href)]));
+for (const label of ["Home", "Services", "Packages", "Portfolio", "Service Areas", "Contact"]) {
+  assert.ok(pages.has(label), `Missing llms.txt link: ${label}`);
+}
+for (const { pathname } of pages.values()) assert.ok(routes.has(pathname), pathname);
+const captions = await request("/captions/reel-wed-grand.en.vtt");
+assert.equal(captions.status, 200);
+assert.match(captions.headers["content-type"], /^text\/vtt/);
+assert.match(captions.html, /^WEBVTT\s+00:00:00\.000 --> /);
 const expectedWords = new Set();
 if (!live) {
   const queries = new Map();
@@ -92,6 +124,7 @@ for (const url of urls) {
   assert.equal(url, site + path);
   const response = await request(path);
   assert.equal(response.status, 200, path);
+  checkHeaders(response, path);
   assert.doesNotMatch(response.headers["x-robots-tag"] || "", /noindex|none/i, path);
   const dom = parse(response.html);
   if (!live) for (const word of pageWords(response.html)) expectedWords.add(word);
@@ -170,7 +203,30 @@ for (const url of urls) {
       assert.ok(readFileSync(`public${video.getAttribute("src")}`).includes("vide"));
     }
   }
+  if (path === "/" || path === "/films/muhurtham") {
+    const track = one('video[src="/videos/reel-wed-grand.mp4"] track[kind="captions"]');
+    assert.equal(track.getAttribute("src"), "/captions/reel-wed-grand.en.vtt");
+    assert.equal(track.getAttribute("srclang"), "en");
+  }
+  if (path === "/" || path === "/pricing") {
+    const details = dom.querySelectorAll("a").filter((a) => a.text.trim() === "See Photos, Reels & Details");
+    assert.equal(details.length, 4);
+    assert.equal(new Set(details.map((a) => a.getAttribute("aria-label"))).size, 4);
+    for (const link of details) assert.ok(link.getAttribute("aria-label").startsWith(link.text.trim()));
+  }
   if (path === "/") {
+    assert.equal(pages.get("Service Areas").hash, "#service-areas");
+    one("#service-areas");
+    one('div[role="img"][aria-label="4.9 out of 5 stars"]');
+    assert.equal(dom.querySelectorAll("div[aria-label]:not([role])").length, 0);
+    const posts = dom.querySelectorAll('a[aria-label^="View Instagram post:"] img');
+    assert.equal(posts.length, 12);
+    for (const image of posts) assert.equal(image.getAttribute("alt"), "");
+    const first = one('[data-hero-slide="initial"] img');
+    assert.equal(first.getAttribute("fetchpriority"), "high");
+    assert.notEqual(first.getAttribute("loading"), "lazy");
+    assert.match(first.getAttribute("src"), /ig-extra-kerala-couple/);
+    assert.equal(dom.querySelectorAll('link[rel="stylesheet"]').length, 0);
     assert.ok(dom.querySelectorAll('head meta[name="google-site-verification"]').some(
       (tag) => tag.getAttribute("content") === "mAzqf_IfYpC9kk08ck83PaxRxlMO62mXPbdHkNM0p7s"
     ), "Missing Google Search Console ownership tag");
@@ -252,7 +308,9 @@ for (const path of ["/portfolio?category=Wedding%20Events", "/contact?package=Es
 }
 const confirmation = await request("/thank-you");
 assert.match(confirmation.html, /name="robots" content="noindex/);
-assert.equal((await request("/services/does-not-exist")).status, 404);
+const missing = await request("/services/does-not-exist");
+assert.equal(missing.status, 404);
+checkHeaders(missing, "404");
 const legacy = await request("/weddings/arjun-keerthana-tiruppur-wedding");
 assert.equal(legacy.status, 308);
 assert.equal(new URL(legacy.headers.location, site).href, `${site}/portfolio/arjun-keerthana-tiruppur-wedding`);

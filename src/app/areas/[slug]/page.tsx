@@ -12,6 +12,8 @@ import { buildAreaServiceSchema, buildBreadcrumbSchema } from "@/lib/schema";
 import { pageMetadata } from "@/lib/metadata";
 import { JsonLd } from "@/components/JsonLd";
 
+export const dynamicParams = false;
+
 export function generateStaticParams() {
   return getLocations().map((l) => ({ slug: l.slug }));
 }

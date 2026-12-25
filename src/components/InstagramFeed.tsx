@@ -142,7 +142,7 @@ export function InstagramFeed({
             >
               <Image
                 src={post.image}
-                alt={post.caption}
+                alt=""
                 fill
                 loading="lazy"
                 sizes="(max-width: 640px) 50vw, (max-width: 1024px) 33vw, 25vw"
@@ -150,7 +150,7 @@ export function InstagramFeed({
                 blurDataURL={blurDataUrl}
                 className={`object-cover ${post.pos} transition-transform duration-500 group-hover:scale-105`}
               />
-              <div className="absolute inset-0 bg-gradient-to-t from-black/75 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-end p-3">
+              <div className="absolute inset-0 bg-gradient-to-t from-black/75 via-transparent to-transparent opacity-0 group-hover:opacity-100 group-focus-visible:opacity-100 transition-opacity duration-300 flex items-end p-3">
                 <span className="text-[11px] font-medium text-white line-clamp-2">
                   {post.caption}
                 </span>

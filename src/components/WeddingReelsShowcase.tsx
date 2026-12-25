@@ -1,8 +1,10 @@
 "use client";
 
 import React, { useCallback, useEffect, useRef, useState } from "react";
+import { createPortal } from "react-dom";
 import Image from "next/image";
 import Link from "next/link";
+import { useReelCaptions } from "./useReelCaptions";
 import {
   ChevronLeft,
   ChevronRight,
@@ -138,13 +140,23 @@ export function WeddingReelsShowcase({
   const [muted, setMuted] = useState(true);
   const [progress, setProgress] = useState(0);
   const [modalOpen, setModalOpen] = useState(false);
+  const [modalPlaying, setModalPlaying] = useState(true);
+  const [modalMuted, setModalMuted] = useState(false);
+  const [mounted, setMounted] = useState(false);
 
   const mainVideoRef = useRef<HTMLVideoElement>(null);
   const mainAudioRef = useRef<HTMLAudioElement>(null);
   const modalVideoRef = useRef<HTMLVideoElement>(null);
+  const modalAudioRef = useRef<HTMLAudioElement>(null);
   const touchStartX = useRef<number | null>(null);
 
+  useEffect(() => {
+    setMounted(true);
+  }, []);
+
   const activeReel = filteredReels[activeIndex] || filteredReels[0];
+  const captions = useReelCaptions(activeReel.videoSrc, !modalOpen);
+  const theaterCaptions = useReelCaptions(activeReel.videoSrc, modalOpen);
 
   // Reset activeIndex cleanly when switching category tabs
   const selectCategory = (nextCat: string) => {
@@ -197,6 +209,70 @@ export function WeddingReelsShowcase({
       aud.pause();
     }
   }, [playing, muted, activeReel.id]);
+
+  // Start fullscreen theater video + companion audio reliably on desktop & mobile
+  useEffect(() => {
+    if (!modalOpen) return;
+    const vid = modalVideoRef.current;
+    const aud = modalAudioRef.current;
+    if (!vid) return;
+
+    vid.muted = activeReel.audioSrc ? true : modalMuted;
+    vid.play()
+      .then(() => {
+        setModalPlaying(true);
+        if (aud && !modalMuted) {
+          aud.muted = false;
+          aud.currentTime = vid.currentTime;
+          aud.play().catch(() => {});
+        }
+      })
+      .catch(() => {
+        vid.muted = true;
+        setModalMuted(true);
+        vid.play().then(() => setModalPlaying(true)).catch(() => setModalPlaying(false));
+      });
+  }, [modalOpen, activeReel.id, activeReel.audioSrc]);
+
+  const toggleModalPlay = () => {
+    const vid = modalVideoRef.current;
+    const aud = modalAudioRef.current;
+    if (!vid) return;
+    if (vid.paused) {
+      vid.play()
+        .then(() => {
+          setModalPlaying(true);
+          if (aud && !modalMuted) {
+            aud.currentTime = vid.currentTime;
+            aud.play().catch(() => {});
+          }
+        })
+        .catch(() => {});
+    } else {
+      vid.pause();
+      aud?.pause();
+      setModalPlaying(false);
+    }
+  };
+
+  const toggleModalMute = () => {
+    const nextMuted = !modalMuted;
+    setModalMuted(nextMuted);
+    const vid = modalVideoRef.current;
+    const aud = modalAudioRef.current;
+    if (vid && !activeReel.audioSrc) {
+      vid.muted = nextMuted;
+    }
+    if (aud) {
+      aud.muted = nextMuted;
+      if (!nextMuted && vid && !vid.paused) {
+        aud.currentTime = vid.currentTime;
+        aud.play().catch(() => {});
+      } else if (nextMuted) {
+        aud.pause();
+      }
+    }
+  };
 
   // Modal keyboard controls
   useEffect(() => {
@@ -352,6 +428,7 @@ export function WeddingReelsShowcase({
             >
               <video
                 ref={mainVideoRef}
+                aria-label={activeReel.title}
                 src={activeReel.videoSrc}
                 poster={activeReel.posterSrc}
                 muted={activeReel.audioSrc ? true : muted}
@@ -386,7 +463,10 @@ export function WeddingReelsShowcase({
                     ? "absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 -rotate-90 w-[56.25%] aspect-[9/16] object-cover max-w-none"
                     : "w-full h-full object-contain bg-black"
                 }
-              />
+              >
+                {captions.track}
+              </video>
+              {captions.overlay}
               {activeReel.audioSrc && (
                 <audio ref={mainAudioRef} src={activeReel.audioSrc} loop preload="none" muted={muted} />
               )}
@@ -444,6 +524,7 @@ export function WeddingReelsShowcase({
                         <Volume2 className="h-4 w-4 text-[#f6c453]" aria-hidden="true" />
                       )}
                     </button>
+                    {captions.toggle}
                     <span className="text-xs text-white/85 hidden sm:inline">
                       {muted ? "Tap to unmute audio" : "Playing with live audio"}
                     </span>
@@ -453,7 +534,10 @@ export function WeddingReelsShowcase({
                     type="button"
                     onClick={() => {
                       mainVideoRef.current?.pause();
+                      mainAudioRef.current?.pause();
                       setPlaying(false);
+                      setModalPlaying(true);
+                      setModalMuted(false);
                       setModalOpen(true);
                     }}
                     className="inline-flex items-center gap-1.5 rounded-full bg-white/15 px-3 py-1.5 text-xs font-medium text-white hover:bg-white/25 transition-colors cursor-pointer"
@@ -514,7 +598,7 @@ export function WeddingReelsShowcase({
                   <div className="relative h-16 w-24 shrink-0 overflow-hidden rounded-lg bg-black">
                     <Image
                       src={reel.posterSrc}
-                      alt={reel.title}
+                      alt=""
                       fill
                       sizes="112px"
                       className="object-cover transition-transform duration-500 group-hover:scale-105"
@@ -550,83 +634,178 @@ export function WeddingReelsShowcase({
         </div>
       </div>
 
-      {/* Fullscreen Theater Modal */}
-      {modalOpen && (
-        <div
-          className="fixed inset-0 z-50 flex items-center justify-center bg-black/95 p-4 backdrop-blur-sm animate-page-enter"
-          onClick={() => setModalOpen(false)}
-          role="dialog"
-          aria-modal="true"
-          aria-label={activeReel.title}
-        >
-          <button
-            type="button"
-            onClick={() => setModalOpen(false)}
-            aria-label="Close theater viewer"
-            className="absolute top-4 right-4 z-10 inline-flex h-11 w-11 items-center justify-center rounded-full bg-white/15 text-white hover:bg-white/30 cursor-pointer"
-          >
-            <X className="h-5 w-5" aria-hidden="true" />
-          </button>
-
-          <button
-            type="button"
-            onClick={(e) => {
-              e.stopPropagation();
-              goPrev();
-            }}
-            aria-label="Previous reel"
-            className="hidden sm:inline-flex absolute left-4 top-1/2 -translate-y-1/2 h-11 w-11 items-center justify-center rounded-full bg-white/15 text-white hover:bg-white/30 cursor-pointer"
-          >
-            <ChevronLeft className="h-5 w-5" aria-hidden="true" />
-          </button>
-
-          <button
-            type="button"
-            onClick={(e) => {
-              e.stopPropagation();
-              goNext();
-            }}
-            aria-label="Next reel"
-            className="hidden sm:inline-flex absolute right-4 top-1/2 -translate-y-1/2 h-11 w-11 items-center justify-center rounded-full bg-white/15 text-white hover:bg-white/30 cursor-pointer"
-          >
-            <ChevronRight className="h-5 w-5" aria-hidden="true" />
-          </button>
-
+      {/* Fullscreen Theater Modal — portaled to document.body to escape ancestor transform/will-change stacking contexts */}
+      {mounted &&
+        modalOpen &&
+        createPortal(
           <div
-            className="w-full max-w-4xl flex flex-col items-center gap-3"
-            onClick={(e) => e.stopPropagation()}
+            data-fullscreen-modal="wedding-reels"
+            className="fixed inset-0 z-[120] flex flex-col items-center justify-center bg-black/95 p-3 sm:p-6 backdrop-blur-sm overscroll-contain"
+            onClick={() => setModalOpen(false)}
+            role="dialog"
+            aria-modal="true"
+            aria-label={activeReel.title}
           >
-            <div className="relative w-full max-w-3xl aspect-video overflow-hidden rounded-2xl bg-black border border-white/15">
-              <video
-                ref={modalVideoRef}
-                key={`modal-${activeReel.id}`}
-                src={activeReel.videoSrc}
-                poster={activeReel.posterSrc}
-                autoPlay
-                controls={!isRotated}
-                playsInline
-                onEnded={goNext}
-                className={
-                  isRotated
-                    ? "absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 -rotate-90 w-[56.25%] aspect-[9/16] object-cover max-w-none"
-                    : "w-full h-full object-contain bg-black"
-                }
-              />
+            <button
+              type="button"
+              onClick={() => setModalOpen(false)}
+              aria-label="Close theater viewer"
+              className="fixed top-3 right-3 sm:top-5 sm:right-5 z-[130] inline-flex h-11 w-11 items-center justify-center rounded-full bg-white/15 text-white hover:bg-white/30 cursor-pointer"
+            >
+              <X className="h-5 w-5" aria-hidden="true" />
+            </button>
+
+            <button
+              type="button"
+              onClick={(e) => {
+                e.stopPropagation();
+                goPrev();
+              }}
+              aria-label="Previous reel"
+              className="hidden sm:inline-flex fixed left-4 top-1/2 -translate-y-1/2 z-[130] h-11 w-11 items-center justify-center rounded-full bg-white/15 text-white hover:bg-white/30 cursor-pointer"
+            >
+              <ChevronLeft className="h-5 w-5" aria-hidden="true" />
+            </button>
+
+            <button
+              type="button"
+              onClick={(e) => {
+                e.stopPropagation();
+                goNext();
+              }}
+              aria-label="Next reel"
+              className="hidden sm:inline-flex fixed right-4 top-1/2 -translate-y-1/2 z-[130] h-11 w-11 items-center justify-center rounded-full bg-white/15 text-white hover:bg-white/30 cursor-pointer"
+            >
+              <ChevronRight className="h-5 w-5" aria-hidden="true" />
+            </button>
+
+            <div
+              className="w-full max-w-4xl flex flex-col items-center gap-3"
+              onClick={(e) => e.stopPropagation()}
+            >
+              <div className="relative w-[min(92vw,840px)] aspect-video max-h-[70dvh] overflow-hidden rounded-2xl bg-black border border-white/15 shadow-2xl">
+                <video
+                  ref={modalVideoRef}
+                  aria-label={activeReel.title}
+                  key={`modal-${activeReel.id}`}
+                  src={activeReel.videoSrc}
+                  poster={activeReel.posterSrc}
+                  autoPlay
+                  muted={activeReel.audioSrc ? true : modalMuted}
+                  controls={!isRotated && !activeReel.audioSrc}
+                  playsInline
+                  onLoadedMetadata={(e) => {
+                    const v = e.currentTarget;
+                    if (
+                      activeReel.startOffset &&
+                      v.currentTime < activeReel.startOffset &&
+                      v.duration > activeReel.startOffset + 1
+                    ) {
+                      v.currentTime = activeReel.startOffset;
+                    }
+                  }}
+                  onPlay={() => {
+                    setModalPlaying(true);
+                    const vid = modalVideoRef.current;
+                    const aud = modalAudioRef.current;
+                    if (vid && aud && !modalMuted) {
+                      aud.currentTime = vid.currentTime;
+                      aud.play().catch(() => {});
+                    }
+                  }}
+                  onPause={() => {
+                    setModalPlaying(false);
+                    modalAudioRef.current?.pause();
+                  }}
+                  onTimeUpdate={() => {
+                    const vid = modalVideoRef.current;
+                    const aud = modalAudioRef.current;
+                    if (vid && aud && !modalMuted && !vid.paused) {
+                      if (Math.abs(aud.currentTime - vid.currentTime) > 0.35) {
+                        aud.currentTime = vid.currentTime;
+                      }
+                    }
+                  }}
+                  onEnded={goNext}
+                  className={
+                    isRotated
+                      ? "absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 -rotate-90 w-[56.25%] aspect-[9/16] object-cover max-w-none"
+                      : "w-full h-full object-contain bg-black"
+                  }
+                >
+                  {theaterCaptions.track}
+                </video>
+                {theaterCaptions.overlay}
+                {activeReel.audioSrc && (
+                  <audio
+                    ref={modalAudioRef}
+                    key={`modal-audio-${activeReel.id}`}
+                    src={activeReel.audioSrc}
+                    muted={modalMuted}
+                    loop
+                  />
+                )}
+                {(isRotated || activeReel.audioSrc) && (
+                  <div className="absolute bottom-3 left-3 z-10 flex items-center gap-2">
+                    <button
+                      type="button"
+                      onClick={toggleModalPlay}
+                      aria-label={modalPlaying ? "Pause theater video" : "Play theater video"}
+                      className="inline-flex h-10 w-10 items-center justify-center rounded-full bg-black/70 text-white hover:bg-black border border-white/20 cursor-pointer"
+                    >
+                      {modalPlaying ? (
+                        <Pause className="h-4 w-4" aria-hidden="true" />
+                      ) : (
+                        <Play className="h-4 w-4 fill-current" aria-hidden="true" />
+                      )}
+                    </button>
+                    <button
+                      type="button"
+                      onClick={toggleModalMute}
+                      aria-label={modalMuted ? "Unmute theater audio" : "Mute theater audio"}
+                      className="inline-flex h-10 w-10 items-center justify-center rounded-full bg-black/70 text-white hover:bg-black border border-white/20 cursor-pointer"
+                    >
+                      {modalMuted ? (
+                        <VolumeX className="h-4 w-4" aria-hidden="true" />
+                      ) : (
+                        <Volume2 className="h-4 w-4 text-[#f6c453]" aria-hidden="true" />
+                      )}
+                    </button>
+                  </div>
+                )}
+              </div>
+              <div className="flex flex-wrap items-center justify-center gap-3 sm:gap-4 text-center px-2">
+                <button
+                  type="button"
+                  onClick={goPrev}
+                  aria-label="Previous reel"
+                  className="sm:hidden inline-flex h-8 w-8 items-center justify-center rounded-full bg-white/15 text-white hover:bg-white/30 cursor-pointer"
+                >
+                  <ChevronLeft className="h-4 w-4" aria-hidden="true" />
+                </button>
+                {theaterCaptions.toggle}
+                <p className="text-xs sm:text-sm text-white font-medium">{activeReel.title}</p>
+                <a
+                  href={activeReel.instagramUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="text-xs text-[#f6c453] hover:underline"
+                >
+                  View on Instagram ↗
+                </a>
+                <button
+                  type="button"
+                  onClick={goNext}
+                  aria-label="Next reel"
+                  className="sm:hidden inline-flex h-8 w-8 items-center justify-center rounded-full bg-white/15 text-white hover:bg-white/30 cursor-pointer"
+                >
+                  <ChevronRight className="h-4 w-4" aria-hidden="true" />
+                </button>
+              </div>
             </div>
-            <div className="flex flex-wrap items-center justify-center gap-4 text-center">
-              <p className="text-sm text-white font-medium">{activeReel.title}</p>
-              <a
-                href={activeReel.instagramUrl}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="text-xs text-[#f6c453] hover:underline"
-              >
-                View on Instagram ↗
-              </a>
-            </div>
-          </div>
-        </div>
-      )}
+          </div>,
+          document.body
+        )}
     </section>
   );
 }

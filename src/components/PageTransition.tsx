@@ -67,9 +67,9 @@ export function PageTransition({ children }: { children: React.ReactNode }) {
           className="fixed top-0 left-0 right-0 z-[100] h-[2px] bg-[var(--accent-cta)] animate-pulse"
         />
       )}
-      <div key={pathname} className="animate-page-enter">
-        {children}
-      </div>
+      {pathname === "/" ? children : (
+        <div key={pathname} className="animate-page-enter">{children}</div>
+      )}
     </>
   );
 }

@@ -58,7 +58,7 @@ export function ReviewsDirectory({ reviews }: { reviews: ReviewItem[] }) {
               )}
 
               <div className="flex items-center justify-between text-xs text-[var(--ink-muted)]">
-                <div className="flex items-center gap-0.5 text-amber-500" aria-label={`${rev.rating} stars`}>
+                <div role="img" className="flex items-center gap-0.5 text-amber-500" aria-label={`${rev.rating} out of 5 stars`}>
                   {Array.from({ length: rev.rating }).map((_, i) => (
                     <Star key={i} className="h-4 w-4 fill-amber-500" aria-hidden="true" />
                   ))}

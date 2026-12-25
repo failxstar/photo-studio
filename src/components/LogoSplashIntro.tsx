@@ -3,56 +3,35 @@
 import React, { useEffect, useState } from "react";
 import { usePathname } from "next/navigation";
 
-let splashShownForPageLoad = false;
-
 export function LogoSplashIntro() {
   const pathname = usePathname();
-  const [phase, setPhase] = useState<"visible" | "fading" | "done">("visible");
+  const [done, setDone] = useState(pathname !== "/");
 
   useEffect(() => {
-    // Show splash on initial visit or browser reload of Home ("/"), skip on subpages or SPA back-navigation
-    if (pathname !== "/" || splashShownForPageLoad) {
-      setPhase("done");
+    if (pathname !== "/" || window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+      setDone(true);
       return;
     }
-
-    const reduceMotion =
-      typeof window !== "undefined" &&
-      window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-
-    const fadeDelay = reduceMotion ? 450 : 1650;
-    const hideDelay = reduceMotion ? 650 : 2150;
-
-    const t1 = window.setTimeout(() => setPhase("fading"), fadeDelay);
-    const t2 = window.setTimeout(() => {
-      splashShownForPageLoad = true;
-      setPhase("done");
-    }, hideDelay);
-
+    // CSS starts the intro at paint. Clean up if it finished before hydration.
+    const dismiss = () => setDone(true);
+    const cleanup = window.setTimeout(dismiss, 1450);
+    window.addEventListener("pointerdown", dismiss, { once: true });
     return () => {
-      window.clearTimeout(t1);
-      window.clearTimeout(t2);
+      window.clearTimeout(cleanup);
+      window.removeEventListener("pointerdown", dismiss);
     };
   }, [pathname]);
 
-  function dismissNow() {
-    splashShownForPageLoad = true;
-    setPhase("fading");
-    window.setTimeout(() => setPhase("done"), 350);
-  }
-
-  if (phase === "done") return null;
+  if (done || pathname !== "/") return null;
 
   return (
     <div
       id="avis-logo-splash"
       data-nosnippet=""
-      role="dialog"
-      aria-label="AVIS Photography Welcome"
-      onClick={dismissNow}
-      className={`fixed inset-0 z-[95] flex flex-col items-center justify-center bg-[#0f1012] text-white transition-opacity duration-500 ease-out cursor-pointer select-none ${
-        phase === "fading" ? "opacity-0 pointer-events-none" : "opacity-100"
-      }`}
+      onAnimationEnd={(event) => {
+        if (event.currentTarget === event.target) setDone(true);
+      }}
+      className="pointer-events-none fixed inset-0 z-[95] flex flex-col items-center justify-center bg-[#0f1012]/60 text-white select-none"
     >
       <div className="relative flex flex-col items-center px-6 text-center animate-avis-logo-reveal">
         <div className="relative h-56 w-56 sm:h-72 sm:w-72 overflow-hidden rounded-3xl [mask-image:radial-gradient(ellipse_at_center,black_62%,transparent_100%)]">
@@ -60,9 +39,8 @@ export function LogoSplashIntro() {
           <img
             src="/images/avis-logo.webp"
             alt="AVIS Photography Logo"
-            width={360}
-            height={360}
-            fetchPriority="high"
+            width={288}
+            height={288}
             className="h-full w-full object-contain"
           />
         </div>
@@ -78,11 +56,8 @@ export function LogoSplashIntro() {
 
       <button
         type="button"
-        onClick={(e) => {
-          e.stopPropagation();
-          dismissNow();
-        }}
-        className="mt-8 rounded-full border border-white/20 px-4 py-1.5 font-label text-[10px] uppercase tracking-[0.2em] text-white/65 hover:text-white hover:border-white/50 transition-colors cursor-pointer"
+        onClick={() => setDone(true)}
+        className="pointer-events-auto mt-8 rounded-full border border-white/20 px-4 py-1.5 font-label text-[10px] uppercase tracking-[0.2em] text-white/90 hover:text-white hover:border-white/50 transition-colors cursor-pointer"
       >
         Skip
       </button>

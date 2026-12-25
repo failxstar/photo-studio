@@ -215,6 +215,7 @@ can: c → ca → can
 candid: c → ca → can → cand → candi → candid
 canopy: c → ca → can → cano → canop → canopy
 canvas: c → ca → can → canv → canva → canvas
+captions: c → ca → cap → capt → capti → captio → caption → captions
 capture: c → ca → cap → capt → captu → captur → capture
 captured: c → ca → cap → capt → captu → captur → capture → captured
 captures: c → ca → cap → capt → captu → captur → capture → captures
@@ -474,6 +475,7 @@ end: e → en → end
 ended: e → en → end → ende → ended
 engagement: e → en → eng → enga → engag → engage → engagem → engageme → engagemen → engagement
 engagements: e → en → eng → enga → engag → engage → engagem → engageme → engagemen → engagement → engagements
+english: e → en → eng → engl → engli → englis → english
 enhance: e → en → enh → enha → enhan → enhanc → enhance
 enlargement: e → en → enl → enla → enlar → enlarg → enlarge → enlargem → enlargeme → enlargemen → enlargement
 enquire: e → en → enq → enqu → enqui → enquir → enquire
@@ -775,11 +777,9 @@ kangeyam: k → ka → kan → kang → kange → kangey → kangeya → kangeya
 kanjeevaram: k → ka → kan → kanj → kanje → kanjee → kanjeev → kanjeeva → kanjeevar → kanjeevara → kanjeevaram
 kasavu: k → ka → kas → kasa → kasav → kasavu
 kashi: k → ka → kas → kash → kashi
-kaviya: k → ka → kav → kavi → kaviy → kaviya
 keeping: k → ke → kee → keep → keepi → keepin → keeping
 keeps: k → ke → kee → keep → keeps
 keepsakes: k → ke → kee → keep → keeps → keepsa → keepsak → keepsake → keepsakes
-kerala: k → ke → ker → kera → keral → kerala
 key: k → ke → key
 kids: k → ki → kid → kids
 kinds: k → ki → kin → kind → kinds
@@ -970,7 +970,6 @@ nadu: n → na → nad → nadu
 nagar: n → na → nag → naga → nagar
 nagarajan: n → na → nag → naga → nagar → nagara → nagaraj → nagaraja → nagarajan
 nalangu: n → na → nal → nala → nalan → nalang → nalangu
-nantha: n → na → nan → nant → nanth → nantha
 natural: n → na → nat → natu → natur → natura → natural
 naturally: n → na → nat → natu → natur → natura → natural → naturall → naturally
 navigation: n → na → nav → navi → navig → naviga → navigat → navigati → navigatio → navigation
@@ -1349,7 +1348,6 @@ sharpness: s → sh → sha → shar → sharp → sharpn → sharpne → sharpn
 shawl: s → sh → sha → shaw → shawl
 sheet: s → sh → she → shee → sheet
 sheets: s → sh → she → shee → sheet → sheets
-sherwani: s → sh → she → sher → sherw → sherwa → sherwan → sherwani
 shines: s → sh → shi → shin → shine → shines
 shirt: s → sh → shi → shir → shirt
 shoba: s → sh → sho → shob → shoba
@@ -1477,7 +1475,6 @@ suite: s → su → sui → suit → suite
 summary: s → su → sum → summ → summa → summar → summary
 summit: s → su → sum → summ → summi → summit
 sun: s → su → sun
-sunglasses: s → su → sun → sung → sungl → sungla → sunglas → sunglass → sunglasse → sunglasses
 sunlight: s → su → sun → sunl → sunli → sunlig → sunligh → sunlight
 sunlit: s → su → sun → sunl → sunli → sunlit
 sunrise: s → su → sun → sunr → sunri → sunris → sunrise
@@ -1690,7 +1687,6 @@ week: w → we → wee → week
 weekday: w → we → wee → week → weekd → weekda → weekday
 weekend: w → we → wee → week → weeke → weeken → weekend
 weeks: w → we → wee → week → weeks
-welcome: w → we → wel → welc → welco → welcom → welcome
 well: w → we → wel → well
 what: w → wh → wha → what
 whatsapp: w → wh → wha → what → whats → whatsa → whatsap → whatsapp

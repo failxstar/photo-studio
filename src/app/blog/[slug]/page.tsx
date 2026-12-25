@@ -18,6 +18,8 @@ import { buildArticleSchema, buildBreadcrumbSchema, getSiteUrl } from "@/lib/sch
 import { BlogShareButtons } from "@/components/BlogShareButtons";
 import { BlogCard } from "@/components/BlogCard";
 
+export const dynamicParams = false;
+
 export function generateStaticParams() {
   return getBlogPosts().map((p) => ({ slug: p.slug }));
 }

@@ -282,6 +282,8 @@ const PACKAGE_POINTS_BY_ID: Record<string, PackagePointItem[]> = {
   ],
 };
 
+export const dynamicParams = false;
+
 export function generateStaticParams() {
   return getPricing().packages.map((p) => ({ id: p.id }));
 }
