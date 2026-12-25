@@ -72,6 +72,7 @@ export function Footer({ studio }: { studio: StudioConfig }) {
           <h2 className="font-display text-2xl sm:text-3xl font-normal text-white">Connect</h2>
           <div className="flex flex-wrap justify-center gap-x-4 gap-y-1.5 text-xs text-white/80">
             <Link href="/contact" className="hover:text-white">Book / Call</Link>
+            <Link href="/films" className="hover:text-white">Films</Link>
             <Link href="/areas/tiruppur" className="hover:text-white">Tiruppur</Link>
             <Link href="/areas/coimbatore" className="hover:text-white">Coimbatore</Link>
             <Link href="/areas/erode" className="hover:text-white">Erode</Link>

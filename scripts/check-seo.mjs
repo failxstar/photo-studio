@@ -2,6 +2,7 @@ import assert from "node:assert/strict";
 import { get } from "node:http";
 import { createRequire } from "node:module";
 import { readFileSync } from "node:fs";
+import { pageWords, prefixesOf, wordsIn } from "./seo-words.mjs";
 
 const require = createRequire(import.meta.url);
 const { parse } = require("next/dist/compiled/node-html-parser");
@@ -36,6 +37,7 @@ async function request(path, host = "avisstudio.in") {
 const robots = await request("/robots.txt");
 assert.equal(robots.status, 200);
 assert.ok(robots.html.includes(`Sitemap: ${site}/sitemap.xml`));
+assert.ok(robots.html.includes(`Sitemap: ${site}/video-sitemap.xml`));
 assert.ok(robots.html.includes("Disallow: /api/"));
 assert.doesNotMatch(robots.html, /Disallow: \/(?:thank-you)?\s/);
 const sitemap = await request("/sitemap.xml");
@@ -46,6 +48,7 @@ assert.ok(images.size > 0);
 const routes = new Set(urls.map((url) => new URL(url).pathname));
 assert.equal(routes.size, urls.length);
 assert.ok(routes.has("/") && !routes.has("/thank-you"));
+const expectedWords = new Set();
 if (!live) {
   const queries = new Map();
   for (const row of readFileSync("docs/seo-queries.csv", "utf8").trim().split(/\r?\n/).slice(1)) {
@@ -57,15 +60,7 @@ if (!live) {
   for (const brand of ["avis studio", "avis studio tirupur", "avis studio tiruppur"]) {
     assert.equal(queries.get(brand), `${site}/`);
   }
-  const prefixes = new Set(readFileSync("docs/seo-prefixes.csv", "utf8").trim().split(/\r?\n/).slice(1));
-  const segmenter = new Intl.Segmenter("ta", {granularity: "grapheme"});
-  for (const word of new Set([...queries.keys()].join(" ").match(/[\p{L}\p{M}\p{N}]+/gu))) {
-    let prefix = "";
-    for (const {segment} of segmenter.segment(word)) {
-      prefix += segment;
-      assert.ok(prefixes.has(`${word},${prefix}`), `Missing prefix: ${word} / ${prefix}`);
-    }
-  }
+  for (const word of wordsIn([...queries.keys()].join(" "))) expectedWords.add(word);
   const built = JSON.parse(readFileSync(".next/prerender-manifest.json", "utf8"));
   for (const route of Object.keys(built.routes)) {
     if (route !== "/thank-you" && built.routes[route].dataRoute?.endsWith(".rsc") && !route.startsWith("/_")) {
@@ -76,6 +71,21 @@ if (!live) {
 const titles = new Set();
 const descriptions = new Set();
 const links = new Map();
+const videoMap = await request("/video-sitemap.xml");
+assert.equal(videoMap.status, 200);
+assert.match(videoMap.headers["content-type"], /xml/);
+assert.match(videoMap.html, /xmlns:video="http:\/\/www.google.com\/schemas\/sitemap-video\/1.1"/);
+const videoEntries = new Map();
+const clips = new Set();
+for (const [, entry] of videoMap.html.matchAll(/<url>([\s\S]*?)<\/url>/g)) {
+  const fields = Object.fromEntries([...entry.matchAll(/<([\w:]+)>([^<]+)<\/\1>/g)].map(([, key, text]) => [key, parse(text).text]));
+  assert.ok(urls.includes(fields.loc) && fields.loc.startsWith(`${site}/films/`));
+  assert.ok(!videoEntries.has(fields.loc) && !clips.has(fields["video:content_loc"]));
+  videoEntries.set(fields.loc, fields);
+  clips.add(fields["video:content_loc"]);
+}
+assert.ok(videoEntries.size > 0);
+assert.equal(videoEntries.size, urls.filter((url) => url.startsWith(`${site}/films/`)).length);
 let preloads;
 for (const url of urls) {
   const path = new URL(url).pathname;
@@ -84,6 +94,7 @@ for (const url of urls) {
   assert.equal(response.status, 200, path);
   assert.doesNotMatch(response.headers["x-robots-tag"] || "", /noindex|none/i, path);
   const dom = parse(response.html);
+  if (!live) for (const word of pageWords(response.html)) expectedWords.add(word);
   const one = (selector) => {
     const nodes = dom.querySelectorAll(selector);
     assert.equal(nodes.length, 1, `${path} ${selector}`);
@@ -114,11 +125,44 @@ for (const url of urls) {
   assert.doesNotMatch(dom.text, /Tirup+ur(?: \(Tirupur\))?(?:, Tamil Nadu)?\s+641602/i, path);
   assert.ok(!business.aggregateRating && !business.review);
   assert.doesNotMatch(JSON.stringify(schemas), /"@type":"(?:Review|AggregateRating)"/, path);
-  const types = { areas: "Service", services: "Service", packages: "Service", portfolio: "ImageGallery", blog: "BlogPosting" };
+  const types = { films: "VideoObject", areas: "Service", services: "Service", packages: "Service", portfolio: "ImageGallery", blog: "BlogPosting" };
   const [, group, slug] = path.split("/");
   if (slug) {
     assert.equal(schemas.find((s) => s["@type"] === "BreadcrumbList")?.itemListElement.at(-1).item, url);
     assert.ok(schemas.some((s) => s["@type"] === types[group]), path);
+  }
+  if (group === "films" && slug) {
+    const video = one("main video");
+    const data = schemas.filter((s) => s["@type"] === "VideoObject");
+    assert.equal(data.length, 1);
+    const [film] = data;
+    const fields = videoEntries.get(url);
+    assert.equal(film.url, url);
+    assert.equal(film.mainEntityOfPage, url);
+    assert.equal(film.name, one("h1").text.trim());
+    assert.equal(film.description, description);
+    assert.equal(film.name, fields["video:title"]);
+    assert.equal(film.description, fields["video:description"]);
+    assert.equal(film.duration, `PT${fields["video:duration"]}S`);
+    assert.equal(film.uploadDate, fields["video:publication_date"]);
+    assert.ok(Date.parse(film.uploadDate) <= Date.now());
+    assert.equal(film.thumbnailUrl, fields["video:thumbnail_loc"]);
+    assert.equal(film.contentUrl, fields["video:content_loc"]);
+    assert.equal(film.contentUrl, site + video.getAttribute("src"));
+    assert.equal(film.thumbnailUrl, site + video.getAttribute("poster"));
+    assert.equal(film.thumbnailUrl, one('meta[property="og:image"]').getAttribute("content"));
+    assert.ok(film.contentUrl.startsWith(`${site}/videos/`));
+    if (live) {
+      const sample = await fetch(film.contentUrl, {
+        headers: { Range: "bytes=0-63" }, redirect: "manual", signal: AbortSignal.timeout(20000),
+      });
+      assert.equal(sample.status, 206, film.contentUrl);
+      assert.match(sample.headers.get("content-type"), /^video\/mp4/);
+      assert.match(sample.headers.get("content-range"), /^bytes 0-63\/\d+$/);
+      assert.ok(Buffer.from(await sample.arrayBuffer()).includes("ftyp"));
+    } else {
+      assert.ok(readFileSync(`public${video.getAttribute("src")}`).includes("vide"));
+    }
   }
   if (path === "/") {
     assert.ok(dom.querySelectorAll('head meta[name="google-site-verification"]').some(
@@ -165,6 +209,19 @@ for (const url of urls) {
 const reachable = new Set(["/"]);
 for (const path of reachable) for (const target of links.get(path)) reachable.add(target);
 assert.deepEqual(reachable, routes, "Some pages are unreachable from the homepage");
+for (const url of videoEntries.keys()) assert.ok(links.get("/films").includes(new URL(url).pathname));
+if (!live) {
+  const prefixes = new Set(readFileSync("docs/seo-prefixes.csv", "utf8").trim().split(/\r?\n/).slice(1));
+  const chains = new Set(readFileSync("docs/seo-prefixes.txt", "utf8").trim().split(/\r?\n/));
+  assert.ok(chains.has("photo: p → ph → pho → phot → photo"));
+  for (const word of expectedWords) {
+    const parts = prefixesOf(word);
+    assert.ok(chains.has(`${word}: ${parts.join(" → ")}`), `Missing chain: ${word}`);
+    for (const prefix of parts) assert.ok(prefixes.has(`${word},${prefix}`), `Missing prefix: ${word} / ${prefix}`);
+  }
+  console.log(`Checked prefix chains for ${expectedWords.size} words.`);
+}
+console.log(`Checked ${clips.size} individual films and video sitemap entries.`);
 for (const image of images) {
   assert.ok(image.startsWith(`${site}/images/`), image);
   const response = await request(new URL(image).pathname);

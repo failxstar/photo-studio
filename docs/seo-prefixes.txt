@@ -1,0 +1,1744 @@
+﻿1m: 1 → 1m
+2l: 2 → 2l
+30s: 3 → 30 → 30s
+4k: 4 → 4k
+50k: 5 → 50 → 50k
+5m: 5 → 5m
+80k: 8 → 80 → 80k
+8l: 8 → 8l
+a: a
+about: a → ab → abo → abou → about
+above: a → ab → abo → abov → above
+access: a → ac → acc → acce → acces → access
+accessories: a → ac → acc → acce → acces → access → accesso → accessor → accessori → accessorie → accessories
+accuracy: a → ac → acc → accu → accur → accura → accurac → accuracy
+accurate: a → ac → acc → accu → accur → accura → accurat → accurate
+across: a → ac → acr → acro → acros → across
+actually: a → ac → act → actu → actua → actual → actuall → actually
+add: a → ad → add
+address: a → ad → add → addr → addre → addres → address
+addresses: a → ad → add → addr → addre → addres → address → addresse → addresses
+adds: a → ad → add → adds
+adjusting: a → ad → adj → adju → adjus → adjust → adjusti → adjustin → adjusting
+advanced: a → ad → adv → adva → advan → advanc → advance → advanced
+advancing: a → ad → adv → adva → advan → advanc → advanci → advancin → advancing
+advertising: a → ad → adv → adve → adver → advert → adverti → advertis → advertisi → advertisin → advertising
+affects: a → af → aff → affe → affec → affect → affects
+affordable: a → af → aff → affo → affor → afford → afforda → affordab → affordabl → affordable
+after: a → af → aft → afte → after
+afternoon: a → af → aft → afte → after → aftern → afterno → afternoo → afternoon
+again: a → ag → aga → agai → again
+against: a → ag → aga → agai → again → agains → against
+ages: a → ag → age → ages
+ago: a → ag → ago
+agree: a → ag → agr → agre → agree
+air: a → ai → air
+album: a → al → alb → albu → album
+albums: a → al → alb → albu → album → albums
+align: a → al → ali → alig → align
+aliyar: a → al → ali → aliy → aliya → aliyar
+all: a → al → all
+allow: a → al → all → allo → allow
+alongside: a → al → alo → alon → along → alongs → alongsi → alongsid → alongside
+already: a → al → alr → alre → alrea → alread → already
+also: a → al → als → also
+alternative: a → al → alt → alte → alter → altern → alterna → alternat → alternati → alternativ → alternative
+always: a → al → alw → alwa → alway → always
+am: a → am
+amman: a → am → amm → amma → amman
+among: a → am → amo → amon → among
+an: a → an
+anaimalai: a → an → ana → anai → anaim → anaima → anaimal → anaimala → anaimalai
+anand: a → an → ana → anan → anand
+and: a → an → and
+angle: a → an → ang → angl → angle
+angles: a → an → ang → angl → angle → angles
+announcement: a → an → ann → anno → annou → announ → announc → announce → announcem → announceme → announcemen → announcement
+annual: a → an → ann → annu → annua → annual
+answers: a → an → ans → answ → answe → answer → answers
+anti: a → an → ant → anti
+anticipate: a → an → ant → anti → antic → antici → anticip → anticipa → anticipat → anticipate
+any: a → an → any
+anyone: a → an → any → anyo → anyon → anyone
+anytime: a → an → any → anyt → anyti → anytim → anytime
+anywhere: a → an → any → anyw → anywh → anywhe → anywher → anywhere
+apparel: a → ap → app → appa → appar → appare → apparel
+apples: a → ap → app → appl → apple → apples
+application: a → ap → app → appl → appli → applic → applica → applicat → applicati → applicatio → application
+applications: a → ap → app → appl → appli → applic → applica → applicat → applicati → applicatio → application → applications
+appointment: a → ap → app → appo → appoi → appoin → appoint → appointm → appointme → appointmen → appointment
+approached: a → ap → app → appr → appro → approa → approac → approach → approache → approached
+approaching: a → ap → app → appr → appro → approa → approac → approach → approachi → approachin → approaching
+approval: a → ap → app → appr → appro → approv → approva → approval
+arch: a → ar → arc → arch
+architecture: a → ar → arc → arch → archi → archit → archite → architec → architect → architectu → architectur → architecture
+archival: a → ar → arc → arch → archi → archiv → archiva → archival
+are: a → ar → are
+areas: a → ar → are → area → areas
+armchair: a → ar → arm → armc → armch → armcha → armchai → armchair
+around: a → ar → aro → arou → aroun → around
+arrange: a → ar → arr → arra → arran → arrang → arrange
+arrival: a → ar → arr → arri → arriv → arriva → arrival
+arrivals: a → ar → arr → arri → arriv → arriva → arrival → arrivals
+arrive: a → ar → arr → arri → arriv → arrive
+arrives: a → ar → arr → arri → arriv → arrive → arrives
+art: a → ar → art
+article: a → ar → art → arti → artic → articl → article
+articles: a → ar → art → arti → artic → articl → article → articles
+arulmigu: a → ar → aru → arul → arulm → arulmi → arulmig → arulmigu
+as: a → as
+aside: a → as → asi → asid → aside
+ask: a → as → ask
+at: a → at
+atrium: a → at → atr → atri → atriu → atrium
+attire: a → at → att → atti → attir → attire
+audio: a → au → aud → audi → audio
+august: a → au → aug → augu → augus → august
+auspicious: a → au → aus → ausp → auspi → auspic → auspici → auspicio → auspiciou → auspicious
+authentic: a → au → aut → auth → authe → authen → authent → authenti → authentic
+auto: a → au → aut → auto
+automated: a → au → aut → auto → autom → automa → automat → automate → automated
+availability: a → av → ava → avai → avail → availa → availab → availabi → availabil → availabili → availabilit → availability
+available: a → av → ava → avai → avail → availa → availab → availabl → available
+avinashi: a → av → avi → avin → avina → avinas → avinash → avinashi
+avinashiappar: a → av → avi → avin → avina → avinas → avinash → avinashi → avinashia → avinashiap → avinashiapp → avinashiappa → avinashiappar
+avis: a → av → avi → avis
+avisstudio: a → av → avi → avis → aviss → avisst → avisstu → avisstud → avisstudi → avisstudio
+avisstudiotirupur: a → av → avi → avis → aviss → avisst → avisstu → avisstud → avisstudi → avisstudio → avisstudiot → avisstudioti → avisstudiotir → avisstudiotiru → avisstudiotirup → avisstudiotirupu → avisstudiotirupur
+avoid: a → av → avo → avoi → avoid
+awards: a → aw → awa → awar → award → awards
+away: a → aw → awa → away
+babies: b → ba → bab → babi → babie → babies
+baby: b → ba → bab → baby
+back: b → ba → bac → back
+backdrop: b → ba → bac → back → backd → backdr → backdro → backdrop
+backdrops: b → ba → bac → back → backd → backdr → backdro → backdrop → backdrops
+background: b → ba → bac → back → backg → backgr → backgro → backgrou → backgroun → background
+backlit: b → ba → bac → back → backl → backli → backlit
+backup: b → ba → bac → back → backu → backup
+bag: b → ba → bag
+balanced: b → ba → bal → bala → balan → balanc → balance → balanced
+balancing: b → ba → bal → bala → balan → balanc → balanci → balancin → balancing
+balloon: b → ba → bal → ball → ballo → balloo → balloon
+balloons: b → ba → bal → ball → ballo → balloo → balloon → balloons
+bangle: b → ba → ban → bang → bangl → bangle
+bangles: b → ba → ban → bang → bangl → bangle → bangles
+basket: b → ba → bas → bask → baske → basket
+batch: b → ba → bat → batc → batch
+be: b → be
+beautiful: b → be → bea → beau → beaut → beauti → beautif → beautifu → beautiful
+beautifully: b → be → bea → beau → beaut → beauti → beautif → beautifu → beautiful → beautifull → beautifully
+because: b → be → bec → beca → becau → becaus → because
+becomes: b → be → bec → beco → becom → become → becomes
+bedazzled: b → be → bed → beda → bedaz → bedazz → bedazzl → bedazzle → bedazzled
+before: b → be → bef → befo → befor → before
+begin: b → be → beg → begi → begin
+begins: b → be → beg → begi → begin → begins
+behind: b → be → beh → behi → behin → behind
+below: b → be → bel → belo → below
+bench: b → be → ben → benc → bench
+beneath: b → be → ben → bene → benea → beneat → beneath
+beside: b → be → bes → besi → besid → beside
+best: b → be → bes → best
+besttt: b → be → bes → best → bestt → besttt
+between: b → be → bet → betw → betwe → betwee → between
+beyond: b → be → bey → beyo → beyon → beyond
+bharatanatyam: b → bh → bha → bhar → bhara → bharat → bharata → bharatan → bharatana → bharatanat → bharatanaty → bharatanatya → bharatanatyam
+bhavani: b → bh → bha → bhav → bhava → bhavan → bhavani
+birthday: b → bi → bir → birt → birth → birthd → birthda → birthday
+birthdays: b → bi → bir → birt → birth → birthd → birthda → birthday → birthdays
+bishop: b → bi → bis → bish → bisho → bishop
+black: b → bl → bla → blac → black
+blanket: b → bl → bla → blan → blank → blanke → blanket
+blessing: b → bl → ble → bles → bless → blessi → blessin → blessing
+blessings: b → bl → ble → bles → bless → blessi → blessin → blessing → blessings
+blindly: b → bl → bli → blin → blind → blindl → blindly
+blouse: b → bl → blo → blou → blous → blouse
+blue: b → bl → blu → blue
+bni: b → bn → bni
+boards: b → bo → boa → boar → board → boards
+bodies: b → bo → bod → bodi → bodie → bodies
+bokeh: b → bo → bok → boke → bokeh
+book: b → bo → boo → book
+booked: b → bo → boo → book → booke → booked
+booking: b → bo → boo → book → booki → bookin → booking
+books: b → bo → boo → book → books
+border: b → bo → bor → bord → borde → border
+both: b → bo → bot → both
+bottle: b → bo → bot → bott → bottl → bottle
+bottom: b → bo → bot → bott → botto → bottom
+boutique: b → bo → bou → bout → bouti → boutiq → boutiqu → boutique
+boutiques: b → bo → bou → bout → bouti → boutiq → boutiqu → boutique → boutiques
+box: b → bo → box
+boy: b → bo → boy
+brand: b → br → bra → bran → brand
+branding: b → br → bra → bran → brand → brandi → brandin → branding
+brands: b → br → bra → bran → brand → brands
+break: b → br → bre → brea → break
+breakdown: b → br → bre → brea → break → breakd → breakdo → breakdow → breakdown
+breaks: b → br → bre → brea → break → breaks
+bridal: b → br → bri → brid → brida → bridal
+bride: b → br → bri → brid → bride
+brides: b → br → bri → brid → bride → brides
+brief: b → br → bri → brie → brief
+bright: b → br → bri → brig → brigh → bright
+bring: b → br → bri → brin → bring
+bringing: b → br → bri → brin → bring → bringi → bringin → bringing
+brings: b → br → bri → brin → bring → brings
+brookefields: b → br → bro → broo → brook → brooke → brookef → brookefi → brookefie → brookefiel → brookefield → brookefields
+brough: b → br → bro → brou → broug → brough
+brown: b → br → bro → brow → brown
+browse: b → br → bro → brow → brows → browse
+bts: b → bt → bts
+budgets: b → bu → bud → budg → budge → budget → budgets
+build: b → bu → bui → buil → build
+business: b → bu → bus → busi → busin → busine → busines → business
+businesses: b → bu → bus → busi → busin → busine → busines → business → businesse → businesses
+bustling: b → bu → bus → bust → bustl → bustli → bustlin → bustling
+but: b → bu → but
+buyer: b → bu → buy → buye → buyer
+by: b → by
+cake: c → ca → cak → cake
+calendar: c → ca → cal → cale → calen → calend → calenda → calendar
+calendars: c → ca → cal → cale → calen → calend → calenda → calendar → calendars
+calibrated: c → ca → cal → cali → calib → calibr → calibra → calibrat → calibrate → calibrated
+calibration: c → ca → cal → cali → calib → calibr → calibra → calibrat → calibrati → calibratio → calibration
+call: c → ca → cal → call
+calm: c → ca → cal → calm
+came: c → ca → cam → came
+camera: c → ca → cam → came → camer → camera
+cameras: c → ca → cam → came → camer → camera → cameras
+campaign: c → ca → cam → camp → campa → campai → campaig → campaign
+campaigns: c → ca → cam → camp → campa → campai → campaig → campaign → campaigns
+can: c → ca → can
+candid: c → ca → can → cand → candi → candid
+canopy: c → ca → can → cano → canop → canopy
+canvas: c → ca → can → canv → canva → canvas
+capture: c → ca → cap → capt → captu → captur → capture
+captured: c → ca → cap → capt → captu → captur → capture → captured
+captures: c → ca → cap → capt → captu → captur → capture → captures
+capturing: c → ca → cap → capt → captu → captur → capturi → capturin → capturing
+card: c → ca → car → card
+cards: c → ca → car → card → cards
+careful: c → ca → car → care → caref → carefu → careful
+caring: c → ca → car → cari → carin → caring
+carries: c → ca → car → carr → carri → carrie → carries
+carved: c → ca → car → carv → carve → carved
+catalog: c → ca → cat → cata → catal → catalo → catalog
+catalogs: c → ca → cat → cata → catal → catalo → catalog → catalogs
+catalogue: c → ca → cat → cata → catal → catalo → catalog → catalogu → catalogue
+catching: c → ca → cat → catc → catch → catchi → catchin → catching
+category: c → ca → cat → cate → categ → catego → categor → category
+celebrating: c → ce → cel → cele → celeb → celebr → celebra → celebrat → celebrati → celebratin → celebrating
+celebration: c → ce → cel → cele → celeb → celebr → celebra → celebrat → celebrati → celebratio → celebration
+celebrations: c → ce → cel → cele → celeb → celebr → celebra → celebrat → celebrati → celebratio → celebration → celebrations
+celebratory: c → ce → cel → cele → celeb → celebr → celebra → celebrat → celebrato → celebrator → celebratory
+centres: c → ce → cen → cent → centr → centre → centres
+ceremonies: c → ce → cer → cere → cerem → ceremo → ceremon → ceremoni → ceremonie → ceremonies
+ceremony: c → ce → cer → cere → cerem → ceremo → ceremon → ceremony
+chair: c → ch → cha → chai → chair
+challenge: c → ch → cha → chal → chall → challe → challen → challeng → challenge
+change: c → ch → cha → chan → chang → change
+changed: c → ch → cha → chan → chang → change → changed
+changes: c → ch → cha → chan → chang → change → changes
+changing: c → ch → cha → chan → chang → changi → changin → changing
+chat: c → ch → cha → chat
+check: c → ch → che → chec → check
+checked: c → ch → che → chec → check → checke → checked
+checking: c → ch → che → chec → check → checki → checkin → checking
+checklist: c → ch → che → chec → check → checkl → checkli → checklis → checklist
+chennai: c → ch → che → chen → chenn → chenna → chennai
+chennimalai: c → ch → che → chen → chenn → chenni → chennim → chennima → chennimal → chennimala → chennimalai
+cherish: c → ch → che → cher → cheri → cheris → cherish
+cherished: c → ch → che → cher → cheri → cheris → cherish → cherishe → cherished
+child: c → ch → chi → chil → child
+children: c → ch → chi → chil → child → childr → childre → children
+chithode: c → ch → chi → chit → chith → chitho → chithod → chithode
+choose: c → ch → cho → choo → choos → choose
+choosing: c → ch → cho → choo → choos → choosi → choosin → choosing
+choreography: c → ch → cho → chor → chore → choreo → choreog → choreogr → choreogra → choreograp → choreograph → choreography
+christmas: c → ch → chr → chri → chris → christ → christm → christma → christmas
+chronograph: c → ch → chr → chro → chron → chrono → chronog → chronogr → chronogra → chronograp → chronograph
+cinema: c → ci → cin → cine → cinem → cinema
+cinematic: c → ci → cin → cine → cinem → cinema → cinemat → cinemati → cinematic
+cinematography: c → ci → cin → cine → cinem → cinema → cinemat → cinemato → cinematog → cinematogr → cinematogra → cinematograp → cinematograph → cinematography
+clarify: c → cl → cla → clar → clari → clarif → clarify
+clarity: c → cl → cla → clar → clari → clarit → clarity
+classic: c → cl → cla → clas → class → classi → classic
+classical: c → cl → cla → clas → class → classi → classic → classica → classical
+clean: c → cl → cle → clea → clean
+cleanly: c → cl → cle → clea → clean → cleanl → cleanly
+clear: c → cl → cle → clea → clear
+clearly: c → cl → cle → clea → clear → clearl → clearly
+click: c → cl → cli → clic → click
+client: c → cl → cli → clie → clien → client
+clients: c → cl → cli → clie → clien → client → clients
+close: c → cl → clo → clos → close
+closely: c → cl → clo → clos → close → closel → closely
+closeup: c → cl → clo → clos → close → closeu → closeup
+clothes: c → cl → clo → clot → cloth → clothe → clothes
+coconut: c → co → coc → coco → cocon → coconu → coconut
+code: c → co → cod → code
+codissia: c → co → cod → codi → codis → codiss → codissi → codissia
+coimbatore: c → co → coi → coim → coimb → coimba → coimbat → coimbato → coimbator → coimbatore
+collage: c → co → col → coll → colla → collag → collage
+collars: c → co → col → coll → colla → collar → collars
+collection: c → co → col → coll → colle → collec → collect → collecti → collectio → collection
+colony: c → co → col → colo → colon → colony
+color: c → co → col → colo → color
+colorful: c → co → col → colo → color → colorf → colorfu → colorful
+colors: c → co → col → colo → color → colors
+colour: c → co → col → colo → colou → colour
+colourful: c → co → col → colo → colou → colour → colourf → colourfu → colourful
+colours: c → co → col → colo → colou → colour → colours
+columns: c → co → col → colu → colum → column → columns
+comes: c → co → com → come → comes
+comfort: c → co → com → comf → comfo → comfor → comfort
+comfortable: c → co → com → comf → comfo → comfor → comfort → comforta → comfortab → comfortabl → comfortable
+comfortably: c → co → com → comf → comfo → comfor → comfort → comforta → comfortab → comfortabl → comfortably
+coming: c → co → com → comi → comin → coming
+commerce: c → co → com → comm → comme → commer → commerc → commerce
+commercial: c → co → com → comm → comme → commer → commerc → commerci → commercia → commercial
+commit: c → co → com → comm → commi → commit
+common: c → co → com → comm → commo → common
+company: c → co → com → comp → compa → compan → company
+compare: c → co → com → comp → compa → compar → compare
+comparing: c → co → com → comp → compa → compar → compari → comparin → comparing
+comparison: c → co → com → comp → compa → compar → compari → comparis → compariso → comparison
+complete: c → co → com → comp → compl → comple → complet → complete
+compliments: c → co → com → comp → compl → compli → complim → complime → complimen → compliment → compliments
+composite: c → co → com → comp → compo → compos → composi → composit → composite
+composition: c → co → com → comp → compo → compos → composi → composit → compositi → compositio → composition
+concept: c → co → con → conc → conce → concep → concept
+conditioned: c → co → con → cond → condi → condit → conditi → conditio → condition → conditione → conditioned
+confetti: c → co → con → conf → confe → confet → confett → confetti
+confirm: c → co → con → conf → confi → confir → confirm
+confusingly: c → co → con → conf → confu → confus → confusi → confusin → confusing → confusingl → confusingly
+connect: c → co → con → conn → conne → connec → connect
+connects: c → co → con → conn → conne → connec → connect → connects
+consider: c → co → con → cons → consi → consid → conside → consider
+consistency: c → co → con → cons → consi → consis → consist → consiste → consisten → consistenc → consistency
+consistent: c → co → con → cons → consi → consis → consist → consiste → consisten → consistent
+contact: c → co → con → cont → conta → contac → contact
+content: c → co → con → cont → conte → conten → content
+controlled: c → co → con → cont → contr → contro → control → controll → controlle → controlled
+convention: c → co → con → conv → conve → conven → convent → conventi → conventio → convention
+cooperate: c → co → coo → coop → coope → cooper → coopera → cooperat → cooperate
+coordination: c → co → coo → coor → coord → coordi → coordin → coordina → coordinat → coordinati → coordinatio → coordination
+copy: c → co → cop → copy
+core: c → co → cor → core
+corporate: c → co → cor → corp → corpo → corpor → corpora → corporat → corporate
+correction: c → co → cor → corr → corre → correc → correct → correcti → correctio → correction
+corridor: c → co → cor → corr → corri → corrid → corrido → corridor
+cost: c → co → cos → cost
+costs: c → co → cos → cost → costs
+costume: c → co → cos → cost → costu → costum → costume
+costumes: c → co → cos → cost → costu → costum → costume → costumes
+cot: c → co → cot
+couldn: c → co → cou → coul → could → couldn
+count: c → co → cou → coun → count
+country: c → co → cou → coun → count → countr → country
+couple: c → co → cou → coup → coupl → couple
+couples: c → co → cou → coup → coupl → couple → couples
+course: c → co → cou → cour → cours → course
+courtyard: c → co → cou → cour → court → courty → courtya → courtyar → courtyard
+cover: c → co → cov → cove → cover
+coverage: c → co → cov → cove → cover → covera → coverag → coverage
+covered: c → co → cov → cove → cover → covere → covered
+covering: c → co → cov → cove → cover → coveri → coverin → covering
+covers: c → co → cov → cove → cover → covers
+craft: c → cr → cra → craf → craft
+crafted: c → cr → cra → craf → craft → crafte → crafted
+craftsmanship: c → cr → cra → craf → craft → crafts → craftsm → craftsma → craftsman → craftsmans → craftsmansh → craftsmanshi → craftsmanship
+crate: c → cr → cra → crat → crate
+cream: c → cr → cre → crea → cream
+creases: c → cr → cre → crea → creas → crease → creases
+create: c → cr → cre → crea → creat → create
+creating: c → cr → cre → crea → creat → creati → creatin → creating
+creative: c → cr → cre → crea → creat → creati → creativ → creative
+crescent: c → cr → cre → cres → cresc → cresce → crescen → crescent
+crew: c → cr → cre → crew
+crews: c → cr → cre → crew → crews
+crib: c → cr → cri → crib
+crimson: c → cr → cri → crim → crims → crimso → crimson
+crisp: c → cr → cri → cris → crisp
+crops: c → cr → cro → crop → crops
+crowd: c → cr → cro → crow → crowd
+crowds: c → cr → cro → crow → crowd → crowds
+crowns: c → cr → cro → crow → crown → crowns
+cuffs: c → cu → cuf → cuff → cuffs
+curate: c → cu → cur → cura → curat → curate
+curated: c → cu → cur → cura → curat → curate → curated
+curled: c → cu → cur → curl → curle → curled
+curtains: c → cu → cur → curt → curta → curtai → curtain → curtains
+curved: c → cu → cur → curv → curve → curved
+custom: c → cu → cus → cust → custo → custom
+customer: c → cu → cus → cust → custo → custom → custome → customer
+customise: c → cu → cus → cust → custo → custom → customi → customis → customise
+customized: c → cu → cus → cust → custo → custom → customi → customiz → customize → customized
+customs: c → cu → cus → cust → custo → custom → customs
+cut: c → cu → cut
+cutting: c → cu → cut → cutt → cutti → cuttin → cutting
+dad: d → da → dad
+daily: d → da → dai → dail → daily
+dam: d → da → dam
+damaged: d → da → dam → dama → damag → damage → damaged
+dancer: d → da → dan → danc → dance → dancer
+dark: d → da → dar → dark
+date: d → da → dat → date
+dates: d → da → dat → date → dates
+dawn: d → da → daw → dawn
+day: d → da → day
+days: d → da → day → days
+deadline: d → de → dea → dead → deadl → deadli → deadlin → deadline
+dealing: d → de → dea → deal → deali → dealin → dealing
+decades: d → de → dec → deca → decad → decade → decades
+december: d → de → dec → dece → decem → decemb → decembe → december
+decide: d → de → dec → deci → decid → decide
+decorated: d → de → dec → deco → decor → decora → decorat → decorate → decorated
+dedicated: d → de → ded → dedi → dedic → dedica → dedicat → dedicate → dedicated
+dedication: d → de → ded → dedi → dedic → dedica → dedicat → dedicati → dedicatio → dedication
+deep: d → de → dee → deep
+deliver: d → de → del → deli → deliv → delive → deliver
+deliverable: d → de → del → deli → deliv → delive → deliver → delivera → deliverab → deliverabl → deliverable
+delivered: d → de → del → deli → deliv → delive → deliver → delivere → delivered
+delivery: d → de → del → deli → deliv → delive → deliver → delivery
+demonstrations: d → de → dem → demo → demon → demons → demonst → demonstr → demonstra → demonstrat → demonstrati → demonstratio → demonstration → demonstrations
+depth: d → de → dep → dept → depth
+design: d → de → des → desi → desig → design
+designed: d → de → des → desi → desig → design → designe → designed
+designing: d → de → des → desi → desig → design → designi → designin → designing
+desk: d → de → des → desk
+detail: d → de → det → deta → detai → detail
+details: d → de → det → deta → detai → detail → details
+dhanapal: d → dh → dha → dhan → dhana → dhanap → dhanapa → dhanapal
+difference: d → di → dif → diff → diffe → differ → differe → differen → differenc → difference
+different: d → di → dif → diff → diffe → differ → differe → differen → different
+diffused: d → di → dif → diff → diffu → diffus → diffuse → diffused
+digital: d → di → dig → digi → digit → digita → digital
+digitally: d → di → dig → digi → digit → digita → digital → digitall → digitally
+dimensions: d → di → dim → dime → dimen → dimens → dimensi → dimensio → dimension → dimensions
+dining: d → di → din → dini → dinin → dining
+direct: d → di → dir → dire → direc → direct
+direction: d → di → dir → dire → direc → direct → directi → directio → direction
+directions: d → di → dir → dire → direc → direct → directi → directio → direction → directions
+directly: d → di → dir → dire → direc → direct → directl → directly
+discuss: d → di → dis → disc → discu → discus → discuss
+districts: d → di → dis → dist → distr → distri → distric → district → districts
+diya: d → di → diy → diya
+do: d → do
+documentary: d → do → doc → docu → docum → docume → documen → document → documenta → documentar → documentary
+documentation: d → do → doc → docu → docum → docume → documen → document → documenta → documentat → documentati → documentatio → documentation
+documenting: d → do → doc → docu → docum → docume → documen → document → documenti → documentin → documenting
+does: d → do → doe → does
+done: d → do → don → done
+doorway: d → do → doo → door → doorw → doorwa → doorway
+double: d → do → dou → doub → doubl → double
+doubles: d → do → dou → doub → doubl → double → doubles
+dramatic: d → dr → dra → dram → drama → dramat → dramati → dramatic
+drape: d → dr → dra → drap → drape
+dress: d → dr → dre → dres → dress
+dressed: d → dr → dre → dres → dress → dresse → dressed
+dresses: d → dr → dre → dres → dress → dresse → dresses
+drive: d → dr → dri → driv → drive
+drop: d → dr → dro → drop
+drops: d → dr → dro → drop → drops
+dual: d → du → dua → dual
+duo: d → du → duo
+durable: d → du → dur → dura → durab → durabl → durable
+during: d → du → dur → duri → durin → during
+dynamic: d → dy → dyn → dyna → dynam → dynami → dynamic
+e: e
+each: e → ea → eac → each
+eager: e → ea → eag → eage → eager
+ear: e → ea → ear
+early: e → ea → ear → earl → early
+earrings: e → ea → ear → earr → earri → earrin → earring → earrings
+east: e → ea → eas → east
+easy: e → ea → eas → easy
+edit: e → ed → edi → edit
+edited: e → ed → edi → edit → edite → edited
+editing: e → ed → edi → edit → editi → editin → editing
+editorial: e → ed → edi → edit → edito → editor → editori → editoria → editorial
+edits: e → ed → edi → edit → edits
+effortless: e → ef → eff → effo → effor → effort → effortl → effortle → effortles → effortless
+elder: e → el → eld → elde → elder
+elders: e → el → eld → elde → elder → elders
+embellished: e → em → emb → embe → embel → embell → embelli → embellis → embellish → embellishe → embellished
+embroidered: e → em → emb → embr → embro → embroi → embroid → embroide → embroider → embroidere → embroidered
+embroidery: e → em → emb → embr → embro → embroi → embroid → embroide → embroider → embroidery
+emotional: e → em → emo → emot → emoti → emotio → emotion → emotiona → emotional
+emotions: e → em → emo → emot → emoti → emotio → emotion → emotions
+end: e → en → end
+ended: e → en → end → ende → ended
+engagement: e → en → eng → enga → engag → engage → engagem → engageme → engagemen → engagement
+engagements: e → en → eng → enga → engag → engage → engagem → engageme → engagemen → engagement → engagements
+enhance: e → en → enh → enha → enhan → enhanc → enhance
+enlargement: e → en → enl → enla → enlar → enlarg → enlarge → enlargem → enlargeme → enlargemen → enlargement
+enquire: e → en → enq → enqu → enqui → enquir → enquire
+ensure: e → en → ens → ensu → ensur → ensure
+ensures: e → en → ens → ensu → ensur → ensure → ensures
+ensuring: e → en → ens → ensu → ensur → ensuri → ensurin → ensuring
+entire: e → en → ent → enti → entir → entire
+entrance: e → en → ent → entr → entra → entran → entranc → entrance
+entrances: e → en → ent → entr → entra → entran → entranc → entrance → entrances
+entry: e → en → ent → entr → entry
+equipment: e → eq → equ → equi → equip → equipm → equipme → equipmen → equipment
+equipped: e → eq → equ → equi → equip → equipp → equippe → equipped
+erode: e → er → ero → erod → erode
+essential: e → es → ess → esse → essen → essent → essenti → essentia → essential
+est: e → es → est
+estate: e → es → est → esta → estat → estate
+estates: e → es → est → esta → estat → estate → estates
+estimate: e → es → est → esti → estim → estima → estimat → estimate
+evening: e → ev → eve → even → eveni → evenin → evening
+event: e → ev → eve → even → event
+events: e → ev → eve → even → event → events
+every: e → ev → eve → ever → every
+everyone: e → ev → eve → ever → every → everyo → everyon → everyone
+example: e → ex → exa → exam → examp → exampl → example
+exceeded: e → ex → exc → exce → excee → exceed → exceede → exceeded
+exceptional: e → ex → exc → exce → excep → except → excepti → exceptio → exception → exceptiona → exceptional
+exchange: e → ex → exc → exch → excha → exchan → exchang → exchange
+exchanging: e → ex → exc → exch → excha → exchan → exchang → exchangi → exchangin → exchanging
+executive: e → ex → exe → exec → execu → execut → executi → executiv → executive
+exhibitions: e → ex → exh → exhi → exhib → exhibi → exhibit → exhibiti → exhibitio → exhibition → exhibitions
+exhibitor: e → ex → exh → exhi → exhib → exhibi → exhibit → exhibito → exhibitor
+expect: e → ex → exp → expe → expec → expect
+expectant: e → ex → exp → expe → expec → expect → expecta → expectan → expectant
+expectations: e → ex → exp → expe → expec → expect → expecta → expectat → expectati → expectatio → expectation → expectations
+expecting: e → ex → exp → expe → expec → expect → expecti → expectin → expecting
+experience: e → ex → exp → expe → exper → experi → experie → experien → experienc → experience
+experienced: e → ex → exp → expe → exper → experi → experie → experien → experienc → experience → experienced
+explore: e → ex → exp → expl → explo → explor → explore
+exporters: e → ex → exp → expo → expor → export → exporte → exporter → exporters
+express: e → ex → exp → expr → expre → expres → express
+expressions: e → ex → exp → expr → expre → expres → express → expressi → expressio → expression → expressions
+extend: e → ex → ext → exte → exten → extend
+extended: e → ex → ext → exte → exten → extend → extende → extended
+extra: e → ex → ext → extr → extra
+extremely: e → ex → ext → extr → extre → extrem → extreme → extremel → extremely
+fabric: f → fa → fab → fabr → fabri → fabric
+facility: f → fa → fac → faci → facil → facili → facilit → facility
+factories: f → fa → fac → fact → facto → factor → factori → factorie → factories
+factors: f → fa → fac → fact → facto → factor → factors
+factory: f → fa → fac → fact → facto → factor → factory
+fading: f → fa → fad → fadi → fadin → fading
+fairy: f → fa → fai → fair → fairy
+falls: f → fa → fal → fall → falls
+familiar: f → fa → fam → fami → famil → famili → familia → familiar
+familiarity: f → fa → fam → fami → famil → famili → familia → familiar → familiari → familiarit → familiarity
+families: f → fa → fam → fami → famil → famili → familie → families
+family: f → fa → fam → fami → famil → family
+faqs: f → fa → faq → faqs
+farmstays: f → fa → far → farm → farms → farmst → farmsta → farmstay → farmstays
+fashion: f → fa → fas → fash → fashi → fashio → fashion
+fast: f → fa → fas → fast
+father: f → fa → fat → fath → fathe → father
+favorite: f → fa → fav → favo → favor → favori → favorit → favorite
+feature: f → fe → fea → feat → featu → featur → feature
+featured: f → fe → fea → feat → featu → featur → feature → featured
+features: f → fe → fea → feat → featu → featur → feature → features
+february: f → fe → feb → febr → febru → februa → februar → february
+fee: f → fe → fee
+feedback: f → fe → fee → feed → feedb → feedba → feedbac → feedback
+feeding: f → fe → fee → feed → feedi → feedin → feeding
+feeds: f → fe → fee → feed → feeds
+feel: f → fe → fee → feel
+feels: f → fe → fee → feel → feels
+feet: f → fe → fee → feet
+felt: f → fe → fel → felt
+festival: f → fe → fes → fest → festi → festiv → festiva → festival
+festive: f → fe → fes → fest → festi → festiv → festive
+few: f → fe → few
+file: f → fi → fil → file
+filenames: f → fi → fil → file → filen → filena → filenam → filename → filenames
+files: f → fi → fil → file → files
+film: f → fi → fil → film
+films: f → fi → fil → film → films
+filter: f → fi → fil → filt → filte → filter
+final: f → fi → fin → fina → final
+find: f → fi → fin → find
+fine: f → fi → fin → fine
+finish: f → fi → fin → fini → finis → finish
+finished: f → fi → fin → fini → finis → finish → finishe → finished
+first: f → fi → fir → firs → first
+fit: f → fi → fit
+fits: f → fi → fit → fits
+five: f → fi → fiv → five
+flag: f → fl → fla → flag
+flagship: f → fl → fla → flag → flags → flagsh → flagshi → flagship
+flat: f → fl → fla → flat
+flattering: f → fl → fla → flat → flatt → flatte → flatter → flatteri → flatterin → flattering
+flatters: f → fl → fla → flat → flatt → flatte → flatter → flatters
+floral: f → fl → flo → flor → flora → floral
+flower: f → fl → flo → flow → flowe → flower
+flowers: f → fl → flo → flow → flowe → flower → flowers
+flowing: f → fl → flo → flow → flowi → flowin → flowing
+flute: f → fl → flu → flut → flute
+folds: f → fo → fol → fold → folds
+foliage: f → fo → fol → foli → folia → foliag → foliage
+follow: f → fo → fol → foll → follo → follow
+follows: f → fo → fol → foll → follo → follow → follows
+foothill: f → fo → foo → foot → footh → foothi → foothil → foothill
+foothills: f → fo → foo → foot → footh → foothi → foothil → foothill → foothills
+for: f → fo → for
+forever: f → fo → for → fore → forev → foreve → forever
+form: f → fo → for → form
+format: f → fo → for → form → forma → format
+formats: f → fo → for → form → forma → format → formats
+forward: f → fo → for → forw → forwa → forwar → forward
+founder: f → fo → fou → foun → found → founde → founder
+four: f → fo → fou → four
+frame: f → fr → fra → fram → frame
+framed: f → fr → fra → fram → frame → framed
+frames: f → fr → fra → fram → frame → frames
+framing: f → fr → fra → fram → frami → framin → framing
+freely: f → fr → fre → free → freel → freely
+fresh: f → fr → fre → fres → fresh
+friends: f → fr → fri → frie → frien → friend → friends
+frock: f → fr → fro → froc → frock
+from: f → fr → fro → from
+front: f → fr → fro → fron → front
+full: f → fu → ful → full
+function: f → fu → fun → func → funct → functi → functio → function
+functions: f → fu → fun → func → funct → functi → functio → function → functions
+future: f → fu → fut → futu → futur → future
+g: g
+galleries: g → ga → gal → gall → galle → galler → galleri → gallerie → galleries
+gallery: g → ga → gal → gall → galle → galler → gallery
+garden: g → ga → gar → gard → garde → garden
+gardens: g → ga → gar → gard → garde → garden → gardens
+garlands: g → ga → gar → garl → garla → garlan → garland → garlands
+garment: g → ga → gar → garm → garme → garmen → garment
+garments: g → ga → gar → garm → garme → garmen → garment → garments
+gate: g → ga → gat → gate
+gather: g → ga → gat → gath → gathe → gather
+gathers: g → ga → gat → gath → gathe → gather → gathers
+gayathri: g → ga → gay → gaya → gayat → gayath → gayathr → gayathri
+gear: g → ge → gea → gear
+generation: g → ge → gen → gene → gener → genera → generat → generati → generatio → generation
+generations: g → ge → gen → gene → gener → genera → generat → generati → generatio → generation → generations
+gentle: g → ge → gen → gent → gentl → gentle
+genuine: g → ge → gen → genu → genui → genuin → genuine
+genuinely: g → ge → gen → genu → genui → genuin → genuine → genuinel → genuinely
+gestures: g → ge → ges → gest → gestu → gestur → gesture → gestures
+get: g → ge → get
+gets: g → ge → get → gets
+getting: g → ge → get → gett → getti → gettin → getting
+gifts: g → gi → gif → gift → gifts
+giggles: g → gi → gig → gigg → giggl → giggle → giggles
+gimbal: g → gi → gim → gimb → gimba → gimbal
+gimbals: g → gi → gim → gimb → gimba → gimbal → gimbals
+girl: g → gi → gir → girl
+girls: g → gi → gir → girl → girls
+give: g → gi → giv → give
+gives: g → gi → giv → give → gives
+glare: g → gl → gla → glar → glare
+glass: g → gl → gla → glas → glass
+glossy: g → gl → glo → glos → gloss → glossy
+glow: g → gl → glo → glow
+glowing: g → gl → glo → glow → glowi → glowin → glowing
+go: g → go
+gobichettipalayam: g → go → gob → gobi → gobic → gobich → gobiche → gobichet → gobichett → gobichetti → gobichettip → gobichettipa → gobichettipal → gobichettipala → gobichettipalay → gobichettipalaya → gobichettipalayam
+gold: g → go → gol → gold
+golden: g → go → gol → gold → golde → golden
+good: g → go → goo → good
+google: g → go → goo → goog → googl → google
+gopal: g → go → gop → gopa → gopal
+got: g → go → got
+gown: g → go → gow → gown
+gowns: g → go → gow → gown → gowns
+graded: g → gr → gra → grad → grade → graded
+grading: g → gr → gra → grad → gradi → gradin → grading
+grand: g → gr → gra → gran → grand
+grandparent: g → gr → gra → gran → grand → grandp → grandpa → grandpar → grandpare → grandparen → grandparent
+graphic: g → gr → gra → grap → graph → graphi → graphic
+graphy: g → gr → gra → grap → graph → graphy
+grateful: g → gr → gra → grat → grate → gratef → gratefu → grateful
+great: g → gr → gre → grea → great
+green: g → gr → gre → gree → green
+greenery: g → gr → gre → gree → green → greene → greener → greenery
+greenfields: g → gr → gre → gree → green → greenf → greenfi → greenfie → greenfiel → greenfield → greenfields
+greeting: g → gr → gre → gree → greet → greeti → greetin → greeting
+greetings: g → gr → gre → gree → greet → greeti → greetin → greeting → greetings
+grid: g → gr → gri → grid
+groom: g → gr → gro → groo → groom
+grounds: g → gr → gro → grou → groun → ground → grounds
+group: g → gr → gro → grou → group
+grove: g → gr → gro → grov → grove
+groves: g → gr → gro → grov → grove → groves
+guessing: g → gu → gue → gues → guess → guessi → guessin → guessing
+guest: g → gu → gue → gues → guest
+guests: g → gu → gue → gues → guest → guests
+guide: g → gu → gui → guid → guide
+guided: g → gu → gui → guid → guide → guided
+guides: g → gu → gui → guid → guide → guides
+half: h → ha → hal → half
+hall: h → ha → hal → hall
+halls: h → ha → hal → hall → halls
+halogen: h → ha → hal → halo → halog → haloge → halogen
+hand: h → ha → han → hand
+handle: h → ha → han → hand → handl → handle
+handling: h → ha → han → hand → handl → handli → handlin → handling
+handloom: h → ha → han → hand → handl → handlo → handloo → handloom
+hands: h → ha → han → hand → hands
+happily: h → ha → hap → happ → happi → happil → happily
+happy: h → ha → hap → happ → happy
+harsh: h → ha → har → hars → harsh
+harshini: h → ha → har → hars → harsh → harshi → harshin → harshini
+has: h → ha → has
+have: h → ha → hav → have
+hd: h → hd
+hear: h → he → hea → hear
+heart: h → he → hea → hear → heart
+heartfelt: h → he → hea → hear → heart → heartf → heartfe → heartfel → heartfelt
+heirloom: h → he → hei → heir → heirl → heirlo → heirloo → heirloom
+henna: h → he → hen → henn → henna
+her: h → he → her
+here: h → he → her → here
+heritage: h → he → her → heri → herit → herita → heritag → heritage
+hero: h → he → her → hero
+high: h → hi → hig → high
+highlight: h → hi → hig → high → highl → highli → highlig → highligh → highlight
+highlights: h → hi → hig → high → highl → highli → highlig → highligh → highlight → highlights
+highly: h → hi → hig → high → highl → highly
+hill: h → hi → hil → hill
+hills: h → hi → hil → hill → hills
+hilltops: h → hi → hil → hill → hillt → hillto → hilltop → hilltops
+him: h → hi → him
+his: h → hi → his
+hold: h → ho → hol → hold
+holding: h → ho → hol → hold → holdi → holdin → holding
+home: h → ho → hom → home
+honest: h → ho → hon → hone → hones → honest
+horizontal: h → ho → hor → hori → horiz → horizo → horizon → horizont → horizonta → horizontal
+hotel: h → ho → hot → hote → hotel
+hour: h → ho → hou → hour
+hours: h → ho → hou → hour → hours
+house: h → ho → hou → hous → house
+how: h → ho → how
+hub: h → hu → hub
+hugs: h → hu → hug → hugs
+i: i
+id: i → id
+ideal: i → id → ide → idea → ideal
+if: i → if
+image: i → im → ima → imag → image
+imagery: i → im → ima → imag → image → imager → imagery
+images: i → im → ima → imag → image → images
+immediately: i → im → imm → imme → immed → immedi → immedia → immediat → immediate → immediatel → immediately
+important: i → im → imp → impo → impor → import → importa → importan → important
+in: i → in
+include: i → in → inc → incl → inclu → includ → include
+included: i → in → inc → incl → inclu → includ → include → included
+includes: i → in → inc → incl → inclu → includ → include → includes
+inclusions: i → in → inc → incl → inclu → inclus → inclusi → inclusio → inclusion → inclusions
+inclusive: i → in → inc → incl → inclu → inclus → inclusi → inclusiv → inclusive
+indian: i → in → ind → indi → india → indian
+individual: i → in → ind → indi → indiv → indivi → individ → individu → individua → individual
+individuals: i → in → ind → indi → indiv → indivi → individ → individu → individua → individual → individuals
+indoor: i → in → ind → indo → indoo → indoor
+industrial: i → in → ind → indu → indus → indust → industr → industri → industria → industrial
+infant: i → in → inf → infa → infan → infant
+inside: i → in → ins → insi → insid → inside
+inspect: i → in → ins → insp → inspe → inspec → inspect
+instagram: i → in → ins → inst → insta → instag → instagr → instagra → instagram
+instant: i → in → ins → inst → insta → instan → instant
+instead: i → in → ins → inst → inste → instea → instead
+instructions: i → in → ins → inst → instr → instru → instruc → instruct → instructi → instructio → instruction → instructions
+intimate: i → in → int → inti → intim → intima → intimat → intimate
+into: i → in → int → into
+investment: i → in → inv → inve → inves → invest → investm → investme → investmen → investment
+irukkum: i → ir → iru → iruk → irukk → irukku → irukkum
+is: i → is
+it: i → it
+item: i → it → ite → item
+its: i → it → its
+jacket: j → ja → jac → jack → jacke → jacket
+janmashtami: j → ja → jan → janm → janma → janmas → janmash → janmasht → janmashta → janmashtam → janmashtami
+jewellery: j → je → jew → jewe → jewel → jewell → jewelle → jeweller → jewellery
+jewelry: j → je → jew → jewe → jewel → jewelr → jewelry
+join: j → jo → joi → join
+joins: j → jo → joi → join → joins
+journal: j → jo → jou → jour → journ → journa → journal
+joy: j → jo → joy
+joyful: j → jo → joy → joyf → joyfu → joyful
+july: j → ju → jul → july
+june: j → ju → jun → june
+just: j → ju → jus → just
+k: k
+kangeyam: k → ka → kan → kang → kange → kangey → kangeya → kangeyam
+kanjeevaram: k → ka → kan → kanj → kanje → kanjee → kanjeev → kanjeeva → kanjeevar → kanjeevara → kanjeevaram
+kasavu: k → ka → kas → kasa → kasav → kasavu
+kashi: k → ka → kas → kash → kashi
+kaviya: k → ka → kav → kavi → kaviy → kaviya
+keeping: k → ke → kee → keep → keepi → keepin → keeping
+keeps: k → ke → kee → keep → keeps
+keepsakes: k → ke → kee → keep → keeps → keepsa → keepsak → keepsake → keepsakes
+kerala: k → ke → ker → kera → keral → kerala
+key: k → ke → key
+kids: k → ki → kid → kids
+kinds: k → ki → kin → kind → kinds
+knitwear: k → kn → kni → knit → knitw → knitwe → knitwea → knitwear
+kodi: k → ko → kod → kodi
+kongu: k → ko → kon → kong → kongu
+krishna: k → kr → kri → kris → krish → krishn → krishna
+kumar: k → ku → kum → kuma → kumar
+kumarnagar: k → ku → kum → kuma → kumar → kumarn → kumarna → kumarnag → kumarnaga → kumarnagar
+kurthi: k → ku → kur → kurt → kurth → kurthi
+kurti: k → ku → kur → kurt → kurti
+la: l → la
+lab: l → la → lab
+label: l → la → lab → labe → label
+labels: l → la → lab → labe → label → labels
+ladder: l → la → lad → ladd → ladde → ladder
+lakshmi: l → la → lak → laks → laksh → lakshm → lakshmi
+laminated: l → la → lam → lami → lamin → lamina → laminat → laminate → laminated
+lamination: l → la → lam → lami → lamin → lamina → laminat → laminati → laminatio → lamination
+lamps: l → la → lam → lamp → lamps
+lanes: l → la → lan → lane → lanes
+large: l → la → lar → larg → large
+last: l → la → las → last
+lasting: l → la → las → last → lasti → lastin → lasting
+late: l → la → lat → late
+later: l → la → lat → late → later
+latest: l → la → lat → late → lates → latest
+laughing: l → la → lau → laug → laugh → laughi → laughin → laughing
+laughter: l → la → lau → laug → laugh → laught → laughte → laughter
+launch: l → la → lau → laun → launc → launch
+lay: l → la → lay
+layflat: l → la → lay → layf → layfl → layfla → layflat
+layout: l → la → lay → layo → layou → layout
+le: l → le
+lead: l → le → lea → lead
+leadership: l → le → lea → lead → leade → leader → leaders → leadersh → leadershi → leadership
+leave: l → le → lea → leav → leave
+led: l → le → led
+leds: l → le → led → leds
+left: l → le → lef → left
+lehenga: l → le → leh → lehe → lehen → leheng → lehenga
+length: l → le → len → leng → lengt → length
+lens: l → le → len → lens
+lenses: l → le → len → lens → lense → lenses
+less: l → le → les → less
+lettering: l → le → let → lett → lette → letter → letteri → letterin → lettering
+lg: l → lg
+lifelong: l → li → lif → life → lifel → lifelo → lifelon → lifelong
+lifts: l → li → lif → lift → lifts
+light: l → li → lig → ligh → light
+lightbox: l → li → lig → ligh → light → lightb → lightbo → lightbox
+lighting: l → li → lig → ligh → light → lighti → lightin → lighting
+lights: l → li → lig → ligh → light → lights
+like: l → li → lik → like
+likely: l → li → lik → like → likel → likely
+limits: l → li → lim → limi → limit → limits
+line: l → li → lin → line
+lined: l → li → lin → line → lined
+linen: l → li → lin → line → linen
+lines: l → li → lin → line → lines
+link: l → li → lin → link
+links: l → li → lin → link → links
+list: l → li → lis → list
+listing: l → li → lis → list → listi → listin → listing
+lit: l → li → lit
+little: l → li → lit → litt → littl → little
+live: l → li → liv → live
+ll: l → ll
+local: l → lo → loc → loca → local
+located: l → lo → loc → loca → locat → locate → located
+location: l → lo → loc → loca → locat → locati → locatio → location
+locations: l → lo → loc → loca → locat → locati → locatio → location → locations
+locked: l → lo → loc → lock → locke → locked
+locking: l → lo → loc → lock → locki → lockin → locking
+logo: l → lo → log → logo
+long: l → lo → lon → long
+longer: l → lo → lon → long → longe → longer
+look: l → lo → loo → look
+lookbook: l → lo → loo → look → lookb → lookbo → lookboo → lookbook
+looking: l → lo → loo → look → looki → lookin → looking
+looks: l → lo → loo → look → looks
+lotus: l → lo → lot → lotu → lotus
+lovable: l → lo → lov → lova → lovab → lovabl → lovable
+love: l → lo → lov → love
+lovely: l → lo → lov → love → lovel → lovely
+low: l → lo → low
+luxury: l → lu → lux → luxu → luxur → luxury
+machinery: m → ma → mac → mach → machi → machin → machine → machiner → machinery
+made: m → ma → mad → made
+madurai: m → ma → mad → madu → madur → madura → madurai
+magazine: m → ma → mag → maga → magaz → magazi → magazin → magazine
+magenta: m → ma → mag → mage → magen → magent → magenta
+magi: m → ma → mag → magi
+mahal: m → ma → mah → maha → mahal
+main: m → ma → mai → main
+make: m → ma → mak → make
+makes: m → ma → mak → make → makes
+making: m → ma → mak → maki → makin → making
+manager: m → ma → man → mana → manag → manage → manager
+mandapam: m → ma → man → mand → manda → mandap → mandapa → mandapam
+mandapams: m → ma → man → mand → manda → mandap → mandapa → mandapam → mandapams
+mangalam: m → ma → man → mang → manga → mangal → mangala → mangalam
+mangalsutra: m → ma → man → mang → manga → mangal → mangals → mangalsu → mangalsut → mangalsutr → mangalsutra
+manual: m → ma → man → manu → manua → manual
+manufacturers: m → ma → man → manu → manuf → manufa → manufac → manufact → manufactu → manufactur → manufacture → manufacturer → manufacturers
+many: m → ma → man → many
+map: m → ma → map
+maps: m → ma → map → maps
+mark: m → ma → mar → mark
+marks: m → ma → mar → mark → marks
+maroon: m → ma → mar → maro → maroo → maroon
+marriage: m → ma → mar → marr → marri → marria → marriag → marriage
+marudhamalai: m → ma → mar → maru → marud → marudh → marudha → marudham → marudhama → marudhamal → marudhamala → marudhamalai
+match: m → ma → mat → matc → match
+matched: m → ma → mat → matc → match → matche → matched
+matching: m → ma → mat → matc → match → matchi → matchin → matching
+maternity: m → ma → mat → mate → mater → matern → materni → maternit → maternity
+matte: m → ma → mat → matt → matte
+may: m → ma → may
+measure: m → me → mea → meas → measu → measur → measure
+meet: m → me → mee → meet
+meeting: m → me → mee → meet → meeti → meetin → meeting
+meghala: m → me → meg → megh → megha → meghal → meghala
+mehndi: m → me → meh → mehn → mehnd → mehndi
+member: m → me → mem → memb → membe → member
+members: m → me → mem → memb → membe → member → members
+memorable: m → me → mem → memo → memor → memora → memorab → memorabl → memorable
+memories: m → me → mem → memo → memor → memori → memorie → memories
+memory: m → me → mem → memo → memor → memory
+menu: m → me → men → menu
+meridien: m → me → mer → meri → merid → meridi → meridie → meridien
+message: m → me → mes → mess → messa → messag → message
+midnight: m → mi → mid → midn → midni → midnig → midnigh → midnight
+might: m → mi → mig → migh → might
+milestone: m → mi → mil → mile → miles → milest → milesto → mileston → milestone
+milestones: m → mi → mil → mile → miles → milest → milesto → mileston → milestone → milestones
+mills: m → mi → mil → mill → mills
+min: m → mi → min
+miniature: m → mi → min → mini → minia → miniat → miniatu → miniatur → miniature
+minimal: m → mi → min → mini → minim → minima → minimal
+mint: m → mi → min → mint
+minute: m → mi → min → minu → minut → minute
+minutes: m → mi → min → minu → minut → minute → minutes
+mirror: m → mi → mir → mirr → mirro → mirror
+missed: m → mi → mis → miss → misse → missed
+mist: m → mi → mis → mist
+misty: m → mi → mis → mist → misty
+mix: m → mi → mix
+mobile: m → mo → mob → mobi → mobil → mobile
+model: m → mo → mod → mode → model
+modern: m → mo → mod → mode → moder → modern
+moisture: m → mo → moi → mois → moist → moistu → moistur → moisture
+moment: m → mo → mom → mome → momen → moment
+moments: m → mo → mom → mome → momen → moment → moments
+mon: m → mo → mon
+monochrome: m → mo → mon → mono → monoc → monoch → monochr → monochro → monochrom → monochrome
+monsoon: m → mo → mon → mons → monso → monsoo → monsoon
+month: m → mo → mon → mont → month
+months: m → mo → mon → mont → month → months
+moody: m → mo → moo → mood → moody
+moon: m → mo → moo → moon
+more: m → mo → mor → more
+morning: m → mo → mor → morn → morni → mornin → morning
+mornings: m → mo → mor → morn → morni → mornin → morning → mornings
+most: m → mo → mos → most
+mothers: m → mo → mot → moth → mothe → mother → mothers
+motion: m → mo → mot → moti → motio → motion
+mountain: m → mo → mou → moun → mount → mounta → mountai → mountain
+movement: m → mo → mov → move → movem → moveme → movemen → movement
+moves: m → mo → mov → move → moves
+moving: m → mo → mov → movi → movin → moving
+mr: m → mr
+much: m → mu → muc → much
+muhurtham: m → mu → muh → muhu → muhur → muhurt → muhurth → muhurtha → muhurtham
+muhurthams: m → mu → muh → muhu → muhur → muhurt → muhurth → muhurtha → muhurtham → muhurthams
+multi: m → mu → mul → mult → multi
+multiple: m → mu → mul → mult → multi → multip → multipl → multiple
+mum: m → mu → mum
+mundu: m → mu → mun → mund → mundu
+murugan: m → mu → mur → muru → murug → muruga → murugan
+musical: m → mu → mus → musi → music → musica → musical
+must: m → mu → mus → must
+mustard: m → mu → mus → must → musta → mustar → mustard
+my: m → my
+n: n
+nadu: n → na → nad → nadu
+nagar: n → na → nag → naga → nagar
+nagarajan: n → na → nag → naga → nagar → nagara → nagaraj → nagaraja → nagarajan
+nalangu: n → na → nal → nala → nalan → nalang → nalangu
+name: n → na → nam → name
+nantha: n → na → nan → nant → nanth → nantha
+natural: n → na → nat → natu → natur → natura → natural
+naturally: n → na → nat → natu → natur → natura → natural → naturall → naturally
+navigation: n → na → nav → navi → navig → naviga → navigat → navigati → navigatio → navigation
+navy: n → na → nav → navy
+nd: n → nd
+near: n → ne → nea → near
+nearby: n → ne → nea → near → nearb → nearby
+neck: n → ne → nec → neck
+necklace: n → ne → nec → neck → neckl → neckla → necklac → necklace
+need: n → ne → nee → need
+needing: n → ne → nee → need → needi → needin → needing
+needs: n → ne → nee → need → needs
+neelambur: n → ne → nee → neel → neela → neelam → neelamb → neelambu → neelambur
+neighborhoods: n → ne → nei → neig → neigh → neighb → neighbo → neighbor → neighborh → neighborho → neighborhoo → neighborhood → neighborhoods
+nest: n → ne → nes → nest
+nestles: n → ne → nes → nest → nestl → nestle → nestles
+neutral: n → ne → neu → neut → neutr → neutra → neutral
+never: n → ne → nev → neve → never
+new: n → ne → new
+newborn: n → ne → new → newb → newbo → newbor → newborn
+newborns: n → ne → new → newb → newbo → newbor → newborn → newborns
+newlywed: n → ne → new → newl → newly → newlyw → newlywe → newlywed
+next: n → ne → nex → next
+nichayathartham: n → ni → nic → nich → nicha → nichay → nichaya → nichayat → nichayath → nichayatha → nichayathar → nichayathart → nichayatharth → nichayathartha → nichayathartham
+night: n → ni → nig → nigh → night
+nikon: n → ni → nik → niko → nikon
+nominate: n → no → nom → nomi → nomin → nomina → nominat → nominate
+non: n → no → non
+not: n → no → not
+notice: n → no → not → noti → notic → notice
+november: n → no → nov → nove → novem → novemb → novembe → november
+number: n → nu → num → numb → numbe → number
+nursery: n → nu → nur → nurs → nurse → nurser → nursery
+occasion: o → oc → occ → occa → occas → occasi → occasio → occasion
+october: o → oc → oct → octo → octob → octobe → october
+of: o → of
+off: o → of → off
+offer: o → of → off → offe → offer
+office: o → of → off → offi → offic → office
+official: o → of → off → offi → offic → offici → officia → official
+often: o → of → oft → ofte → often
+old: o → ol → old
+older: o → ol → old → olde → older
+on: o → on
+once: o → on → onc → once
+one: o → on → one
+online: o → on → onl → onli → onlin → online
+only: o → on → onl → only
+ons: o → on → ons
+oonjal: o → oo → oon → oonj → oonja → oonjal
+ooty: o → oo → oot → ooty
+open: o → op → ope → open
+opening: o → op → ope → open → openi → openin → opening
+openings: o → op → ope → open → openi → openin → opening → openings
+optimized: o → op → opt → opti → optim → optimi → optimiz → optimize → optimized
+option: o → op → opt → opti → optio → option
+optional: o → op → opt → opti → optio → option → optiona → optional
+options: o → op → opt → opti → optio → option → options
+or: o → or
+orange: o → or → ora → oran → orang → orange
+order: o → or → ord → orde → order
+ordering: o → or → ord → orde → order → orderi → orderin → ordering
+organic: o → or → org → orga → organ → organi → organic
+organise: o → or → org → orga → organ → organi → organis → organise
+original: o → or → ori → orig → origi → origin → origina → original
+oru: o → or → oru
+other: o → ot → oth → othe → other
+our: o → ou → our
+out: o → ou → out
+outdoor: o → ou → out → outd → outdo → outdoo → outdoor
+outfit: o → ou → out → outf → outfi → outfit
+outfits: o → ou → out → outf → outfi → outfit → outfits
+outlast: o → ou → out → outl → outla → outlas → outlast
+outside: o → ou → out → outs → outsi → outsid → outside
+outstanding: o → ou → out → outs → outst → outsta → outstan → outstand → outstandi → outstandin → outstanding
+outstation: o → ou → out → outs → outst → outsta → outstat → outstati → outstatio → outstation
+over: o → ov → ove → over
+overall: o → ov → ove → over → overa → overal → overall
+overhead: o → ov → ove → over → overh → overhe → overhea → overhead
+overlap: o → ov → ove → over → overl → overla → overlap
+overlapping: o → ov → ove → over → overl → overla → overlap → overlapp → overlappi → overlappin → overlapping
+overlooks: o → ov → ove → over → overl → overlo → overloo → overlook → overlooks
+overnight: o → ov → ove → over → overn → overni → overnig → overnigh → overnight
+owner: o → ow → own → owne → owner
+paced: p → pa → pac → pace → paced
+pack: p → pa → pac → pack
+package: p → pa → pac → pack → packa → packag → package
+packages: p → pa → pac → pack → packa → packag → package → packages
+page: p → pa → pag → page
+pages: p → pa → pag → page → pages
+pair: p → pa → pai → pair
+paired: p → pa → pai → pair → paire → paired
+pairs: p → pa → pai → pair → pairs
+pale: p → pa → pal → pale
+palladam: p → pa → pal → pall → palla → pallad → pallada → palladam
+palms: p → pa → pal → palm → palms
+parent: p → pa → par → pare → paren → parent
+parents: p → pa → par → pare → paren → parent → parents
+particular: p → pa → par → part → parti → partic → particu → particul → particula → particular
+passion: p → pa → pas → pass → passi → passio → passion
+passport: p → pa → pas → pass → passp → passpo → passpor → passport
+past: p → pa → pas → past
+pastel: p → pa → pas → past → paste → pastel
+path: p → pa → pat → path
+patient: p → pa → pat → pati → patie → patien → patient
+patterned: p → pa → pat → patt → patte → patter → pattern → patterne → patterned
+pattu: p → pa → pat → patt → pattu
+pause: p → pa → pau → paus → pause
+pavadai: p → pa → pav → pava → pavad → pavada → pavadai
+peaceful: p → pe → pea → peac → peace → peacef → peacefu → peaceful
+peacock: p → pe → pea → peac → peaco → peacoc → peacock
+peek: p → pe → pee → peek
+peeks: p → pe → pee → peek → peeks
+peelamedu: p → pe → pee → peel → peela → peelam → peelame → peelamed → peelamedu
+people: p → pe → peo → peop → peopl → people
+per: p → pe → per
+perfection: p → pe → per → perf → perfe → perfec → perfect → perfecti → perfectio → perfection
+perfume: p → pe → per → perf → perfu → perfum → perfume
+permission: p → pe → per → perm → permi → permis → permiss → permissi → permissio → permission
+permitted: p → pe → per → perm → permi → permit → permitt → permitte → permitted
+person: p → pe → per → pers → perso → person
+personalised: p → pe → per → pers → perso → person → persona → personal → personali → personalis → personalise → personalised
+personalized: p → pe → per → pers → perso → person → persona → personal → personali → personaliz → personalize → personalized
+perspectives: p → pe → per → pers → persp → perspe → perspec → perspect → perspecti → perspectiv → perspective → perspectives
+perundurai: p → pe → per → peru → perun → perund → perundu → perundur → perundura → perundurai
+petals: p → pe → pet → peta → petal → petals
+phone: p → ph → pho → phon → phone
+photo: p → ph → pho → phot → photo
+photobooks: p → ph → pho → phot → photo → photob → photobo → photoboo → photobook → photobooks
+photograph: p → ph → pho → phot → photo → photog → photogr → photogra → photograp → photograph
+photographed: p → ph → pho → phot → photo → photog → photogr → photogra → photograp → photograph → photographe → photographed
+photographer: p → ph → pho → phot → photo → photog → photogr → photogra → photograp → photograph → photographe → photographer
+photographers: p → ph → pho → phot → photo → photog → photogr → photogra → photograp → photograph → photographe → photographer → photographers
+photographing: p → ph → pho → phot → photo → photog → photogr → photogra → photograp → photograph → photographi → photographin → photographing
+photographs: p → ph → pho → phot → photo → photog → photogr → photogra → photograp → photograph → photographs
+photography: p → ph → pho → phot → photo → photog → photogr → photogra → photograp → photograph → photography
+photos: p → ph → pho → phot → photo → photos
+photosheet: p → ph → pho → phot → photo → photos → photosh → photoshe → photoshee → photosheet
+photoshoot: p → ph → pho → phot → photo → photos → photosh → photosho → photoshoo → photoshoot
+physical: p → ph → phy → phys → physi → physic → physica → physical
+pick: p → pi → pic → pick
+picture: p → pi → pic → pict → pictu → pictur → picture
+pictures: p → pi → pic → pict → pictu → pictur → picture → pictures
+piercing: p → pi → pie → pier → pierc → pierci → piercin → piercing
+pillar: p → pi → pil → pill → pilla → pillar
+pillars: p → pi → pil → pill → pilla → pillar → pillars
+pin: p → pi → pin
+pink: p → pi → pin → pink
+place: p → pl → pla → plac → place
+plain: p → pl → pla → plai → plain
+plan: p → pl → pla → plan
+planning: p → pl → pla → plan → plann → planni → plannin → planning
+plans: p → pl → pla → plan → plans
+plastic: p → pl → pla → plas → plast → plasti → plastic
+play: p → pl → pla → play
+playable: p → pl → pla → play → playa → playab → playabl → playable
+playful: p → pl → pla → play → playf → playfu → playful
+playing: p → pl → pla → play → playi → playin → playing
+pleasing: p → pl → ple → plea → pleas → pleasi → pleasin → pleasing
+plus: p → pl → plu → plus
+pm: p → pm
+pn: p → pn
+pockets: p → po → poc → pock → pocke → pocket → pockets
+point: p → po → poi → poin → point
+pollachi: p → po → pol → poll → polla → pollac → pollach → pollachi
+pool: p → po → poo → pool
+popular: p → po → pop → popu → popul → popula → popular
+portable: p → po → por → port → porta → portab → portabl → portable
+portfolio: p → po → por → port → portf → portfo → portfol → portfoli → portfolio
+portrait: p → po → por → port → portr → portra → portrai → portrait
+portraits: p → po → por → port → portr → portra → portrai → portrait → portraits
+pose: p → po → pos → pose
+poses: p → po → pos → pose → poses
+posing: p → po → pos → posi → posin → posing
+post: p → po → pos → post
+practical: p → pr → pra → prac → pract → practi → practic → practica → practical
+pradeep: p → pr → pra → prad → prade → pradee → pradeep
+prasanth: p → pr → pra → pras → prasa → prasan → prasant → prasanth
+pre: p → pr → pre
+precincts: p → pr → pre → prec → preci → precin → precinc → precinct → precincts
+precision: p → pr → pre → prec → preci → precis → precisi → precisio → precision
+prefer: p → pr → pre → pref → prefe → prefer
+preferred: p → pr → pre → pref → prefe → prefer → preferr → preferre → preferred
+premium: p → pr → pre → prem → premi → premiu → premium
+prep: p → pr → pre → prep
+preparations: p → pr → pre → prep → prepa → prepar → prepara → preparat → preparati → preparatio → preparation → preparations
+prepare: p → pr → pre → prep → prepa → prepar → prepare
+prepared: p → pr → pre → prep → prepa → prepar → prepare → prepared
+present: p → pr → pre → pres → prese → presen → present
+presentation: p → pr → pre → pres → prese → presen → present → presenta → presentat → presentati → presentatio → presentation
+preserves: p → pr → pre → pres → prese → preser → preserv → preserve → preserves
+preserving: p → pr → pre → pres → prese → preser → preserv → preservi → preservin → preserving
+presets: p → pr → pre → pres → prese → preset → presets
+previous: p → pr → pre → prev → previ → previo → previou → previous
+price: p → pr → pri → pric → price
+prices: p → pr → pri → pric → price → prices
+pricing: p → pr → pri → pric → prici → pricin → pricing
+priests: p → pr → pri → prie → pries → priest → priests
+primary: p → pr → pri → prim → prima → primar → primary
+prime: p → pr → pri → prim → prime
+print: p → pr → pri → prin → print
+printed: p → pr → pri → prin → print → printe → printed
+printing: p → pr → pri → prin → print → printi → printin → printing
+prints: p → pr → pri → prin → print → prints
+prior: p → pr → pri → prio → prior
+priority: p → pr → pri → prio → prior → priori → priorit → priority
+private: p → pr → pri → priv → priva → privat → private
+pro: p → pr → pro
+procession: p → pr → pro → proc → proce → proces → process → processi → processio → procession
+producing: p → pr → pro → prod → produ → produc → produci → producin → producing
+product: p → pr → pro → prod → produ → produc → product
+production: p → pr → pro → prod → produ → produc → product → producti → productio → production
+products: p → pr → pro → prod → produ → produc → product → products
+profession: p → pr → pro → prof → profe → profes → profess → professi → professio → profession
+professional: p → pr → pro → prof → profe → profes → profess → professi → professio → profession → professiona → professional
+profile: p → pr → pro → prof → profi → profil → profile
+project: p → pr → pro → proj → proje → projec → project
+promise: p → pr → pro → prom → promi → promis → promise
+proof: p → pr → pro → proo → proof
+proprietor: p → pr → pro → prop → propr → propri → proprie → propriet → proprieto → proprietor
+props: p → pr → pro → prop → props
+provide: p → pr → pro → prov → provi → provid → provide
+puberty: p → pu → pub → pube → puber → pubert → puberty
+puram: p → pu → pur → pura → puram
+pure: p → pu → pur → pure
+purple: p → pu → pur → purp → purpl → purple
+quality: q → qu → qua → qual → quali → qualit → quality
+questions: q → qu → que → ques → quest → questi → questio → question → questions
+queue: q → qu → que → queu → queue
+quick: q → qu → qui → quic → quick
+quiet: q → qu → qui → quie → quiet
+quieter: q → qu → qui → quie → quiet → quiete → quieter
+quotation: q → qu → quo → quot → quota → quotat → quotati → quotatio → quotation
+quotations: q → qu → quo → quot → quota → quotat → quotati → quotatio → quotation → quotations
+quote: q → qu → quo → quot → quote
+quotes: q → qu → quo → quot → quote → quotes
+r: r
+race: r → ra → rac → race
+rainbow: r → ra → rai → rain → rainb → rainbo → rainbow
+rains: r → ra → rai → rain → rains
+ramalinga: r → ra → ram → rama → ramal → ramali → ramalin → ramaling → ramalinga
+range: r → ra → ran → rang → range
+ranjith: r → ra → ran → ranj → ranji → ranjit → ranjith
+rated: r → ra → rat → rate → rated
+rather: r → ra → rat → rath → rathe → rather
+ravi: r → ra → rav → ravi
+raw: r → ra → raw
+re: r → re
+read: r → re → rea → read
+ready: r → re → rea → read → ready
+real: r → re → rea → real
+realy: r → re → rea → real → realy
+receive: r → re → rec → rece → recei → receiv → receive
+received: r → re → rec → rece → recei → receiv → receive → received
+recent: r → re → rec → rece → recen → recent
+reception: r → re → rec → rece → recep → recept → recepti → receptio → reception
+receptions: r → re → rec → rece → recep → recept → recepti → receptio → reception → receptions
+recommend: r → re → rec → reco → recom → recomm → recomme → recommen → recommend
+recorded: r → re → rec → reco → recor → record → recorde → recorded
+recording: r → re → rec → reco → recor → record → recordi → recordin → recording
+red: r → re → red
+redundancy: r → re → red → redu → redun → redund → redunda → redundan → redundanc → redundancy
+reel: r → re → ree → reel
+reels: r → re → ree → reel → reels
+reflections: r → re → ref → refl → refle → reflec → reflect → reflecti → reflectio → reflection → reflections
+reflective: r → re → ref → refl → refle → reflec → reflect → reflecti → reflectiv → reflective
+regency: r → re → reg → rege → regen → regenc → regency
+regions: r → re → reg → regi → regio → region → regions
+regularly: r → re → reg → regu → regul → regula → regular → regularl → regularly
+related: r → re → rel → rela → relat → relate → related
+relative: r → re → rel → rela → relat → relati → relativ → relative
+relatives: r → re → rel → rela → relat → relati → relativ → relative → relatives
+relaxed: r → re → rel → rela → relax → relaxe → relaxed
+request: r → re → req → requ → reque → reques → request
+required: r → re → req → requ → requi → requir → require → required
+requirements: r → re → req → requ → requi → requir → require → requirem → requireme → requiremen → requirement → requirements
+requires: r → re → req → requ → requi → requir → require → requires
+res: r → re → res
+reservoir: r → re → res → rese → reser → reserv → reservo → reservoi → reservoir
+residency: r → re → res → resi → resid → reside → residen → residenc → residency
+resist: r → re → res → resi → resis → resist
+resistant: r → re → res → resi → resis → resist → resista → resistan → resistant
+resolution: r → re → res → reso → resol → resolu → resolut → resoluti → resolutio → resolution
+resources: r → re → res → reso → resou → resour → resourc → resource → resources
+response: r → re → res → resp → respo → respon → respons → response
+rest: r → re → res → rest
+restoration: r → re → res → rest → resto → restor → restora → restorat → restorati → restoratio → restoration
+restricted: r → re → res → rest → restr → restri → restric → restrict → restricte → restricted
+restrictions: r → re → res → rest → restr → restri → restric → restrict → restricti → restrictio → restriction → restrictions
+rests: r → re → res → rest → rests
+result: r → re → res → resu → resul → result
+results: r → re → res → resu → resul → result → results
+retail: r → re → ret → reta → retai → retail
+retouched: r → re → ret → reto → retou → retouc → retouch → retouche → retouched
+retouching: r → re → ret → reto → retou → retouc → retouch → retouchi → retouchin → retouching
+reunion: r → re → reu → reun → reuni → reunio → reunion
+review: r → re → rev → revi → revie → review
+reviews: r → re → rev → revi → revie → review → reviews
+rich: r → ri → ric → rich
+rig: r → ri → rig
+right: r → ri → rig → righ → right
+ring: r → ri → rin → ring
+rings: r → ri → rin → ring → rings
+ritual: r → ri → rit → ritu → ritua → ritual
+rituals: r → ri → rit → ritu → ritua → ritual → rituals
+road: r → ro → roa → road
+romantic: r → ro → rom → roma → roman → romant → romanti → romantic
+rows: r → ro → row → rows
+royal: r → ro → roy → roya → royal
+rs: r → rs
+running: r → ru → run → runn → runni → runnin → running
+rush: r → ru → rus → rush
+rushed: r → ru → rus → rush → rushe → rushed
+s: s
+sacred: s → sa → sac → sacr → sacre → sacred
+safe: s → sa → saf → safe
+saibaba: s → sa → sai → saib → saiba → saibab → saibaba
+salem: s → sa → sal → sale → salem
+same: s → sa → sam → same
+saminathan: s → sa → sam → sami → samin → samina → saminat → saminath → saminatha → saminathan
+sample: s → sa → sam → samp → sampl → sample
+samples: s → sa → sam → samp → sampl → sample → samples
+sangameswarar: s → sa → san → sang → sanga → sangam → sangame → sangames → sangamesw → sangameswa → sangameswar → sangameswara → sangameswarar
+santa: s → sa → san → sant → santa
+saptapadi: s → sa → sap → sapt → sapta → saptap → saptapa → saptapad → saptapadi
+saravanampatti: s → sa → sar → sara → sarav → sarava → saravan → saravana → saravanam → saravanamp → saravanampa → saravanampat → saravanampatt → saravanampatti
+saree: s → sa → sar → sare → saree
+sarees: s → sa → sar → sare → saree → sarees
+satisfied: s → sa → sat → sati → satis → satisf → satisfi → satisfie → satisfied
+save: s → sa → sav → save
+say: s → sa → say
+scenes: s → sc → sce → scen → scene → scenes
+scenic: s → sc → sce → scen → sceni → scenic
+schedule: s → sc → sch → sche → sched → schedu → schedul → schedule
+scheduling: s → sc → sch → sche → sched → schedu → schedul → scheduli → schedulin → scheduling
+school: s → sc → sch → scho → schoo → school
+scout: s → sc → sco → scou → scout
+screen: s → sc → scr → scre → scree → screen
+scroll: s → sc → scr → scro → scrol → scroll
+seamless: s → se → sea → seam → seaml → seamle → seamles → seamless
+seams: s → se → sea → seam → seams
+seated: s → se → sea → seat → seate → seated
+seating: s → se → sea → seat → seati → seatin → seating
+second: s → se → sec → seco → secon → second
+see: s → se → see
+seeing: s → se → see → seei → seein → seeing
+seek: s → se → see → seek
+seemantham: s → se → see → seem → seema → seeman → seemant → seemanth → seemantha → seemantham
+select: s → se → sel → sele → selec → select
+selected: s → se → sel → sele → selec → select → selecte → selected
+selection: s → se → sel → sele → selec → select → selecti → selectio → selection
+selvakumar: s → se → sel → selv → selva → selvak → selvaku → selvakum → selvakuma → selvakumar
+send: s → se → sen → send
+separate: s → se → sep → sepa → separ → separa → separat → separate
+separately: s → se → sep → sepa → separ → separa → separat → separate → separatel → separately
+september: s → se → sep → sept → septe → septem → septemb → septembe → september
+sequined: s → se → seq → sequ → sequi → sequin → sequine → sequined
+service: s → se → ser → serv → servi → servic → service
+services: s → se → ser → serv → servi → servic → service → services
+serving: s → se → ser → serv → servi → servin → serving
+session: s → se → ses → sess → sessi → sessio → session
+sessions: s → se → ses → sess → sessi → sessio → session → sessions
+set: s → se → set
+sets: s → se → set → sets
+setup: s → se → set → setu → setup
+setups: s → se → set → setu → setup → setups
+shaded: s → sh → sha → shad → shade → shaded
+shades: s → sh → sha → shad → shade → shades
+shaft: s → sh → sha → shaf → shaft
+shape: s → sh → sha → shap → shape
+share: s → sh → sha → shar → share
+sharing: s → sh → sha → shar → shari → sharin → sharing
+sharp: s → sh → sha → shar → sharp
+sharpness: s → sh → sha → shar → sharp → sharpn → sharpne → sharpnes → sharpness
+shawl: s → sh → sha → shaw → shawl
+sheet: s → sh → she → shee → sheet
+sheets: s → sh → she → shee → sheet → sheets
+sherwani: s → sh → she → sher → sherw → sherwa → sherwan → sherwani
+shines: s → sh → shi → shin → shine → shines
+shirt: s → sh → shi → shir → shirt
+shoba: s → sh → sho → shob → shoba
+shoes: s → sh → sho → shoe → shoes
+shoot: s → sh → sho → shoo → shoot
+shooting: s → sh → sho → shoo → shoot → shooti → shootin → shooting
+shoots: s → sh → sho → shoo → shoot → shoots
+shop: s → sh → sho → shop
+short: s → sh → sho → shor → short
+shorts: s → sh → sho → shor → short → shorts
+shot: s → sh → sho → shot
+shots: s → sh → sho → shot → shots
+should: s → sh → sho → shou → shoul → should
+shoulders: s → sh → sho → shou → shoul → should → shoulde → shoulder → shoulders
+show: s → sh → sho → show
+showcase: s → sh → sho → show → showc → showca → showcas → showcase
+shower: s → sh → sho → show → showe → shower
+showers: s → sh → sho → show → showe → shower → showers
+showroom: s → sh → sho → show → showr → showro → showroo → showroom
+showrooms: s → sh → sho → show → showr → showro → showroo → showroom → showrooms
+shows: s → sh → sho → show → shows
+shree: s → sh → shr → shre → shree
+sibling: s → si → sib → sibl → sibli → siblin → sibling
+siblings: s → si → sib → sibl → sibli → siblin → sibling → siblings
+side: s → si → sid → side
+sight: s → si → sig → sigh → sight
+signature: s → si → sig → sign → signa → signat → signatu → signatur → signature
+silhouette: s → si → sil → silh → silho → silhou → silhoue → silhouet → silhouett → silhouette
+silhouetted: s → si → sil → silh → silho → silhou → silhoue → silhouet → silhouett → silhouette → silhouetted
+silhouettes: s → si → sil → silh → silho → silhou → silhoue → silhouet → silhouett → silhouette → silhouettes
+silk: s → si → sil → silk
+similar: s → si → sim → simi → simil → simila → similar
+simple: s → si → sim → simp → simpl → simple
+simultaneously: s → si → sim → simu → simul → simult → simulta → simultan → simultane → simultaneo → simultaneou → simultaneous → simultaneousl → simultaneously
+since: s → si → sin → sinc → since
+singanallur: s → si → sin → sing → singa → singan → singana → singanal → singanall → singanallu → singanallur
+single: s → si → sin → sing → singl → single
+site: s → si → sit → site
+sits: s → si → sit → sits
+sitting: s → si → sit → sitt → sitti → sittin → sitting
+siva: s → si → siv → siva
+size: s → si → siz → size
+skilled: s → sk → ski → skil → skill → skille → skilled
+skin: s → sk → ski → skin
+skip: s → sk → ski → skip
+skirt: s → sk → ski → skir → skirt
+sleeping: s → sl → sle → slee → sleep → sleepi → sleepin → sleeping
+sleeve: s → sl → sle → slee → sleev → sleeve
+slide: s → sl → sli → slid → slide
+slides: s → sl → sli → slid → slide → slides
+slideshow: s → sl → sli → slid → slide → slides → slidesh → slidesho → slideshow
+slots: s → sl → slo → slot → slots
+slow: s → sl → slo → slow
+small: s → sm → sma → smal → small
+smile: s → sm → smi → smil → smile
+smiles: s → sm → smi → smil → smile → smiles
+smiling: s → sm → smi → smil → smili → smilin → smiling
+smoothed: s → sm → smo → smoo → smoot → smooth → smoothe → smoothed
+smoothly: s → sm → smo → smoo → smoot → smooth → smoothl → smoothly
+sneak: s → sn → sne → snea → sneak
+so: s → so
+social: s → so → soc → soci → socia → social
+sofa: s → so → sof → sofa
+soft: s → so → sof → soft
+softly: s → so → sof → soft → softl → softly
+son: s → so → son
+song: s → so → son → song
+songs: s → so → son → song → songs
+sound: s → so → sou → soun → sound
+south: s → so → sou → sout → south
+sowdeswari: s → so → sow → sowd → sowde → sowdes → sowdesw → sowdeswa → sowdeswar → sowdeswari
+space: s → sp → spa → spac → space
+spans: s → sp → spa → span → spans
+spare: s → sp → spa → spar → spare
+sparkle: s → sp → spa → spar → spark → sparkl → sparkle
+special: s → sp → spe → spec → speci → specia → special
+speech: s → sp → spe → spee → speec → speech
+split: s → sp → spl → spli → split
+spot: s → sp → spo → spot
+spotlights: s → sp → spo → spot → spotl → spotli → spotlig → spotligh → spotlight → spotlights
+spots: s → sp → spo → spot → spots
+spread: s → sp → spr → spre → sprea → spread
+spreads: s → sp → spr → spre → sprea → spread → spreads
+sri: s → sr → sri
+stabilization: s → st → sta → stab → stabi → stabil → stabili → stabiliz → stabiliza → stabilizat → stabilizati → stabilizatio → stabilization
+stabilized: s → st → sta → stab → stabi → stabil → stabili → stabiliz → stabilize → stabilized
+stacked: s → st → sta → stac → stack → stacke → stacked
+stage: s → st → sta → stag → stage
+stages: s → st → sta → stag → stage → stages
+stall: s → st → sta → stal → stall
+stand: s → st → sta → stan → stand
+standing: s → st → sta → stan → stand → standi → standin → standing
+stars: s → st → sta → star → stars
+start: s → st → sta → star → start
+starting: s → st → sta → star → start → starti → startin → starting
+starts: s → st → sta → star → start → starts
+stay: s → st → sta → stay
+stayed: s → st → sta → stay → staye → stayed
+step: s → st → ste → step
+stepping: s → st → ste → step → stepp → steppi → steppin → stepping
+steps: s → st → ste → step → steps
+still: s → st → sti → stil → still
+stills: s → st → sti → stil → still → stills
+stitching: s → st → sti → stit → stitc → stitch → stitchi → stitchin → stitching
+stock: s → st → sto → stoc → stock
+stone: s → st → sto → ston → stone
+stories: s → st → sto → stor → stori → storie → stories
+story: s → st → sto → stor → story
+storytellers: s → st → sto → stor → story → storyt → storyte → storytel → storytell → storytelle → storyteller → storytellers
+storytelling: s → st → sto → stor → story → storyt → storyte → storytel → storytell → storytelli → storytellin → storytelling
+straight: s → st → str → stra → strai → straig → straigh → straight
+streets: s → st → str → stre → stree → street → streets
+strings: s → st → str → stri → strin → string → strings
+strongly: s → st → str → stro → stron → strong → strongl → strongly
+studio: s → st → stu → stud → studi → studio
+studios: s → st → stu → stud → studi → studio → studios
+stunning: s → st → stu → stun → stunn → stunni → stunnin → stunning
+style: s → st → sty → styl → style
+styled: s → st → sty → styl → style → styled
+styles: s → st → sty → styl → style → styles
+submit: s → su → sub → subm → submi → submit
+such: s → su → suc → such
+suit: s → su → sui → suit
+suite: s → su → sui → suit → suite
+summary: s → su → sum → summ → summa → summar → summary
+summit: s → su → sum → summ → summi → summit
+sun: s → su → sun
+sunglasses: s → su → sun → sung → sungl → sungla → sunglas → sunglass → sunglasse → sunglasses
+sunlight: s → su → sun → sunl → sunli → sunlig → sunligh → sunlight
+sunlit: s → su → sun → sunl → sunli → sunlit
+sunrise: s → su → sun → sunr → sunri → sunris → sunrise
+supplies: s → su → sup → supp → suppl → suppli → supplie → supplies
+suppose: s → su → sup → supp → suppo → suppos → suppose
+sure: s → su → sur → sure
+surface: s → su → sur → surf → surfa → surfac → surface
+surroundings: s → su → sur → surr → surro → surrou → surroun → surround → surroundi → surroundin → surrounding → surroundings
+swaddled: s → sw → swa → swad → swadd → swaddl → swaddle → swaddled
+swamy: s → sw → swa → swam → swamy
+swatch: s → sw → swa → swat → swatc → swatch
+swipe: s → sw → swi → swip → swipe
+switched: s → sw → swi → swit → switc → switch → switche → switched
+systems: s → sy → sys → syst → syste → system → systems
+t: t
+table: t → ta → tab → tabl → table
+tailored: t → ta → tai → tail → tailo → tailor → tailore → tailored
+take: t → ta → tak → take
+takes: t → ta → tak → take → takes
+taking: t → ta → tak → taki → takin → taking
+talent: t → ta → tal → tale → talen → talent
+talented: t → ta → tal → tale → talen → talent → talente → talented
+tamil: t → ta → tam → tami → tamil
+tap: t → ta → tap
+tasting: t → ta → tas → tast → tasti → tastin → tasting
+tea: t → te → tea
+teal: t → te → tea → teal
+team: t → te → tea → team
+teams: t → te → tea → team → teams
+tearable: t → te → tea → tear → teara → tearab → tearabl → tearable
+tears: t → te → tea → tear → tears
+teaser: t → te → tea → teas → tease → teaser
+teasers: t → te → tea → teas → tease → teaser → teasers
+tech: t → te → tec → tech
+technology: t → te → tec → tech → techn → techno → technol → technolo → technolog → technology
+tell: t → te → tel → tell
+temple: t → te → tem → temp → templ → temple
+test: t → te → tes → test
+testimonial: t → te → tes → test → testi → testim → testimo → testimon → testimoni → testimonia → testimonial
+testing: t → te → tes → test → testi → testin → testing
+textile: t → te → tex → text → texti → textil → textile
+texture: t → te → tex → text → textu → textur → texture
+textured: t → te → tex → text → textu → textur → texture → textured
+thaali: t → th → tha → thaa → thaal → thaali
+than: t → th → tha → than
+thank: t → th → tha → than → thank
+thanks: t → th → tha → than → thank → thanks
+that: t → th → tha → that
+the: t → th → the
+theater: t → th → the → thea → theat → theate → theater
+their: t → th → the → thei → their
+them: t → th → the → them
+theme: t → th → the → them → theme
+themed: t → th → the → them → theme → themed
+themes: t → th → the → them → theme → themes
+then: t → th → the → then
+theri: t → th → the → ther → theri
+these: t → th → the → thes → these
+they: t → th → the → they
+thin: t → th → thi → thin
+thindal: t → th → thi → thin → thind → thinda → thindal
+things: t → th → thi → thin → thing → things
+thirumana: t → th → thi → thir → thiru → thirum → thiruma → thiruman → thirumana
+this: t → th → thi → this
+thousand: t → th → tho → thou → thous → thousa → thousan → thousand
+three: t → th → thr → thre → three
+through: t → th → thr → thro → throu → throug → through
+tier: t → ti → tie → tier
+tiled: t → ti → til → tile → tiled
+time: t → ti → tim → time
+timeless: t → ti → tim → time → timel → timele → timeles → timeless
+timely: t → ti → tim → time → timel → timely
+times: t → ti → tim → time → times
+timing: t → ti → tim → timi → timin → timing
+tip: t → ti → tip
+tips: t → ti → tip → tips
+tiruppur: t → ti → tir → tiru → tirup → tirupp → tiruppu → tiruppur
+tirupur: t → ti → tir → tiru → tirup → tirupu → tirupur
+to: t → to
+toddler: t → to → tod → todd → toddl → toddle → toddler
+together: t → to → tog → toge → toget → togeth → togethe → together
+tone: t → to → ton → tone
+tones: t → to → ton → tone → tones
+too: t → to → too
+top: t → to → top
+total: t → to → tot → tota → total
+totaling: t → to → tot → tota → total → totali → totalin → totaling
+towards: t → to → tow → towa → towar → toward → towards
+tower: t → to → tow → towe → tower
+towers: t → to → tow → towe → tower → towers
+town: t → to → tow → town
+trade: t → tr → tra → trad → trade
+traditional: t → tr → tra → trad → tradi → tradit → traditi → traditio → tradition → traditiona → traditional
+traditions: t → tr → tra → trad → tradi → tradit → traditi → traditio → tradition → traditions
+traffic: t → tr → tra → traf → traff → traffi → traffic
+transparent: t → tr → tra → tran → trans → transp → transpa → transpar → transpare → transparen → transparent
+travel: t → tr → tra → trav → trave → travel
+travels: t → tr → tra → trav → trave → travel → travels
+tree: t → tr → tre → tree
+trees: t → tr → tre → tree → trees
+tricky: t → tr → tri → tric → trick → tricky
+true: t → tr → tru → true
+trusted: t → tr → tru → trus → trust → truste → trusted
+ts08: t → ts → ts0 → ts08
+tube: t → tu → tub → tube
+tulle: t → tu → tul → tull → tulle
+tunnel: t → tu → tun → tunn → tunne → tunnel
+tup: t → tu → tup
+turn: t → tu → tur → turn
+turnaround: t → tu → tur → turn → turna → turnar → turnaro → turnarou → turnaroun → turnaround
+turquoise: t → tu → tur → turq → turqu → turquo → turquoi → turquois → turquoise
+tv: t → tv
+twin: t → tw → twi → twin
+two: t → tw → two
+tying: t → ty → tyi → tyin → tying
+typically: t → ty → typ → typi → typic → typica → typical → typicall → typically
+typography: t → ty → typ → typo → typog → typogr → typogra → typograp → typograph → typography
+u: u
+udumalpet: u → ud → udu → udum → uduma → udumal → udumalp → udumalpe → udumalpet
+uncluttered: u → un → unc → uncl → unclu → unclut → unclutt → unclutte → unclutter → uncluttere → uncluttered
+uncrowded: u → un → unc → uncr → uncro → uncrow → uncrowd → uncrowde → uncrowded
+under: u → un → und → unde → under
+undoubtedly: u → un → und → undo → undou → undoub → undoubt → undoubte → undoubted → undoubtedl → undoubtedly
+unedited: u → un → une → uned → unedi → unedit → unedite → unedited
+unfold: u → un → unf → unfo → unfol → unfold
+unhurried: u → un → unh → unhu → unhur → unhurr → unhurri → unhurrie → unhurried
+uninterrupted: u → un → uni → unin → unint → uninte → uninter → uninterr → uninterru → uninterrup → uninterrupt → uninterrupte → uninterrupted
+unique: u → un → uni → uniq → uniqu → unique
+unlimited: u → un → unl → unli → unlim → unlimi → unlimit → unlimite → unlimited
+unmute: u → un → unm → unmu → unmut → unmute
+unscripted: u → un → uns → unsc → unscr → unscri → unscrip → unscript → unscripte → unscripted
+until: u → un → unt → unti → until
+up: u → up
+updated: u → up → upd → upda → updat → update → updated
+upfront: u → up → upf → upfr → upfro → upfron → upfront
+ups: u → up → ups
+ur: u → ur
+us: u → us
+use: u → us → use
+used: u → us → use → used
+useful: u → us → use → usef → usefu → useful
+uses: u → us → use → uses
+using: u → us → usi → usin → using
+usual: u → us → usu → usua → usual
+usually: u → us → usu → usua → usual → usuall → usually
+uv: u → uv
+uyir: u → uy → uyi → uyir
+v: v
+valaikappu: v → va → val → vala → valai → valaik → valaika → valaikap → valaikapp → valaikappu
+variants: v → va → var → vari → varia → varian → variant → variants
+vasu: v → va → vas → vasu
+vb: v → vb
+veerapandi: v → ve → vee → veer → veera → veerap → veerapa → veerapan → veerapand → veerapandi
+velalar: v → ve → vel → vela → velal → velala → velalar
+velampalayam: v → ve → vel → vela → velam → velamp → velampa → velampal → velampala → velampalay → velampalaya → velampalayam
+velan: v → ve → vel → vela → velan
+venue: v → ve → ven → venu → venue
+venues: v → ve → ven → venu → venue → venues
+veranda: v → ve → ver → vera → veran → verand → veranda
+verified: v → ve → ver → veri → verif → verifi → verifie → verified
+verify: v → ve → ver → veri → verif → verify
+vertical: v → ve → ver → vert → verti → vertic → vertica → vertical
+very: v → ve → ver → very
+veshti: v → ve → ves → vesh → vesht → veshti
+vest: v → ve → ves → vest
+via: v → vi → via
+vibrant: v → vi → vib → vibr → vibra → vibran → vibrant
+video: v → vi → vid → vide → video
+videographer: v → vi → vid → vide → video → videog → videogr → videogra → videograp → videograph → videographe → videographer
+videographers: v → vi → vid → vide → video → videog → videogr → videogra → videograp → videograph → videographe → videographer → videographers
+videography: v → vi → vid → vide → video → videog → videogr → videogra → videograp → videograph → videography
+videos: v → vi → vid → vide → video → videos
+view: v → vi → vie → view
+viewpoints: v → vi → vie → view → viewp → viewpo → viewpoi → viewpoin → viewpoint → viewpoints
+views: v → vi → vie → view → views
+vintage: v → vi → vin → vint → vinta → vintag → vintage
+vip: v → vi → vip
+visa: v → vi → vis → visa
+vision: v → vi → vis → visi → visio → vision
+visit: v → vi → vis → visi → visit
+visiting: v → vi → vis → visi → visit → visiti → visitin → visiting
+visitors: v → vi → vis → visi → visit → visito → visitor → visitors
+visits: v → vi → vis → visi → visit → visits
+visual: v → vi → vis → visu → visua → visual
+visweswara: v → vi → vis → visw → viswe → viswes → viswesw → visweswa → visweswar → visweswara
+vivanta: v → vi → viv → viva → vivan → vivant → vivanta
+vratham: v → vr → vra → vrat → vrath → vratha → vratham
+vunnoda: v → vu → vun → vunn → vunno → vunnod → vunnoda
+wagon: w → wa → wag → wago → wagon
+walk: w → wa → wal → walk
+walking: w → wa → wal → walk → walki → walkin → walking
+wall: w → wa → wal → wall
+want: w → wa → wan → want
+warm: w → wa → war → warm
+was: w → wa → was
+watch: w → wa → wat → watc → watch
+watches: w → wa → wat → watc → watch → watche → watches
+water: w → wa → wat → wate → water
+waterfalls: w → wa → wat → wate → water → waterf → waterfa → waterfal → waterfall → waterfalls
+waterproof: w → wa → wat → wate → water → waterp → waterpr → waterpro → waterproo → waterproof
+we: w → we
+weather: w → we → wea → weat → weath → weathe → weather
+weave: w → we → wea → weav → weave
+weaves: w → we → wea → weav → weave → weaves
+web: w → we → web
+website: w → we → web → webs → websi → websit → website
+wedding: w → we → wed → wedd → weddi → weddin → wedding
+weddings: w → we → wed → wedd → weddi → weddin → wedding → weddings
+week: w → we → wee → week
+weekday: w → we → wee → week → weekd → weekda → weekday
+weekend: w → we → wee → week → weeke → weeken → weekend
+weeks: w → we → wee → week → weeks
+welcome: w → we → wel → welc → welco → welcom → welcome
+well: w → we → wel → well
+what: w → wh → wha → what
+whatsapp: w → wh → wha → what → whats → whatsa → whatsap → whatsapp
+when: w → wh → whe → when
+where: w → wh → whe → wher → where
+whether: w → wh → whe → whet → wheth → whethe → whether
+which: w → wh → whi → whic → which
+while: w → wh → whi → whil → while
+white: w → wh → whi → whit → white
+who: w → wh → who
+wholesale: w → wh → who → whol → whole → wholes → wholesa → wholesal → wholesale
+why: w → wh → why
+wide: w → wi → wid → wide
+wider: w → wi → wid → wide → wider
+widescreen: w → wi → wid → wide → wides → widesc → widescr → widescre → widescree → widescreen
+will: w → wi → wil → will
+window: w → wi → win → wind → windo → window
+windows: w → wi → win → wind → windo → window → windows
+with: w → wi → wit → with
+within: w → wi → wit → with → withi → within
+without: w → wi → wit → with → witho → withou → without
+woman: w → wo → wom → woma → woman
+wonderful: w → wo → won → wond → wonde → wonder → wonderf → wonderfu → wonderful
+wooden: w → wo → woo → wood → woode → wooden
+words: w → wo → wor → word → words
+work: w → wo → wor → work
+workflow: w → wo → wor → work → workf → workfl → workflo → workflow
+working: w → wo → wor → work → worki → workin → working
+works: w → wo → wor → work → works
+worries: w → wo → wor → worr → worri → worrie → worries
+worry: w → wo → wor → worr → worry
+worshippers: w → wo → wor → wors → worsh → worshi → worship → worshipp → worshippe → worshipper → worshippers
+woven: w → wo → wov → wove → woven
+wrap: w → wr → wra → wrap
+wrapped: w → wr → wra → wrap → wrapp → wrappe → wrapped
+wraps: w → wr → wra → wrap → wraps
+writing: w → wr → wri → writ → writi → writin → writing
+yatra: y → ya → yat → yatr → yatra
+year: y → ye → yea → year
+years: y → ye → yea → year → years
+yellow: y → ye → yel → yell → yello → yellow
+yes: y → ye → yes
+yet: y → ye → yet
+you: y → yo → you
+young: y → yo → you → youn → young
+your: y → yo → you → your
+yours: y → yo → you → your → yours
+zero: z → ze → zer → zero
+zoom: z → zo → zoo → zoom
+அவிஸ்: அ → அவி → அவிஸ்
+ஜனனி: ஜ → ஜன → ஜனனி
+திரவிய: தி → திர → திரவி → திரவிய
+திருப்பூர்: தி → திரு → திருப் → திருப்பூ → திருப்பூர்
+மாலை: மா → மாலை
+ஸ்டுடியோ: ஸ் → ஸ்டு → ஸ்டுடி → ஸ்டுடியோ

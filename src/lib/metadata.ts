@@ -7,11 +7,12 @@ type PageInfo = {
   description: string;
   image?: string;
   imageAlt?: string;
+  video?: string;
   publishedTime?: string;
 };
 
 export function pageMetadata({
-  path, title, description, image, imageAlt, publishedTime,
+  path, title, description, image, imageAlt, publishedTime, video,
 }: PageInfo): Metadata {
   const canonical = new URL(path, getSiteUrl()).href;
   const images = [{
@@ -25,7 +26,9 @@ export function pageMetadata({
     category: "Photography Studio",
     alternates: { canonical },
     openGraph: {
-      ...(publishedTime ? { type: "article", publishedTime } : { type: "website" }),
+      ...(video
+        ? { type: "video.other", videos: [{ url: new URL(video, getSiteUrl()).href, type: "video/mp4" }] }
+        : publishedTime ? { type: "article", publishedTime } : { type: "website" }),
       locale: "en_IN",
       siteName,
       url: canonical,

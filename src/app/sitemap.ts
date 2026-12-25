@@ -8,6 +8,7 @@ import {
 } from "@/lib/cms";
 import { getSiteUrl } from "@/lib/schema";
 import media from "../../content/cms/portfolio-media.json";
+import { films } from "@/lib/films";
 
 export default function sitemap(): MetadataRoute.Sitemap {
   const baseUrl = getSiteUrl();
@@ -53,6 +54,8 @@ export default function sitemap(): MetadataRoute.Sitemap {
     }),
     page("/reviews", { priority: 0.85, changeFrequency: "weekly" }),
     page("/blog", { priority: 0.8, changeFrequency: "weekly" }),
+    page("/films", { changeFrequency: "weekly" }),
+    ...films.map((film) => page(film.path, { images: [film.poster] })),
     page("/about", { images: ["/images/siva-avis-studio.webp"], priority: 0.7, changeFrequency: "monthly" }),
     page("/contact", { priority: 0.85, changeFrequency: "monthly" }),
     ...getPricing().packages.map((pkg) =>

@@ -1,5 +1,6 @@
 // Offline Search Console research. Never render the permutations on the site.
 import { writeFileSync } from "node:fs";
+import { builtWords, prefixesOf, wordsIn } from "./seo-words.mjs";
 
 const tiruppur = ["Tiruppur", "Tirupur"];
 const groups = [
@@ -33,7 +34,8 @@ for (const [path, topics] of [
   ["/contact", ["contact number", "phone number", "address", "booking", "WhatsApp"]],
   ["/pricing", ["price list", "wedding packages"]],
   ["/reviews", ["reviews"]],
-  ["/portfolio", ["photos", "gallery", "wedding videos"]],
+  ["/portfolio", ["photos", "gallery"]],
+  ["/films", ["wedding videos", "wedding films", "engagement video", "studio reels", "videography portfolio"]],
   ["/about", ["Dhanapal", "Siva"]],
 ]) {
   for (const topic of topics) {
@@ -58,19 +60,19 @@ const rows = ["query,landing_page"];
 const words = new Set();
 for (const {query, path} of queries.values()) {
   rows.push(`${query},https://avisstudio.in${path}`);
-  for (const word of query.toLowerCase().match(/[\p{L}\p{M}\p{N}]+/gu)) words.add(word);
+  for (const word of wordsIn(query)) words.add(word);
 }
 const csv = rows.join("\n") + "\n";
 if (process.argv.includes("--write")) {
-  const segmenter = new Intl.Segmenter("ta", {granularity: "grapheme"});
+  for (const word of builtWords()) words.add(word);
   const prefixes = ["word,prefix"];
+  const chains = [];
   for (const word of [...words].sort()) {
-    let prefix = "";
-    for (const {segment} of segmenter.segment(word)) {
-      prefix += segment;
-      prefixes.push(`${word},${prefix}`);
-    }
+    const parts = prefixesOf(word);
+    chains.push(`${word}: ${parts.join(" → ")}`);
+    for (const prefix of parts) prefixes.push(`${word},${prefix}`);
   }
+  writeFileSync(new URL("../docs/seo-prefixes.txt", import.meta.url), "\uFEFF" + chains.join("\n") + "\n");
   writeFileSync(new URL("../docs/seo-queries.csv", import.meta.url), "\uFEFF" + csv);
   writeFileSync(new URL("../docs/seo-prefixes.csv", import.meta.url), "\uFEFF" + prefixes.join("\n") + "\n");
   console.log(`${queries.size} queries, ${words.size} words, ${prefixes.length - 1} word/prefix pairs.`);

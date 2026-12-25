@@ -276,47 +276,23 @@ export function buildAreaServiceSchema(
   };
 }
 
-export function buildVideoReelsSchema(studio: StudioConfig) {
+export function buildVideoSchema(film: import("./films").Film) {
   const siteUrl = getSiteUrl();
-  // Only include reels with a confirmed publication date on the studio's Instagram.
-  const reels = [
-    {
-      name: "Grand Tamil Muhurtham & Flower Shower Film — AVIS STUDIO",
-      description:
-        "Full stage choreography, auspicious South Indian muhurtham rituals, and cinema lighting by Avis Studio Tiruppur.",
-      thumbnailUrl: `${siteUrl}/images/reel-wed-grand-poster.webp`,
-      contentUrl: `${siteUrl}/videos/reel-wed-grand.mp4`,
-      uploadDate: "2026-12-07",
-      duration: "PT1M12.537S",
-    },
-    {
-      name: "Traditional Silk Bridal Portrait Reel — AVIS STUDIO",
-      description:
-        "Warm golden temple lamps and classic South Indian bridal jewellery portrait reel by Avis Studio.",
-      thumbnailUrl: `${siteUrl}/images/reel-traditional-bride-poster.webp`,
-      contentUrl: `${siteUrl}/videos/reel-traditional-bride.mp4`,
-      uploadDate: "2026-10-01",
-      duration: "PT13S",
-    },
-  ];
+  const url = `${siteUrl}${film.path}`;
   return {
     "@context": "https://schema.org",
-    "@type": "ItemList",
-    name: `${studio.brand.name} Wedding & Studio Cinema Reels`,
-    itemListElement: reels.map((reel, idx) => ({
-      "@type": "ListItem",
-      position: idx + 1,
-      item: {
-        "@type": "VideoObject",
-        name: reel.name,
-        description: reel.description,
-        thumbnailUrl: reel.thumbnailUrl,
-        contentUrl: reel.contentUrl,
-        uploadDate: reel.uploadDate,
-        duration: reel.duration,
-        publisher: { "@id": `${siteUrl}/#business` },
-      },
-    })),
+    "@type": "VideoObject",
+    "@id": `${url}#video`,
+    url,
+    mainEntityOfPage: url,
+    name: film.title,
+    description: film.description,
+    thumbnailUrl: `${siteUrl}${film.poster}`,
+    contentUrl: `${siteUrl}${film.src}`,
+    uploadDate: film.date,
+    duration: `PT${film.seconds}S`,
+    isAccessibleForFree: true,
+    publisher: { "@id": `${siteUrl}/#business` },
   };
 }
 

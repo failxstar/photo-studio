@@ -2,7 +2,7 @@ import { pageMetadata } from "@/lib/metadata";
 import Link from "next/link";
 import { getGalleries, getStudioConfig } from "@/lib/cms";
 import { getBlurDataUrl } from "@/lib/blur";
-import { buildBreadcrumbSchema, buildCollectionSchema, buildVideoReelsSchema } from "@/lib/schema";
+import { buildBreadcrumbSchema, buildCollectionSchema } from "@/lib/schema";
 import { JsonLd } from "@/components/JsonLd";
 import { GalleryGrid } from "@/components/GalleryGrid";
 import { WeddingReelsShowcase } from "@/components/WeddingReelsShowcase";
@@ -33,7 +33,6 @@ export default function PortfolioPage() {
     <div className="pt-28 pb-16 space-y-14">
       <JsonLd data={breadcrumb} />
       <JsonLd data={collectionSchema} />
-      <JsonLd data={buildVideoReelsSchema(studio)} />
       <div className="container-editorial space-y-10">
         <header className="max-w-3xl space-y-4">
           <p className="text-xs font-semibold uppercase tracking-wider text-[var(--primary)]">
@@ -43,7 +42,7 @@ export default function PortfolioPage() {
             Wedding, Baby &amp; Studio Galleries
           </h1>
           <p className="text-base text-[var(--ink-muted)] leading-relaxed">
-            Choose a category, open a photo or play a reel from @avisstudiotirupur.
+            Choose a category, open a photo or <Link href="/films" className="underline">browse all studio films</Link>.
           </p>
         </header>
 
