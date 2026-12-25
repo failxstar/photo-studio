@@ -42,7 +42,8 @@ Keep Name, Address, and Phone identical across:
 ## 4. Checks and search terms
 
 - Run `npm run build`, then `npm start`. In another terminal run `npm run seo:check` (or `npm run seo:check -- 43168` for a custom port). It reads the local production site and checks all sitemap pages, links, markup, images, redirects and exclusions.
-- Run `npm run --silent seo:queries > queries.csv` for service-first and location-first phrases. These are research suggestions without volume or ranking data. Keep the CSV offline. Treat Tirupur and Tiruppur as the same market.
+- Run `npm run seo:queries -- --write` to refresh `docs/seo-queries.csv` (brand, service and location phrases mapped to pages) and `docs/seo-prefixes.csv` (every typing prefix for each word). These are research suggestions without volume or ranking data. Keep them out of public page copy and metadata. Treat Tirupur and Tiruppur as the same market.
+- In Search Console → Performance, filter queries by the regular expression `(?i)^avis\s*(photo(graphy)?\s*)?studio(\s+tirupp?ur)?$`. Compare the homepage and `/areas/tiruppur` using the Pages tab. Check mobile and desktop separately. Track average position, clicks and impressions after the first full 28 days.
 - Before publishing, confirm current prices, client permissions for public photography, studio hours, contact details and review sources against the actual Business Profile. Ask all clients for honest feedback.
 - After launch, record Search Console clicks, impressions, click-through rate and bookings by landing page for 28 days. Compare to the prior period, accounting for wedding season. Check Web and Image results separately. Match real queries to the suggested destinations and improve answers for the highest-impression gaps.
 - Only add a location page when the studio has specific coverage and useful local information. Add a real, authorised shoot example when available. Keep one page for each distinct customer need.

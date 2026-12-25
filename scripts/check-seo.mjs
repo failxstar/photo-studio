@@ -47,6 +47,25 @@ const routes = new Set(urls.map((url) => new URL(url).pathname));
 assert.equal(routes.size, urls.length);
 assert.ok(routes.has("/") && !routes.has("/thank-you"));
 if (!live) {
+  const queries = new Map();
+  for (const row of readFileSync("docs/seo-queries.csv", "utf8").trim().split(/\r?\n/).slice(1)) {
+    const [query, destination] = row.split(",");
+    assert.ok(urls.includes(destination), `Missing search destination for ${query}`);
+    assert.ok(!queries.has(query.toLowerCase()), `Duplicate query: ${query}`);
+    queries.set(query.toLowerCase(), destination);
+  }
+  for (const brand of ["avis studio", "avis studio tirupur", "avis studio tiruppur"]) {
+    assert.equal(queries.get(brand), `${site}/`);
+  }
+  const prefixes = new Set(readFileSync("docs/seo-prefixes.csv", "utf8").trim().split(/\r?\n/).slice(1));
+  const segmenter = new Intl.Segmenter("ta", {granularity: "grapheme"});
+  for (const word of new Set([...queries.keys()].join(" ").match(/[\p{L}\p{M}\p{N}]+/gu))) {
+    let prefix = "";
+    for (const {segment} of segmenter.segment(word)) {
+      prefix += segment;
+      assert.ok(prefixes.has(`${word},${prefix}`), `Missing prefix: ${word} / ${prefix}`);
+    }
+  }
   const built = JSON.parse(readFileSync(".next/prerender-manifest.json", "utf8"));
   for (const route of Object.keys(built.routes)) {
     if (route !== "/thank-you" && built.routes[route].dataRoute?.endsWith(".rsc") && !route.startsWith("/_")) {
@@ -77,6 +96,7 @@ for (const url of urls) {
   titles.add(title);
   descriptions.add(description);
   assert.ok(one("h1").text.trim(), path);
+  assert.equal(dom.querySelectorAll('meta[name="keywords"]').length, 0, path);
   assert.equal(new URL(one('link[rel="canonical"]').getAttribute("href")).href, url);
   assert.equal(new URL(one('meta[property="og:url"]').getAttribute("content")).href, url);
   assert.equal(one('meta[property="og:title"]').getAttribute("content"), title);
@@ -85,23 +105,55 @@ for (const url of urls) {
   const schemas = dom.querySelectorAll('script[type="application/ld+json"]').map((s) => JSON.parse(s.rawText));
   const business = schemas.find((s) => s["@type"] === "LocalBusiness");
   assert.equal(business?.["@id"], `${site}/#business`);
+  assert.equal(business.name, "Avis Studio");
+  assert.equal(business.url, `${site}/`);
+  assert.ok(business.sameAs.includes(studio.brand.address.directionsUrl));
+  assert.equal(business.telephone, studio.brand.phoneHref.slice(4));
+  assert.equal(one('meta[property="og:site_name"]').getAttribute("content"), business.name);
   assert.equal(business.address.postalCode, studio.brand.address.postalCode, path);
   assert.doesNotMatch(dom.text, /Tirup+ur(?: \(Tirupur\))?(?:, Tamil Nadu)?\s+641602/i, path);
   assert.ok(!business.aggregateRating && !business.review);
   assert.doesNotMatch(JSON.stringify(schemas), /"@type":"(?:Review|AggregateRating)"/, path);
-  const types = { services: "Service", packages: "Service", portfolio: "ImageGallery", blog: "BlogPosting" };
+  const types = { areas: "Service", services: "Service", packages: "Service", portfolio: "ImageGallery", blog: "BlogPosting" };
   const [, group, slug] = path.split("/");
   if (slug) {
     assert.equal(schemas.find((s) => s["@type"] === "BreadcrumbList")?.itemListElement.at(-1).item, url);
-    if (group !== "areas") assert.ok(schemas.some((s) => s["@type"] === types[group]), path);
+    assert.ok(schemas.some((s) => s["@type"] === types[group]), path);
   }
   if (path === "/") {
     assert.ok(dom.querySelectorAll('head meta[name="google-site-verification"]').some(
       (tag) => tag.getAttribute("content") === "mAzqf_IfYpC9kk08ck83PaxRxlMO62mXPbdHkNM0p7s"
     ), "Missing Google Search Console ownership tag");
-    assert.ok(schemas.some((s) => s["@type"] === "WebSite"));
+    assert.match(title, /^Avis Studio Tiruppur\b/);
+    assert.match(one("h1").text, /Avis Studio Tiruppur/);
+    const websites = schemas.filter((s) => s["@type"] === "WebSite");
+    assert.equal(websites.length, 1);
+    const [website] = websites;
+    const home = schemas.find((s) => s["@type"] === "WebPage");
+    assert.equal(website.name, business.name);
+    assert.equal(website.url, url);
+    assert.equal(website.publisher["@id"], business["@id"]);
+    assert.equal(home.mainEntity["@id"], business["@id"]);
+    assert.equal(home.isPartOf["@id"], website["@id"]);
+    assert.equal(home.name, title);
+    assert.equal(home.url, url);
+    const icon = dom.querySelectorAll('link[rel="icon"]').find((tag) => tag.getAttribute("sizes") === "192x192");
+    const iconURL = new URL(icon.getAttribute("href"), site);
+    assert.equal(iconURL.origin, site);
+    const iconResponse = await request(iconURL.pathname + iconURL.search);
+    assert.equal(iconResponse.status, 200);
+    assert.match(iconResponse.headers["content-type"], /^image\/png/);
+    const fallback = await request("/favicon.ico");
+    assert.equal(fallback.status, 200);
+    assert.match(fallback.headers["content-type"], /^image\/(?:x-icon|vnd\.microsoft\.icon)/);
     preloads = dom.querySelectorAll('link[rel="preload"][as="image"]').length;
     assert.ok(preloads <= 2, `Excess homepage image preloads: ${preloads}`);
+  }
+  if (path === "/areas/tiruppur") {
+    assert.match(title, /^Avis Studio in Kumar Nagar/);
+    assert.ok(description.includes(studio.brand.address.postalCode));
+    assert.ok(dom.querySelectorAll("main a").some((a) => a.getAttribute("href") === "/" && a.text.includes("Avis Studio")));
+    assert.ok(dom.querySelectorAll("main a").some((a) => a.getAttribute("href") === business.hasMap));
   }
   const targets = dom.querySelectorAll("a[href]").map((a) => new URL(a.getAttribute("href"), url))
     .filter((target) => target.origin === site).map((target) => target.pathname);

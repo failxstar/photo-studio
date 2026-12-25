@@ -37,13 +37,13 @@ export default function ReviewsPage() {
       <div className="container-editorial space-y-8">
         <header className="max-w-3xl space-y-4">
           <p className="text-xs font-semibold uppercase tracking-wider text-[var(--primary)]">
-            Verified Client Feedback
+            Client Feedback
           </p>
           <h1 className="font-display text-4xl sm:text-5xl font-semibold text-[var(--ink)]">
             Trusted by {studio.brand.clientsServed} Families Across Tamil Nadu
           </h1>
           <p className="text-base text-[var(--ink-muted)]">
-            Filter verified Google Maps reviews covering weddings, kids &amp; baby shoots, albums, framing, and commercial portraits.
+            Browse customer feedback on weddings, kids &amp; baby shoots, albums, framing, and commercial portraits.
           </p>
         </header>
 
@@ -68,7 +68,6 @@ export default function ReviewsPage() {
 
         <GoogleReviewsWidget
           rating={studio.brand.googleRating}
-          reviewCount={studio.brand.googleReviewCount}
           reviewUrl={studio.brand.googleReviewUrl}
         />
 

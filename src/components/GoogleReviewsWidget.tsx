@@ -4,11 +4,9 @@ import studio from "../../content/cms/studio.json";
 
 export function GoogleReviewsWidget({
   rating,
-  reviewCount,
   reviewUrl,
 }: {
   rating: number;
-  reviewCount: number;
   reviewUrl: string;
 }) {
   return (
@@ -26,7 +24,7 @@ export function GoogleReviewsWidget({
               ))}
             </div>
             <span className="text-xs text-[var(--ink-muted)]">
-              ({reviewCount} verified Google Reviews)
+              Google Maps
             </span>
           </div>
           <p className="text-xs text-[var(--ink-muted)]">

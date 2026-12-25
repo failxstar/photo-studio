@@ -20,34 +20,19 @@ import { GoogleReviewsWidget } from "@/components/GoogleReviewsWidget";
 import { InstagramFeed } from "@/components/InstagramFeed";
 import { RevealSection } from "@/components/RevealSection";
 import { pageMetadata } from "@/lib/metadata";
-import { buildFaqSchema, buildOfferCatalogSchema, buildWebsiteSchema } from "@/lib/schema";
+import { buildFaqSchema, buildHomePageSchema, buildOfferCatalogSchema, buildWebsiteSchema } from "@/lib/schema";
 import { JsonLd } from "@/components/JsonLd";
 import { FaqAccordion } from "@/components/FaqAccordion";
 
+const home = {
+  title: "Avis Studio Tiruppur | Wedding & Portrait Photography",
+  description:
+    "Official website of Avis Studio in Kumar Nagar, Tiruppur. Browse wedding photos, compare packages and book directly. Call +91 95979 73182 for studio visits.",
+};
+
 export const metadata = pageMetadata({
   path: "/",
-  title: "Avis Studio — Photo Studio & Wedding Photography in Tiruppur",
-  description:
-    "Book wedding photography and films across Tamil Nadu or visit Avis Studio on 60 Feet Road, Kumar Nagar, Tiruppur for portraits, passport photos and framing.",
-  keywords: [
-    "photo studio",
-    "photo studio near me",
-    "photo studio in Tiruppur",
-    "photo studio in Tirupur",
-    "photo studio Kumar Nagar Tiruppur",
-    "photo shop Tiruppur",
-    "wedding photography Tiruppur",
-    "wedding photography Tirupur",
-    "candid photo Tiruppur",
-    "passport photo Tiruppur",
-    "photo framing and lamination Tiruppur",
-    "photo editing and album printing Tiruppur",
-    "baby newborn photo shoot Tiruppur",
-    "family portrait photo studio",
-    "commercial garment photo shoot Tiruppur",
-    "Avis Studio Tiruppur",
-    "Avis Photography",
-  ],
+  ...home,
 });
 
 export default async function HomePage() {
@@ -92,6 +77,7 @@ export default async function HomePage() {
   return (
     <>
       <JsonLd data={buildWebsiteSchema(studio)} />
+      <JsonLd data={buildHomePageSchema(home)} />
       <JsonLd data={buildFaqSchema(studio.homeFaqs)} />
       <JsonLd data={buildOfferCatalogSchema(pricing, studio)} />
       {/* 1. Hero + Best-of Triptych */}
@@ -108,7 +94,7 @@ export default async function HomePage() {
                 href={studio.brand.address.directionsUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                title="View verified AVIS STUDIO reviews on Google Maps"
+                title="View Avis Studio reviews on Google Maps"
                 className="group block space-y-1 no-underline"
               >
                 <p className="font-display text-3xl sm:text-4xl italic font-normal text-[var(--ink)] group-hover:text-[var(--accent-cta)] transition-colors">
@@ -174,11 +160,13 @@ export default async function HomePage() {
               Clear View, Clear Click
             </h2>
             <p className="text-base text-[var(--ink-muted)] leading-relaxed max-w-xl">
-              Since {studio.brand.establishedYear}, our photo studio has captured {studio.brand.clientsServed} weddings across Tamil Nadu.
-              Visit our Kumar Nagar photo studio on 60 Feet Road for instant passport photos, custom photo framing &amp; lamination,{" "}
-              <Link className="underline" href="/services/photo-editing-restoration">photo editing &amp; HD wedding albums</Link>, a{" "}
-              <Link className="underline" href="/services/baby-maternity-shoots">newborn or maternity photo shoot</Link>, or a{" "}
-              <Link className="underline" href="/services/commercial-industrial-photography">garment product photo catalogue</Link>.
+              Since {studio.brand.establishedYear}, Avis Studio has photographed {studio.brand.clientsServed} weddings across Tamil Nadu.{" "}
+              See our <Link className="underline" href="/services/wedding-photography">wedding photography and films</Link>{" "}
+              or visit our <Link className="underline" href="/areas/tiruppur">photo studio in Kumar Nagar, Tiruppur</Link> to compare album samples.{" "}
+              We also offer <Link className="underline" href="/services/portrait-studio-sessions">portraits and passport photos</Link>,{" "}
+              <Link className="underline" href="/services/baby-maternity-shoots">newborn and maternity sessions</Link>,{" "}
+              <Link className="underline" href="/services/commercial-industrial-photography">garment catalogue photography</Link>{" "}
+              and <Link className="underline" href="/services/photo-editing-restoration">printing and framing</Link>.
             </p>
             <div className="flex flex-wrap items-center justify-center lg:justify-start gap-4 pt-2">
               <Link href="/about" className="btn-editorial-square">
@@ -297,7 +285,6 @@ export default async function HomePage() {
 
             <GoogleReviewsWidget
               rating={studio.brand.googleRating}
-              reviewCount={studio.brand.googleReviewCount}
               reviewUrl={studio.brand.googleReviewUrl}
             />
           </RevealSection>

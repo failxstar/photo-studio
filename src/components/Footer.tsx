@@ -37,13 +37,13 @@ export function Footer({ studio }: { studio: StudioConfig }) {
           </p>
           {studio.brand.owner && (
             <p className="text-xs text-white/85">
-              Proprietor: {studio.brand.owner} • {studio.brand.websiteDisplay || "avisstudio.in"}
+              Proprietor: {studio.brand.owner} • <Link href="/" className="underline">Avis Studio Tiruppur</Link>
             </p>
           )}
           <div className="flex items-center justify-center md:justify-start gap-2 text-xs text-amber-300 pt-1">
             <Star className="h-3.5 w-3.5 fill-amber-300" aria-hidden="true" />
             <span>
-              {studio.brand.googleRating} / 5 ({studio.brand.googleReviewCount} Google Reviews)
+              {studio.brand.googleRating} / 5 on Google Maps
             </span>
           </div>
           <p className="text-xs text-white/75 flex items-start justify-center md:justify-start gap-2 pt-1">

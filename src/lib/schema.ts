@@ -12,16 +12,37 @@ export function getSiteUrl(): string {
   return "https://avisstudio.in";
 }
 
+export const siteName = "Avis Studio";
+
 export function buildWebsiteSchema(studio: StudioConfig) {
   return {
     "@context": "https://schema.org",
     "@type": "WebSite",
     "@id": `${getSiteUrl()}/#website`,
-    name: studio.brand.name,
-    alternateName: studio.brand.legalName,
+    name: siteName,
+    alternateName: [studio.hero.headline, studio.brand.legalName, studio.brand.websiteDisplay],
     url: `${getSiteUrl()}/`,
     inLanguage: "en-IN",
     publisher: { "@id": `${getSiteUrl()}/#business` },
+  };
+}
+
+export function buildHomePageSchema(page: { title: string; description: string }) {
+  const url = `${getSiteUrl()}/`;
+  return {
+    "@context": "https://schema.org",
+    "@type": "WebPage",
+    "@id": `${url}#homepage`,
+    url,
+    name: page.title,
+    description: page.description,
+    inLanguage: "en-IN",
+    isPartOf: { "@id": `${url}#website` },
+    mainEntity: { "@id": `${url}#business` },
+    primaryImageOfPage: {
+      "@type": "ImageObject",
+      contentUrl: `${url}images/ig-extra-kerala-couple.webp`,
+    },
   };
 }
 
@@ -31,10 +52,11 @@ export function buildLocalBusinessSchema(studio: StudioConfig) {
     "@context": "https://schema.org",
     "@type": "LocalBusiness",
     "@id": `${siteUrl}/#business`,
-    name: studio.brand.name,
+    name: siteName,
+    legalName: studio.brand.legalName,
     alternateName: [
-      studio.brand.legalName,
-      "Avis Photo Studio Tiruppur",
+      "Avis Studio Tiruppur",
+      "Avis Photography",
       "அவிஸ் ஸ்டுடியோ",
     ],
     description:
@@ -51,7 +73,7 @@ export function buildLocalBusinessSchema(studio: StudioConfig) {
     image: `${siteUrl}/images/ig-extra-kerala-couple.webp`,
     logo: `${siteUrl}/images/avis-logo.webp`,
     hasMap: studio.brand.address.directionsUrl,
-    sameAs: [studio.brand.instagramUrl],
+    sameAs: [studio.brand.address.directionsUrl, studio.brand.instagramUrl.split("?")[0]],
     geo: {
       "@type": "GeoCoordinates",
       latitude: 11.1217165,

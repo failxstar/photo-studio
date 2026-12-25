@@ -67,14 +67,26 @@ export default async function LocationPage({
           {location.intro}
         </p>
         <div className="flex flex-wrap gap-3 pt-1">
-          <Link href="/contact" className="btn-cta">
-            Check Date Availability in {location.city}
-          </Link>
+          {slug === "tiruppur" ? (
+            <a href={studio.brand.address.directionsUrl} className="btn-cta">
+              <MapPin className="h-4 w-4" aria-hidden="true" /> Get directions
+            </a>
+          ) : (
+            <Link href="/contact" className="btn-cta">
+              Check Date Availability in {location.city}
+            </Link>
+          )}
           <a href={studio.brand.phoneHref} className="btn-outline">
             <Phone className="h-4 w-4" aria-hidden="true" />
             Call {studio.brand.phoneDisplay}
           </a>
         </div>
+        {slug === "tiruppur" && (
+          <p className="text-sm text-[var(--ink-muted)]">
+            <Link href="/" className="underline">Avis Studio Tiruppur</Link>
+            {" · "}<Link href="/contact" className="underline">Check date availability</Link>
+          </p>
+        )}
       </header>
 
       <section className="py-14 bg-[var(--bg-sand)]">

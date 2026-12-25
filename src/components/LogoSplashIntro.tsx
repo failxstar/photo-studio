@@ -46,6 +46,7 @@ export function LogoSplashIntro() {
   return (
     <div
       id="avis-logo-splash"
+      data-nosnippet=""
       role="dialog"
       aria-label="AVIS Photography Welcome"
       onClick={dismissNow}

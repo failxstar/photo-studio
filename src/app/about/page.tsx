@@ -183,7 +183,7 @@ export default function AboutPage() {
             {(studio.equipment || studio.credentials).map((item) => (
               <li key={item}>• {item}</li>
             ))}
-            <li>• Rated {studio.brand.googleRating}★ across {studio.brand.googleReviewCount} Google Maps reviews</li>
+            <li>• Rated {studio.brand.googleRating}★ on Google Maps</li>
           </ul>
         </div>
 

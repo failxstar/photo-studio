@@ -1,6 +1,5 @@
 import type { Metadata } from "next";
-import { getSiteUrl } from "./schema";
-import studio from "../../content/cms/studio.json";
+import { getSiteUrl, siteName } from "./schema";
 
 type PageInfo = {
   path: `/${string}`;
@@ -9,11 +8,10 @@ type PageInfo = {
   image?: string;
   imageAlt?: string;
   publishedTime?: string;
-  keywords?: string[];
 };
 
 export function pageMetadata({
-  path, title, description, image, imageAlt, publishedTime, keywords,
+  path, title, description, image, imageAlt, publishedTime,
 }: PageInfo): Metadata {
   const canonical = new URL(path, getSiteUrl()).href;
   const images = [{
@@ -24,13 +22,12 @@ export function pageMetadata({
   return {
     title,
     description,
-    ...(keywords ? { keywords } : {}),
     category: "Photography Studio",
     alternates: { canonical },
     openGraph: {
       ...(publishedTime ? { type: "article", publishedTime } : { type: "website" }),
       locale: "en_IN",
-      siteName: studio.brand.name,
+      siteName,
       url: canonical,
       title,
       description,

@@ -18,7 +18,6 @@ export interface StudioConfig {
     yearsInBusiness: string;
     clientsServed: string;
     googleRating: number;
-    googleReviewCount: number;
     googleReviewUrl: string;
     instagramHandle: string;
     instagramUrl: string;
