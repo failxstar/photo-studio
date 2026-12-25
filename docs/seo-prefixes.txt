@@ -162,6 +162,7 @@ bokeh: b → bo → bok → boke → bokeh
 book: b → bo → boo → book
 booked: b → bo → boo → book → booke → booked
 booking: b → bo → boo → book → booki → bookin → booking
+bookings: b → bo → boo → book → booki → bookin → booking → bookings
 books: b → bo → boo → book → books
 border: b → bo → bor → bord → borde → border
 both: b → bo → bot → both
@@ -562,6 +563,7 @@ find: f → fi → fin → find
 fine: f → fi → fin → fine
 finish: f → fi → fin → fini → finis → finish
 finished: f → fi → fin → fini → finis → finish → finishe → finished
+finishes: f → fi → fin → fini → finis → finish → finishe → finishes
 first: f → fi → fir → firs → first
 fit: f → fi → fit
 fits: f → fi → fit → fits
@@ -588,6 +590,7 @@ form: f → fo → for → form
 format: f → fo → for → form → forma → format
 formats: f → fo → for → form → forma → format → formats
 forward: f → fo → for → forw → forwa → forwar → forward
+founded: f → fo → fou → foun → found → founde → founded
 founder: f → fo → fou → foun → found → founde → founder
 four: f → fo → fou → four
 frame: f → fr → fra → fram → frame
@@ -813,6 +816,7 @@ layout: l → la → lay → layo → layou → layout
 le: l → le
 lead: l → le → lea → lead
 leadership: l → le → lea → lead → leade → leader → leaders → leadersh → leadershi → leadership
+leads: l → le → lea → lead → leads
 leave: l → le → lea → leav → leave
 led: l → le → led
 leds: l → le → led → leds
@@ -966,7 +970,6 @@ nadu: n → na → nad → nadu
 nagar: n → na → nag → naga → nagar
 nagarajan: n → na → nag → naga → nagar → nagara → nagaraj → nagaraja → nagarajan
 nalangu: n → na → nal → nala → nalan → nalang → nalangu
-name: n → na → nam → name
 nantha: n → na → nan → nant → nanth → nantha
 natural: n → na → nat → natu → natur → natura → natural
 naturally: n → na → nat → natu → natur → natura → natural → naturall → naturally
@@ -1216,6 +1219,7 @@ rather: r → ra → rat → rath → rathe → rather
 ravi: r → ra → rav → ravi
 raw: r → ra → raw
 re: r → re
+reach: r → re → rea → reac → reach
 read: r → re → rea → read
 ready: r → re → rea → read → ready
 real: r → re → rea → real
@@ -1736,9 +1740,30 @@ your: y → yo → you → your
 yours: y → yo → you → your → yours
 zero: z → ze → zer → zero
 zoom: z → zo → zoo → zoom
+அடி: அ → அடி
+அருகே: அ → அரு → அருகே
+அழைக்கவும்: அ → அழை → அழைக் → அழைக்க → அழைக்கவு → அழைக்கவும்
 அவிஸ்: அ → அவி → அவிஸ்
+உள்ளது: உ → உள் → உள்ள → உள்ளது
+எங்கள்: எ → எங் → எங்க → எங்கள்
+எண்ணில்: எ → எண் → எண்ணி → எண்ணில்
+என்ற: எ → என் → என்ற
+எல்: எ → எல்
+கடையில்: க → கடை → கடையி → கடையில்
+கிழக்கு: கி → கிழ → கிழக் → கிழக்கு
+குமார்: கு → குமா → குமார்
+சாலையில்: சா → சாலை → சாலையி → சாலையில்
 ஜனனி: ஜ → ஜன → ஜனனி
+ஜி: ஜி
 திரவிய: தி → திர → திரவி → திரவிய
 திருப்பூர்: தி → திரு → திருப் → திருப்பூ → திருப்பூர்
+திருமணப்: தி → திரு → திரும → திருமண → திருமணப்
+நகர்: ந → நக → நகர்
+பள்ளி: ப → பள் → பள்ளி
+பிஷப்: பி → பிஷ → பிஷப்
+புகைப்படம்: பு → புகை → புகைப் → புகைப்ப → புகைப்பட → புகைப்படம்
+மற்றும்: ம → மற் → மற்று → மற்றும்
 மாலை: மா → மாலை
+முன்பதிவுக்கு: மு → முன் → முன்ப → முன்பதி → முன்பதிவு → முன்பதிவுக் → முன்பதிவுக்கு
+வீடியோ: வீ → வீடி → வீடியோ
 ஸ்டுடியோ: ஸ் → ஸ்டு → ஸ்டுடி → ஸ்டுடியோ

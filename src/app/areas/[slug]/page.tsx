@@ -82,10 +82,20 @@ export default async function LocationPage({
           </a>
         </div>
         {slug === "tiruppur" && (
-          <p className="text-sm text-[var(--ink-muted)]">
-            <Link href="/" className="underline">Avis Studio Tiruppur</Link>
-            {" · "}<Link href="/contact" className="underline">Check date availability</Link>
-          </p>
+          <>
+            <p className="text-sm text-[var(--ink-muted)]">
+              <Link href="/" className="underline">Avis Studio Tiruppur</Link>
+              {" · "}<Link href="/contact" className="underline">Check date availability</Link>
+            </p>
+            <div lang="ta" className="border-l-2 border-[var(--accent-cta)] pl-4 text-sm leading-loose text-[var(--ink-muted)]">
+              <h2 className="font-semibold text-[var(--ink)]">அவிஸ் ஸ்டுடியோ, திருப்பூர்</h2>
+              <p>
+                குமார் நகர் கிழக்கு, 60 அடி சாலையில் பிஷப் பள்ளி அருகே எல்.ஜி. கடையில் எங்கள் ஸ்டுடியோ உள்ளது.
+                திருமணப் புகைப்படம் மற்றும் வீடியோ முன்பதிவுக்கு{" "}
+                <a className="underline whitespace-nowrap" href={studio.brand.phoneHref}>{studio.brand.phoneDisplay}</a> என்ற எண்ணில் அழைக்கவும்.
+              </p>
+            </div>
+          </>
         )}
       </header>
 

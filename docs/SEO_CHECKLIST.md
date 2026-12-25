@@ -27,9 +27,9 @@ Keep Name, Address, and Phone identical across:
 ---
 
 ## 3. Deployment Checklist (Vercel)
-1. **Domain & SSL:** Connect both domains. Serve `https://avisstudio.in` directly. The app permanently redirects `www.avisstudio.in` to the same path and query on the main domain. Remove any conflicting redirect to www before release.
+1. **Domain & SSL:** Serve `https://avisstudio.in` directly. The app permanently redirects `www.avisstudio.in`, `photo-studio-three-gray.vercel.app` and `photo-studio-iiu9.vercel.app` to the same path and query on the main domain. Check both Vercel projects after each release. Keep preview deployments protected.
 2. **Environment Variables:** Add all production keys from `.env.example` in Vercel -> Project Settings.
-3. **Google Search Console:** The `https://avisstudio.in/` URL-prefix property was verified by HTML tag on 25 December 2026. Keep the public tag in `src/app/layout.tsx`. Google read `https://avisstudio.in/sitemap.xml` successfully and discovered 36 pages. Run `npm run seo:live` after deployments. Check Google's selected canonical after recrawling. DNS verification is optional for a domain property covering all protocols and subdomains.
+3. **Google Search Console:** The `https://avisstudio.in/` URL-prefix property was verified by HTML tag on 25 December 2026. Keep the public tag in `src/app/layout.tsx`. On that date Google reported 62 pages discovered in `/sitemap.xml` and 25 videos discovered in `/video-sitemap.xml`. Run `npm run seo:live` after deployments. Check Google's selected canonical after recrawling. DNS verification is optional for a domain property covering all protocols and subdomains.
 4. **Form & Email Testing:**
    - Submit a live test inquiry on `/contact`
    - Verify owner receives notification email (`STUDIO_NOTIFICATION_EMAIL`)

@@ -13,7 +13,7 @@ export const metadata = pageMetadata({
   path: "/contact",
   title: "Contact Avis Studio Tiruppur | Book a Shoot & Get Directions",
   description:
-    "Call +91 95979 73182 to check your date or get a quote. Visit 60 Feet Road near Bishop School, Kumar Nagar East, Tiruppur, daily from 9:30 am to 8:30 pm.",
+    "Call Avis Studio Tiruppur on +91 95979 73182 for bookings. Visit LG Shop, 60 Feet Road, near Bishop School, Kumar Nagar East, Tiruppur 641603.",
 });
 
 const STUDIO_THUMBS = [
@@ -41,10 +41,11 @@ export default function ContactPage() {
             Book Your Session
           </p>
           <h1 className="font-display text-4xl sm:text-5xl font-semibold text-[var(--ink)]">
-            Check Availability &amp; Visit Our Tiruppur Studio
+            Contact Avis Studio Tiruppur
           </h1>
           <p className="text-base text-[var(--ink-muted)]">
-            Share your name, number &amp; date below—send directly via WhatsApp in one tap or submit the quick form.
+            Call <a className="underline whitespace-nowrap" href={studio.brand.phoneHref}>{studio.brand.phoneDisplay}</a> to reach
+            {" "}{studio.brand.owner} and the Kumar Nagar team. You can also send your shoot date and venue by WhatsApp or use the form below.
           </p>
         </header>
 
@@ -121,7 +122,7 @@ export default function ContactPage() {
                   <a
                     href={studio.brand.instagramUrl}
                     target="_blank"
-                    rel="noopener noreferrer"
+                    rel="me noopener noreferrer"
                     className="text-[var(--primary)] hover:underline"
                   >
                     {studio.brand.instagramHandle}

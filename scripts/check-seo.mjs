@@ -120,6 +120,10 @@ for (const url of urls) {
   assert.equal(business.url, `${site}/`);
   assert.ok(business.sameAs.includes(studio.brand.address.directionsUrl));
   assert.equal(business.telephone, studio.brand.phoneHref.slice(4));
+  assert.equal(business.founder.name, studio.brand.owner);
+  assert.equal(business.founder.worksFor["@id"], business["@id"]);
+  assert.equal(business.hasMap, studio.brand.address.directionsUrl);
+  assert.ok(business.sameAs.includes(studio.brand.instagramUrl.split("?")[0]));
   assert.equal(one('meta[property="og:site_name"]').getAttribute("content"), business.name);
   assert.equal(business.address.postalCode, studio.brand.address.postalCode, path);
   assert.doesNotMatch(dom.text, /Tirup+ur(?: \(Tirupur\))?(?:, Tamil Nadu)?\s+641602/i, path);
@@ -196,10 +200,22 @@ for (const url of urls) {
     assert.ok(preloads <= 2, `Excess homepage image preloads: ${preloads}`);
   }
   if (path === "/areas/tiruppur") {
+    assert.ok(one("main [lang=ta]").text.includes("திருப்பூர்"));
     assert.match(title, /^Avis Studio in Kumar Nagar/);
     assert.ok(description.includes(studio.brand.address.postalCode));
     assert.ok(dom.querySelectorAll("main a").some((a) => a.getAttribute("href") === "/" && a.text.includes("Avis Studio")));
     assert.ok(dom.querySelectorAll("main a").some((a) => a.getAttribute("href") === business.hasMap));
+  }
+  if (path === "/about" || path === "/contact") {
+    const page = schemas.find((s) => s["@type"] === (path === "/about" ? "AboutPage" : "ContactPage"));
+    assert.equal(page.mainEntity["@id"], business["@id"]);
+    assert.equal(page.isPartOf["@id"], `${site}/#website`);
+    assert.match(one("h1").text, /Avis Studio Tiruppur/);
+    assert.ok(dom.querySelectorAll("main a").some((link) => link.getAttribute("href") === studio.brand.phoneHref));
+    if (path === "/about") {
+      assert.equal(page.mentions["@id"], business.founder["@id"]);
+      assert.equal(business.founder["@id"], `${url}#${one("section#founder").id}`);
+    }
   }
   const targets = dom.querySelectorAll("a[href]").map((a) => new URL(a.getAttribute("href"), url))
     .filter((target) => target.origin === site).map((target) => target.pathname);
@@ -240,7 +256,11 @@ assert.equal((await request("/services/does-not-exist")).status, 404);
 const legacy = await request("/weddings/arjun-keerthana-tiruppur-wedding");
 assert.equal(legacy.status, 308);
 assert.equal(new URL(legacy.headers.location, site).href, `${site}/portfolio/arjun-keerthana-tiruppur-wedding`);
-const www = await request("/pricing?source=test", "www.avisstudio.in");
-assert.equal(www.status, 308);
-assert.equal(www.headers.location, `${site}/pricing?source=test`);
+for (const host of ["www.avisstudio.in", "photo-studio-three-gray.vercel.app", "photo-studio-iiu9.vercel.app"]) {
+  for (const path of ["/", "/pricing?source=test", "/films/tiruppur-wedding"]) {
+    const alias = await request(path, host);
+    assert.equal(alias.status, 308, `${host}${path}`);
+    assert.equal(new URL(alias.headers.location, `https://${host}`).href, site + path);
+  }
+}
 console.log(`Passed: ${routes.size} canonical pages, ${images.size} image URLs, ${preloads} homepage image preloads, internal links, robots, redirects and 404.`);

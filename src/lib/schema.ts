@@ -13,6 +13,7 @@ export function getSiteUrl(): string {
 }
 
 export const siteName = "Avis Studio";
+const localName = `${siteName} Tiruppur`;
 
 export function buildWebsiteSchema(studio: StudioConfig) {
   return {
@@ -20,7 +21,7 @@ export function buildWebsiteSchema(studio: StudioConfig) {
     "@type": "WebSite",
     "@id": `${getSiteUrl()}/#website`,
     name: siteName,
-    alternateName: [studio.hero.headline, studio.brand.legalName, studio.brand.websiteDisplay],
+    alternateName: [localName, studio.brand.legalName, "avisstudio.in"],
     url: `${getSiteUrl()}/`,
     inLanguage: "en-IN",
     publisher: { "@id": `${getSiteUrl()}/#business` },
@@ -39,6 +40,7 @@ export function buildHomePageSchema(page: { title: string; description: string }
     inLanguage: "en-IN",
     isPartOf: { "@id": `${url}#website` },
     mainEntity: { "@id": `${url}#business` },
+    about: { "@id": `${url}#business` },
     primaryImageOfPage: {
       "@type": "ImageObject",
       contentUrl: `${url}images/ig-extra-kerala-couple.webp`,
@@ -55,7 +57,8 @@ export function buildLocalBusinessSchema(studio: StudioConfig) {
     name: siteName,
     legalName: studio.brand.legalName,
     alternateName: [
-      "Avis Studio Tiruppur",
+      localName,
+      "Avis Studio Tirupur",
       "Avis Photography",
       "அவிஸ் ஸ்டுடியோ",
     ],
@@ -68,7 +71,15 @@ export function buildLocalBusinessSchema(studio: StudioConfig) {
     priceRange: studio.brand.priceRange,
     foundingDate: String(studio.brand.establishedYear),
     founder: studio.brand.owner
-      ? { "@type": "Person", name: studio.brand.owner }
+      ? {
+          "@type": "Person",
+          "@id": `${siteUrl}/about#founder`,
+          name: studio.brand.owner,
+          jobTitle: "Founder and lead photographer",
+          url: `${siteUrl}/about`,
+          image: `${siteUrl}/images/siva-avis-studio.webp`,
+          worksFor: { "@id": `${siteUrl}/#business` },
+        }
       : undefined,
     image: `${siteUrl}/images/ig-extra-kerala-couple.webp`,
     logo: `${siteUrl}/images/avis-logo.webp`,
@@ -246,8 +257,11 @@ export function buildAboutPageSchema(studio: StudioConfig) {
   return {
     "@context": "https://schema.org",
     "@type": "AboutPage",
-    name: `About ${studio.brand.name}`,
+    "@id": `${siteUrl}/about#page`,
+    name: `About ${localName}`,
     url: `${siteUrl}/about`,
+    isPartOf: { "@id": `${siteUrl}/#website` },
+    mentions: studio.brand.owner ? { "@id": `${siteUrl}/about#founder` } : undefined,
     mainEntity: { "@id": `${siteUrl}/#business` },
   };
 }
@@ -302,8 +316,10 @@ export function buildContactPageSchema(studio: StudioConfig) {
   return {
     "@context": "https://schema.org",
     "@type": "ContactPage",
-    name: `Contact & Book ${studio.brand.name}`,
+    "@id": `${siteUrl}/contact#page`,
+    name: `Contact ${siteName} ${studio.brand.address.city}`,
     url: `${siteUrl}/contact`,
+    isPartOf: { "@id": `${siteUrl}/#website` },
     mainEntity: { "@id": `${siteUrl}/#business` },
   };
 }

@@ -8,12 +8,12 @@ const nextConfig: NextConfig = {
   poweredByHeader: false,
   async redirects() {
     return [
-      {
+      ...["www.avisstudio.in", "photo-studio-three-gray.vercel.app", "photo-studio-iiu9.vercel.app"].map((host) => ({
         source: "/:path*",
-        has: [{ type: "host", value: "www\\.avisstudio\\.in" }],
+        has: [{ type: "host" as const, value: host.replaceAll(".", "\\.") }],
         destination: "https://avisstudio.in/:path*",
-        permanent: true,
-      },
+        permanent: true as const,
+      })),
       {
         source: "/weddings/:slug",
         destination: "/portfolio/:slug",

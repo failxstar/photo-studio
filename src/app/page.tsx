@@ -160,7 +160,7 @@ export default async function HomePage() {
               Clear View, Clear Click
             </h2>
             <p className="text-base text-[var(--ink-muted)] leading-relaxed max-w-xl">
-              Since {studio.brand.establishedYear}, Avis Studio has photographed {studio.brand.clientsServed} weddings across Tamil Nadu.{" "}
+              <Link className="underline" href="/about#founder">{studio.brand.owner}</Link> founded Avis Studio in Tiruppur in {studio.brand.establishedYear}. Our team has photographed {studio.brand.clientsServed} weddings across Tamil Nadu.{" "}
               See our <Link className="underline" href="/services/wedding-photography">wedding photography and films</Link>{" "}
               or visit our <Link className="underline" href="/areas/tiruppur">photo studio in Kumar Nagar, Tiruppur</Link> to compare album samples.{" "}
               We also offer <Link className="underline" href="/services/portrait-studio-sessions">portraits and passport photos</Link>,{" "}

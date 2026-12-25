@@ -14,7 +14,7 @@ export const metadata = pageMetadata({
   image: "/images/siva-avis-studio.webp",
   imageAlt: "Dhanapal (Siva), founder and lead photographer at Avis Studio Tiruppur",
   description:
-    "Meet Dhanapal (Siva) and the photography team behind 1,000+ weddings. Explore our Kumar Nagar studio, portrait lighting and in-house album work.",
+    "Meet Dhanapal (Siva), founder of Avis Studio in Kumar Nagar, Tiruppur. See how our team photographs weddings, lights portraits and makes albums in the studio.",
 });
 
 const STUDIO_PHOTOS = [
@@ -77,16 +77,24 @@ export default function AboutPage() {
     <div className="pt-28 pb-16 space-y-16">
       <JsonLd data={breadcrumb} />
       <JsonLd data={buildAboutPageSchema(studio)} />
-      <section className="container-editorial grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
+      <section id="founder" className="container-editorial scroll-mt-28 grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
         <div className="lg:col-span-6 space-y-5">
           <p className="text-xs font-semibold uppercase tracking-wider text-[var(--primary)]">
-            {studio.brand.legalName} • Led by {studio.brand.owner}
+            {studio.brand.legalName} • Since {studio.brand.establishedYear}
           </p>
           <h1 className="font-display text-4xl sm:text-5xl font-semibold text-[var(--ink)]">
-            13+ Years, 1,000+ Weddings in Tiruppur &amp; Tamil Nadu
+            Meet {studio.brand.owner}, founder of Avis Studio Tiruppur
           </h1>
           <p className="text-base text-[var(--ink-muted)] leading-relaxed">
-            Led by <strong>{studio.brand.owner}</strong>, AVIS STUDIO shoots with latest full-frame cameras &amp; studio tech—handling weddings, candid films, studio portraits, baby shoots, garment photography, and premium HD albums. Open all 7 days (call to confirm).
+            Siva leads our photography team on 60 Feet Road, near Bishop School in{" "}
+            <Link href="/areas/tiruppur" className="underline">Kumar Nagar East, Tiruppur</Link>.
+            We photograph weddings across Tamil Nadu and make the albums here at the studio.
+            You can visit to compare prints, see the album finishes and plan your shoot with us.
+          </p>
+          <p className="text-base text-[var(--ink-muted)] leading-relaxed">
+            You’ll also find us as Avis Photography on Instagram at{" "}
+            <a href={studio.brand.instagramUrl} rel="me" className="underline">{studio.brand.instagramHandle}</a>.
+            For bookings, call <a className="underline whitespace-nowrap" href={studio.brand.phoneHref}>{studio.brand.phoneDisplay}</a>.
           </p>
           <div className="flex flex-wrap gap-3 pt-2">
             <Link href="/contact" className="btn-cta">
