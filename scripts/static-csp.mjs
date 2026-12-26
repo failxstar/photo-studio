@@ -13,7 +13,10 @@ if (manifest.version !== 3 || !base) throw new Error("Review the Next.js CSP hea
 
 function securePage(file) {
   const hashes = new Set();
-  const html = read(file);
+  const html = read(file).replace(
+    /<link\b[^>]*href="\/_next\/static\/chunks\/webpack-[^"]+"[^>]*\/?>/gi,
+    ""
+  );
   const secured = html.replace(/<script\b([^>]*)>([\s\S]*?)<\/script>/gi, (tag, attrs, body) => {
     if (attrs.includes('type="application/ld+json"')) return tag;
     const src = attrs.match(/\bsrc="([^"]+)"/)?.[1];
@@ -29,6 +32,15 @@ function securePage(file) {
     const hash = integrity[asset];
     if (!src.startsWith("/_next/static/") || !hash?.startsWith("sha256-")) {
       throw new Error(`Missing integrity value for ${src} in ${file}`);
+    }
+    // Vercel appends its deployment/toolbar hook to the webpack runtime chunk after `npm run build`,
+    // which invalidates a build-time SRI hash on that file. Load it via a hashed inline bootstrap
+    // script so `'strict-dynamic'` trusts it without a brittle `integrity` attribute.
+    if (src.startsWith("/_next/static/chunks/webpack-")) {
+      const id = attrs.match(/\bid="([^"]+)"/)?.[1];
+      const loader = `(function(){var s=document.createElement("script");s.src=${JSON.stringify(src)};${id ? `s.id=${JSON.stringify(id)};` : ""}s.async=true;(document.head||document.body).appendChild(s)})()`;
+      hashes.add("sha256-" + createHash("sha256").update(loader).digest("base64"));
+      return `<script>${loader}</script>`;
     }
     hashes.add(hash);
     // Next's SRI plugin covers bootstrap tags but omits some page chunks.
