@@ -62,8 +62,8 @@ export default async function HomePage() {
       title: "COMMERCIAL & STUDIO",
       subtitle: "Product & Garments",
       href: "/services/commercial-industrial-photography",
-      image: "/images/ig-col-90.webp",
-      alt: "Commercial perfume bottle, chronograph watch, and studio lighting shoot at AVIS STUDIO",
+      image: "/images/commercial-garment-rack.webp",
+      alt: "Commercial knitwear, apparel racks, leather bags, and industrial product photography at AVIS STUDIO",
     },
     {
       title: "ALBUMS & PRINTING",

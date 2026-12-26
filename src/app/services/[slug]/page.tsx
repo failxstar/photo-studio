@@ -42,24 +42,34 @@ const SERVICE_GALLERY_MAP: Record<
     category: "Family & Commercial",
     samples: [
       {
-        src: "/images/ig-new-textile-bridal.webp",
-        alt: "Studio tube lighting BTS for silk saree & apparel campaign in Tiruppur",
-        posClass: "object-[center_18%]",
+        src: "/images/commercial-factory-floor.webp",
+        alt: "Wide industrial manufacturing facility and assembly floor photography under bright bay lighting",
+        posClass: "object-center",
       },
       {
-        src: "/images/reel-kurthi-commercial-poster.webp",
-        alt: "Boutique woven red kurthi model lookbook reel by AVIS STUDIO",
-        posClass: "object-[center_18%]",
+        src: "/images/commercial-textile-factory.webp",
+        alt: "South Indian textile circular knitting machinery and quality engineers photographed on factory floor",
+        posClass: "object-center",
       },
       {
-        src: "/images/reel-fashion-commercial-poster.webp",
-        alt: "Tiruppur apparel brand outdoor fashion shoot in mustard kurthi",
-        posClass: "object-[center_18%]",
+        src: "/images/commercial-garment-rack.webp",
+        alt: "Apparel knitwear, coats, leather bags, and footwear lookbook rack shoot for fashion brands",
+        posClass: "object-center",
       },
       {
-        src: "/images/reel-boutique-saree-poster.webp",
-        alt: "Printed floral kurti boutique campaign reel in Tiruppur",
-        posClass: "object-[center_16%]",
+        src: "/images/commercial-flatlay-fashion.webp",
+        alt: "Commercial ecommerce fashion flat-lay featuring evening dress, heels, handbag, and accessories",
+        posClass: "object-center",
+      },
+      {
+        src: "/images/commercial-showroom.webp",
+        alt: "Architectural apparel retail showroom interior with warm track lighting and display tables",
+        posClass: "object-center",
+      },
+      {
+        src: "/images/commercial-product-studio.webp",
+        alt: "Controlled tabletop softbox lighting studio photographing smartphone, watch, and cosmetic jar",
+        posClass: "object-center",
       },
     ],
   },
@@ -181,7 +191,9 @@ export default async function ServiceDetailPage({
             sizes="(max-width: 1024px) 100vw, 50vw"
             placeholder="blur"
             blurDataURL={blur}
-            className="object-cover object-[center_14%]"
+            className={`object-cover ${
+              slug === "commercial-industrial-photography" ? "object-center" : "object-[center_14%]"
+            }`}
           />
         </div>
       </section>
@@ -209,13 +221,17 @@ export default async function ServiceDetailPage({
 
           <div
             className={`grid grid-cols-2 ${
-              sampleInfo.samples.length === 3 ? "lg:grid-cols-3" : "lg:grid-cols-4"
+              sampleInfo.samples.length === 3 || sampleInfo.samples.length === 6
+                ? "lg:grid-cols-3"
+                : "lg:grid-cols-4"
             } gap-3.5 sm:gap-5`}
           >
             {sampleInfo.samples.map((img) => (
               <div
                 key={img.src}
-                className="relative aspect-[4/5] rounded-2xl overflow-hidden border border-[var(--border-hairline)] bg-[var(--bg-sand)]"
+                className={`relative ${
+                  slug === "commercial-industrial-photography" ? "aspect-[4/3]" : "aspect-[4/5]"
+                } rounded-2xl overflow-hidden border border-[var(--border-hairline)] bg-[var(--bg-sand)]`}
               >
                 <Image
                   src={img.src}
