@@ -31,10 +31,10 @@ export function LogoSplashIntro() {
       onAnimationEnd={(event) => {
         if (event.currentTarget === event.target) setDone(true);
       }}
-      className="pointer-events-none fixed inset-0 z-[95] flex flex-col items-center justify-center bg-[#0f1012]/60 text-white select-none"
+      className="pointer-events-none fixed inset-0 z-[95] flex flex-col items-center justify-center bg-[#0a0b0d] text-white select-none"
     >
       <div className="relative flex flex-col items-center px-6 text-center animate-avis-logo-reveal">
-        <div className="relative h-56 w-56 sm:h-72 sm:w-72 overflow-hidden rounded-3xl [mask-image:radial-gradient(ellipse_at_center,black_62%,transparent_100%)]">
+        <div className="relative h-56 w-56 sm:h-72 sm:w-72 overflow-hidden rounded-3xl [mask-image:radial-gradient(ellipse_at_center,black_50%,transparent_94%)]">
           {/* eslint-disable-next-line @next/next/no-img-element */}
           <img
             src="/images/avis-logo.webp"
