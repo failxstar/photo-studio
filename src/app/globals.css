@@ -291,19 +291,19 @@
 }
 
 .animate-avis-logo-reveal {
-  animation: avisLogoReveal 520ms cubic-bezier(0.22, 1, 0.36, 1) both;
+  animation: avisLogoReveal 340ms cubic-bezier(0.22, 1, 0.36, 1) both;
 }
 
 .animate-avis-splash-bar {
-  animation: avisSplashBar 900ms cubic-bezier(0.22, 1, 0.36, 1) both;
+  animation: avisSplashBar 520ms cubic-bezier(0.22, 1, 0.36, 1) both;
 }
 
 @keyframes avisIntro {
-  65% { opacity: 1; }
+  0%, 68% { opacity: 1; }
   to { opacity: 0; visibility: hidden; }
 }
 
-#avis-logo-splash { animation: avisIntro 1350ms ease-out forwards; }
+#avis-logo-splash { animation: avisIntro 780ms cubic-bezier(0.4, 0, 1, 1) forwards; }
 #avis-logo-splash:has(~ :focus-within) { display: none; }
 
 @media (prefers-reduced-motion: reduce) {

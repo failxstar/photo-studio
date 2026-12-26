@@ -14,7 +14,7 @@ export function LogoSplashIntro() {
     }
     // CSS starts the intro at paint. Clean up if it finished before hydration.
     const dismiss = () => setDone(true);
-    const cleanup = window.setTimeout(dismiss, 1450);
+    const cleanup = window.setTimeout(dismiss, 820);
     window.addEventListener("pointerdown", dismiss, { once: true });
     return () => {
       window.clearTimeout(cleanup);
@@ -41,6 +41,8 @@ export function LogoSplashIntro() {
             alt="AVIS Photography Logo"
             width={288}
             height={288}
+            loading="eager"
+            decoding="sync"
             className="h-full w-full object-contain"
           />
         </div>
