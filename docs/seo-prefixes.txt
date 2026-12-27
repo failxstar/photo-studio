@@ -1,4 +1,6 @@
-﻿1m: 1 → 1m
+﻿120k: 1 → 12 → 120 → 120k
+180k: 1 → 18 → 180 → 180k
+1m: 1 → 1m
 2l: 2 → 2l
 30s: 3 → 30 → 30s
 4k: 4 → 4k
@@ -418,6 +420,7 @@ desk: d → de → des → desk
 detail: d → de → det → deta → detai → detail
 details: d → de → det → deta → detai → detail → details
 dhanapal: d → dh → dha → dhan → dhana → dhanap → dhanapa → dhanapal
+dharapuram: d → dh → dha → dhar → dhara → dharap → dharapu → dharapur → dharapura → dharapuram
 difference: d → di → dif → diff → diffe → differ → differe → differen → differenc → difference
 different: d → di → dif → diff → diffe → differ → differe → differen → different
 diffused: d → di → dif → diff → diffu → diffus → diffuse → diffused
@@ -540,6 +543,7 @@ familiar: f → fa → fam → fami → famil → famili → familia → familia
 familiarity: f → fa → fam → fami → famil → famili → familia → familiar → familiari → familiarit → familiarity
 families: f → fa → fam → fami → famil → famili → familie → families
 family: f → fa → fam → fami → famil → family
+famous: f → fa → fam → famo → famou → famous
 faqs: f → fa → faq → faqs
 farmstays: f → fa → far → farm → farms → farmst → farmsta → farmstay → farmstays
 fashion: f → fa → fas → fash → fashi → fashio → fashion
@@ -729,6 +733,7 @@ holding: h → ho → hol → hold → holdi → holdin → holding
 home: h → ho → hom → home
 honest: h → ho → hon → hone → hones → honest
 horizontal: h → ho → hor → hori → horiz → horizo → horizon → horizont → horizonta → horizontal
+hosiery: h → ho → hos → hosi → hosie → hosier → hosiery
 hotel: h → ho → hot → hote → hotel
 hour: h → ho → hou → hour
 hours: h → ho → hou → hour → hours
@@ -917,6 +922,7 @@ matching: m → ma → mat → matc → match → matchi → matchin → matchin
 maternity: m → ma → mat → mate → mater → matern → materni → maternit → maternity
 matte: m → ma → mat → matt → matte
 may: m → ma → may
+me: m → me
 measure: m → me → mea → meas → measu → measur → measure
 meet: m → me → mee → meet
 meeting: m → me → mee → meet → meeti → meetin → meeting
@@ -1173,6 +1179,7 @@ precincts: p → pr → pre → prec → preci → precin → precinc → precin
 precision: p → pr → pre → prec → preci → precis → precisi → precisio → precision
 prefer: p → pr → pre → pref → prefe → prefer
 preferred: p → pr → pre → pref → prefe → prefer → preferr → preferre → preferred
+pregnancy: p → pr → pre → preg → pregn → pregna → pregnan → pregnanc → pregnancy
 premium: p → pr → pre → prem → premi → premiu → premium
 prep: p → pr → pre → prep
 preparations: p → pr → pre → prep → prepa → prepar → prepara → preparat → preparati → preparatio → preparation → preparations
@@ -1330,6 +1337,7 @@ scenes: s → sc → sce → scen → scene → scenes
 scenic: s → sc → sce → scen → sceni → scenic
 schedule: s → sc → sch → sche → sched → schedu → schedul → schedule
 scheduling: s → sc → sch → sche → sched → schedu → schedul → scheduli → schedulin → scheduling
+schengen: s → sc → sch → sche → schen → scheng → schenge → schengen
 school: s → sc → sch → scho → schoo → school
 scout: s → sc → sco → scou → scout
 screen: s → sc → scr → scre → scree → screen
@@ -1545,6 +1553,7 @@ tell: t → te → tel → tell
 temple: t → te → tem → temp → templ → temple
 test: t → te → tes → test
 testimonial: t → te → tes → test → testi → testim → testimo → testimon → testimoni → testimonia → testimonial
+testimonials: t → te → tes → test → testi → testim → testimo → testimon → testimoni → testimonia → testimonial → testimonials
 testing: t → te → tes → test → testi → testin → testing
 textile: t → te → tex → text → texti → textil → textile
 texture: t → te → tex → text → textu → textur → texture
@@ -1570,6 +1579,7 @@ thindal: t → th → thi → thin → thind → thinda → thindal
 things: t → th → thi → thin → thing → things
 thirumana: t → th → thi → thir → thiru → thirum → thiruma → thiruman → thirumana
 thiruppur: t → th → thi → thir → thiru → thirup → thirupp → thiruppu → thiruppur
+thirupur: t → th → thi → thir → thiru → thirup → thirupu → thirupur
 this: t → th → thi → this
 thousand: t → th → tho → thou → thous → thousa → thousan → thousand
 three: t → th → thr → thre → three
@@ -1648,6 +1658,7 @@ updated: u → up → upd → upda → updat → update → updated
 upfront: u → up → upf → upfr → upfro → upfron → upfront
 ups: u → up → ups
 ur: u → ur
+urgent: u → ur → urg → urge → urgen → urgent
 us: u → us
 use: u → us → use
 used: u → us → use → used
