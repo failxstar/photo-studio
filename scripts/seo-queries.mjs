@@ -2,9 +2,9 @@
 import { writeFileSync } from "node:fs";
 import { builtWords, prefixesOf, wordsIn } from "./seo-words.mjs";
 
-const tiruppur = ["Tiruppur", "Tirupur"];
+const tiruppur = ["Tiruppur", "Tirupur", "Thiruppur"];
 const groups = [
-  ["/", tiruppur, ["wedding photographers", "photo studio", "Avis Studio"]],
+  ["/", tiruppur, ["best photo studio", "best studio", "best studios", "top photo studio", "best wedding studio", "wedding photographers", "photo studio", "Avis Studio"]],
   ["/services/wedding-photography", tiruppur, ["candid wedding photography", "wedding videography", "engagement photographer", "muhurtham photography", "wedding films", "pre-wedding photography", "reception photography"]],
   ["/pricing", tiruppur, ["wedding photography packages", "wedding photography price", "wedding photo and video packages"]],
   ["/services/portrait-studio-sessions", tiruppur, ["family portraits", "passport photos", "kids photo studio", "visa photo", "ID photos"]],

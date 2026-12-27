@@ -173,7 +173,6 @@ border: b → bo → bor → bord → borde → border
 both: b → bo → bot → both
 bottle: b → bo → bot → bott → bottl → bottle
 bottom: b → bo → bot → bott → botto → bottom
-boutique: b → bo → bou → bout → bouti → boutiq → boutiqu → boutique
 box: b → bo → box
 boy: b → bo → boy
 brand: b → br → bra → bran → brand
@@ -276,7 +275,6 @@ clear: c → cl → cle → clea → clear
 clearly: c → cl → cle → clea → clear → clearl → clearly
 click: c → cl → cli → clic → click
 client: c → cl → cli → clie → clien → client
-clients: c → cl → cli → clie → clien → client → clients
 close: c → cl → clo → clos → close
 closely: c → cl → clo → clos → close → closel → closely
 closeup: c → cl → clo → clos → close → closeu → closeup
@@ -297,6 +295,7 @@ colour: c → co → col → colo → colou → colour
 colourful: c → co → col → colo → colou → colour → colourf → colourfu → colourful
 colours: c → co → col → colo → colou → colour → colours
 columns: c → co → col → colu → colum → column → columns
+combines: c → co → com → comb → combi → combin → combine → combines
 comes: c → co → com → come → comes
 comfort: c → co → com → comf → comfo → comfor → comfort
 comfortable: c → co → com → comf → comfo → comfor → comfort → comforta → comfortab → comfortabl → comfortable
@@ -829,6 +828,7 @@ layout: l → la → lay → layo → layou → layout
 le: l → le
 lead: l → le → lea → lead
 leadership: l → le → lea → lead → leade → leader → leaders → leadersh → leadershi → leadership
+leading: l → le → lea → lead → leadi → leadin → leading
 leads: l → le → lea → lead → leads
 leather: l → le → lea → leat → leath → leathe → leather
 leave: l → le → lea → leav → leave
@@ -1235,8 +1235,10 @@ rains: r → ra → rai → rain → rains
 ramalinga: r → ra → ram → rama → ramal → ramali → ramalin → ramaling → ramalinga
 range: r → ra → ran → rang → range
 ranjith: r → ra → ran → ranj → ranji → ranjit → ranjith
+rate: r → ra → rat → rate
 rated: r → ra → rat → rate → rated
 rather: r → ra → rat → rath → rathe → rather
+rating: r → ra → rat → rati → ratin → rating
 ravi: r → ra → rav → ravi
 raw: r → ra → raw
 re: r → re
@@ -1324,7 +1326,6 @@ saree: s → sa → sar → sare → saree
 sarees: s → sa → sar → sare → saree → sarees
 satisfied: s → sa → sat → sati → satis → satisf → satisfi → satisfie → satisfied
 save: s → sa → sav → save
-say: s → sa → say
 scenes: s → sc → sce → scen → scene → scenes
 scenic: s → sc → sce → scen → sceni → scenic
 schedule: s → sc → sch → sche → sched → schedu → schedul → schedule
@@ -1568,6 +1569,7 @@ thin: t → th → thi → thin
 thindal: t → th → thi → thin → thind → thinda → thindal
 things: t → th → thi → thin → thing → things
 thirumana: t → th → thi → thir → thiru → thirum → thiruma → thiruman → thirumana
+thiruppur: t → th → thi → thir → thiru → thirup → thirupp → thiruppu → thiruppur
 this: t → th → thi → this
 thousand: t → th → tho → thou → thous → thousa → thousan → thousand
 three: t → th → thr → thre → three
@@ -1610,6 +1612,7 @@ tree: t → tr → tre → tree
 trees: t → tr → tre → tree → trees
 tricky: t → tr → tri → tric → trick → tricky
 true: t → tr → tru → true
+trust: t → tr → tru → trus → trust
 trusted: t → tr → tru → trus → trust → truste → trusted
 ts08: t → ts → ts0 → ts08
 tulle: t → tu → tul → tull → tulle
@@ -1690,7 +1693,6 @@ vision: v → vi → vis → visi → visio → vision
 visit: v → vi → vis → visi → visit
 visiting: v → vi → vis → visi → visit → visiti → visitin → visiting
 visitors: v → vi → vis → visi → visit → visito → visitor → visitors
-visits: v → vi → vis → visi → visit → visits
 visual: v → vi → vis → visu → visua → visual
 visuals: v → vi → vis → visu → visua → visual → visuals
 visweswara: v → vi → vis → visw → viswe → viswes → viswesw → visweswa → visweswar → visweswara
@@ -1714,7 +1716,6 @@ weather: w → we → wea → weat → weath → weathe → weather
 weave: w → we → wea → weav → weave
 weaves: w → we → wea → weav → weave → weaves
 web: w → we → web
-website: w → we → web → webs → websi → websit → website
 wedding: w → we → wed → wedd → weddi → weddin → wedding
 weddings: w → we → wed → wedd → weddi → weddin → wedding → weddings
 week: w → we → wee → week

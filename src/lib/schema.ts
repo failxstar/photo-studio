@@ -88,8 +88,12 @@ export function buildLocalBusinessSchema(studio: StudioConfig) {
     alternateName: [
       localName,
       "Avis Studio Tirupur",
+      "Avis Photo Studio Tiruppur",
+      "Avis Photo Studio Tirupur",
+      "Avis Studio Thiruppur",
       "Avis Photography",
       "அவிஸ் ஸ்டுடியோ",
+      "அவிஸ் ஸ்டுடியோ திருப்பூர்",
     ],
     description:
       "Full-service photo studio on 60 Feet Road, Kumar Nagar, Tiruppur for wedding photography, candid photos, studio portraits, passport photos, photo framing, photo editing, commercial garment shoots, and HD album printing across Tamil Nadu.",

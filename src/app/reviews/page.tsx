@@ -10,9 +10,9 @@ import { ReviewsDirectory } from "@/components/ReviewsDirectory";
 
 export const metadata = pageMetadata({
   path: "/reviews",
-  title: "Avis Studio Tiruppur Reviews | Weddings & Family Portraits",
+  title: "Avis Studio Tiruppur Reviews (4.9★) | Best Photo Studio in Tirupur",
   description:
-    "Read what clients in Tiruppur, Coimbatore and Erode say about their wedding coverage, newborn sessions and album printing. Find Avis Studio on Google Maps.",
+    "Rated 4.9★ on Google (230+ reviews): read why families and businesses in Tiruppur, Tirupur, Coimbatore and Erode trust Avis Studio for weddings, portraits and albums.",
 });
 
 const HAPPY_CLIENT_FACES = [

@@ -9,9 +9,9 @@ import { JsonLd } from "@/components/JsonLd";
 
 export const metadata = pageMetadata({
   path: "/services",
-  title: "Photo Studio, Wedding, Passport & Printing Services | Avis Studio",
+  title: "Best Photo Studio Services in Tiruppur | Weddings, Passport & Framing | Avis Studio",
   description:
-    "Full-service photo studio in Tiruppur for wedding & candid photography, studio portraits, baby photo shoots, passport photos, photo framing, lamination, editing & HD albums.",
+    "Top-rated 4.9★ photo studio in Tiruppur (Tirupur) for wedding & candid photography, studio portraits, baby shoots, garment & industrial shoots, passport photos, framing, lamination & HD albums.",
 });
 
 const SERVICE_EXTRAS: Record<
@@ -37,9 +37,9 @@ const SERVICE_EXTRAS: Record<
   "commercial-industrial-photography": {
     category: "Family & Commercial",
     thumbs: [
-      { src: "/images/ig-new-boutique-silk.webp", alt: "Handloom silk apparel lookbook shot for Tiruppur boutique" },
+      { src: "/images/commercial-factory-floor.webp", alt: "Wide industrial manufacturing floor commercial shoot by AVIS STUDIO" },
+      { src: "/images/commercial-flatlay-fashion.webp", alt: "Fashion flat-lay apparel and accessories ecommerce product photography" },
       { src: "/images/ig-col-90.webp", alt: "Perfume bottle and watches photographed on a black reflective surface" },
-      { src: "/images/ig-new-textile-bridal.webp", alt: "Studio lighting setup for a silk saree shoot" },
     ],
   },
   "photo-editing-restoration": {
