@@ -109,9 +109,11 @@ export function Footer({ studio }: { studio: StudioConfig }) {
             </Link>
           </h2>
           <ul className="space-y-2 text-xs text-white/80">
+            <li><Link href="/about" className="hover:text-white">About Avis Studio</Link></li>
             <li><Link href="/services" className="hover:text-white">Weddings, Studio &amp; Commercial</Link></li>
             <li><Link href="/pricing" className="hover:text-white">Wedding Quotations (₹50k–₹1.8L)</Link></li>
             <li><Link href="/portfolio" className="hover:text-white">Portfolio Galleries</Link></li>
+            <li><Link href="/reviews" className="hover:text-white">4.9★ Google Reviews</Link></li>
             <li><Link href="/contact" className="hover:text-white">Check Availability</Link></li>
             <li>
               <a

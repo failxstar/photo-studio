@@ -197,6 +197,7 @@ brown: b → br → bro → brow → brown
 browse: b → br → bro → brow → brows → browse
 budgets: b → bu → bud → budg → budge → budget → budgets
 build: b → bu → bui → buil → build
+built: b → bu → bui → buil → built
 business: b → bu → bus → busi → busin → busine → busines → business
 businesses: b → bu → bus → busi → busin → busine → busines → business → businesse → businesses
 bustling: b → bu → bus → bust → bustl → bustli → bustlin → bustling
@@ -312,6 +313,7 @@ compare: c → co → com → comp → compa → compar → compare
 comparing: c → co → com → comp → compa → compar → compari → comparin → comparing
 comparison: c → co → com → comp → compa → compar → compari → comparis → compariso → comparison
 complete: c → co → com → comp → compl → comple → complet → complete
+completed: c → co → com → comp → compl → comple → complet → complete → completed
 compliments: c → co → com → comp → compl → compli → complim → complime → complimen → compliment → compliments
 composite: c → co → com → comp → compo → compos → composi → composit → composite
 concept: c → co → con → conc → conce → concep → concept
@@ -382,6 +384,7 @@ curtains: c → cu → cur → curt → curta → curtai → curtain → curtain
 curved: c → cu → cur → curv → curve → curved
 custom: c → cu → cus → cust → custo → custom
 customer: c → cu → cus → cust → custo → custom → custome → customer
+customers: c → cu → cus → cust → custo → custom → custome → customer → customers
 customise: c → cu → cus → cust → custo → custom → customi → customis → customise
 customized: c → cu → cus → cust → custo → custom → customi → customiz → customize → customized
 customs: c → cu → cus → cust → custo → custom → customs
@@ -412,6 +415,7 @@ deliverable: d → de → del → deli → deliv → delive → deliver → deli
 delivered: d → de → del → deli → deliv → delive → deliver → delivere → delivered
 delivery: d → de → del → deli → deliv → delive → deliver → delivery
 demonstrations: d → de → dem → demo → demon → demons → demonst → demonstr → demonstra → demonstrat → demonstrati → demonstratio → demonstration → demonstrations
+dependable: d → de → dep → depe → depen → depend → dependa → dependab → dependabl → dependable
 depth: d → de → dep → dept → depth
 design: d → de → des → desi → desig → design
 designed: d → de → des → desi → desig → design → designe → designed
@@ -923,6 +927,7 @@ maternity: m → ma → mat → mate → mater → matern → materni → matern
 matte: m → ma → mat → matt → matte
 may: m → ma → may
 me: m → me
+means: m → me → mea → mean → means
 measure: m → me → mea → meas → measu → measur → measure
 meet: m → me → mee → meet
 meeting: m → me → mee → meet → meeti → meetin → meeting
@@ -1068,6 +1073,7 @@ outfit: o → ou → out → outf → outfi → outfit
 outfits: o → ou → out → outf → outfi → outfit → outfits
 outlast: o → ou → out → outl → outla → outlas → outlast
 outside: o → ou → out → outs → outsi → outsid → outside
+outsourcing: o → ou → out → outs → outso → outsou → outsour → outsourc → outsourci → outsourcin → outsourcing
 outstanding: o → ou → out → outs → outst → outsta → outstan → outstand → outstandi → outstandin → outstanding
 outstation: o → ou → out → outs → outst → outsta → outstat → outstati → outstatio → outstation
 over: o → ov → ove → over
@@ -1090,6 +1096,7 @@ pairs: p → pa → pai → pair → pairs
 pale: p → pa → pal → pale
 palladam: p → pa → pal → pall → palla → pallad → pallada → palladam
 palms: p → pa → pal → palm → palms
+paper: p → pa → pap → pape → paper
 parent: p → pa → par → pare → paren → parent
 parents: p → pa → par → pare → paren → parent → parents
 particular: p → pa → par → part → parti → partic → particu → particul → particula → particular
@@ -1310,6 +1317,7 @@ ritual: r → ri → rit → ritu → ritua → ritual
 rituals: r → ri → rit → ritu → ritua → ritual → rituals
 road: r → ro → roa → road
 romantic: r → ro → rom → roma → roman → romant → romanti → romantic
+roof: r → ro → roo → roof
 rows: r → ro → row → rows
 royal: r → ro → roy → roya → royal
 rs: r → rs
@@ -1333,6 +1341,7 @@ saree: s → sa → sar → sare → saree
 sarees: s → sa → sar → sare → saree → sarees
 satisfied: s → sa → sat → sati → satis → satisf → satisfi → satisfie → satisfied
 save: s → sa → sav → save
+say: s → sa → say
 scenes: s → sc → sce → scen → scene → scenes
 scenic: s → sc → sce → scen → sceni → scenic
 schedule: s → sc → sch → sche → sched → schedu → schedul → schedule
@@ -1344,6 +1353,7 @@ screen: s → sc → scr → scre → scree → screen
 scroll: s → sc → scr → scro → scrol → scroll
 seamless: s → se → sea → seam → seaml → seamle → seamles → seamless
 seams: s → se → sea → seam → seams
+searching: s → se → sea → sear → searc → search → searchi → searchin → searching
 seated: s → se → sea → seat → seate → seated
 seating: s → se → sea → seat → seati → seatin → seating
 second: s → se → sec → seco → secon → second
@@ -1360,6 +1370,7 @@ separate: s → se → sep → sepa → separ → separa → separat → separat
 separately: s → se → sep → sepa → separ → separa → separat → separate → separatel → separately
 september: s → se → sep → sept → septe → septem → septemb → septembe → september
 sequined: s → se → seq → sequ → sequi → sequin → sequine → sequined
+served: s → se → ser → serv → serve → served
 service: s → se → ser → serv → servi → servic → service
 services: s → se → ser → serv → servi → servic → service → services
 serving: s → se → ser → serv → servi → servin → serving
@@ -1574,6 +1585,7 @@ then: t → th → the → then
 theri: t → th → the → ther → theri
 these: t → th → the → thes → these
 they: t → th → the → they
+thickness: t → th → thi → thic → thick → thickn → thickne → thicknes → thickness
 thin: t → th → thi → thin
 thindal: t → th → thi → thin → thind → thinda → thindal
 things: t → th → thi → thin → thing → things
