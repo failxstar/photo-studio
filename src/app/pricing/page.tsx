@@ -132,6 +132,21 @@ export default function PricingPage() {
         </div>
       </section>
 
+      {/* Booking, Payment & Rescheduling Transparency */}
+      <section className="container-editorial max-w-4xl">
+        <div className="rounded-2xl border border-[var(--border-hairline)] bg-[var(--bg-sand)] p-6 sm:p-7 space-y-2.5 text-sm text-[var(--ink-muted)]">
+          <h2 className="font-display text-2xl font-semibold text-[var(--ink)]">
+            Booking, Payments &amp; Rescheduling Terms
+          </h2>
+          <p>
+            Event dates are confirmed with an advance booking payment (accepted via Cash, UPI, or Bank Transfer) after checking crew availability over phone or studio visit.
+          </p>
+          <p>
+            If your muhurtham or hall date changes, notify us early and we transfer your advance to the next available date cleanly. Sneak-peek photos arrive within 7 days, full wedding galleries within 3–4 weeks, and HD albums within 2–3 weeks of final sheet selection.
+          </p>
+        </div>
+      </section>
+
       {/* Pricing FAQs */}
       <section className="container-editorial max-w-4xl space-y-6">
         <h2 className="font-display text-3xl sm:text-4xl font-semibold text-[var(--ink)]">

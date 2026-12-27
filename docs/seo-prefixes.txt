@@ -11,6 +11,7 @@
 a: a
 about: a → ab → abo → abou → about
 above: a → ab → abo → abov → above
+accepted: a → ac → acc → acce → accep → accept → accepte → accepted
 access: a → ac → acc → acce → acces → access
 accessories: a → ac → acc → acce → acces → access → accesso → accessor → accessori → accessorie → accessories
 accuracy: a → ac → acc → accu → accur → accura → accurac → accuracy
@@ -22,6 +23,7 @@ address: a → ad → add → addr → addre → addres → address
 addresses: a → ad → add → addr → addre → addres → address → addresse → addresses
 adds: a → ad → add → adds
 adjusting: a → ad → adj → adju → adjus → adjust → adjusti → adjustin → adjusting
+advance: a → ad → adv → adva → advan → advanc → advance
 advanced: a → ad → adv → adva → advan → advanc → advance → advanced
 advancing: a → ad → adv → adva → advan → advanc → advanci → advancin → advancing
 advertising: a → ad → adv → adve → adver → advert → adverti → advertis → advertisi → advertisin → advertising
@@ -129,6 +131,7 @@ balloon: b → ba → bal → ball → ballo → balloo → balloon
 balloons: b → ba → bal → ball → ballo → balloo → balloon → balloons
 bangle: b → ba → ban → bang → bangl → bangle
 bangles: b → ba → ban → bang → bangl → bangle → bangles
+bank: b → ba → ban → bank
 basket: b → ba → bas → bask → baske → basket
 batch: b → ba → bat → batc → batch
 bay: b → ba → bay
@@ -230,6 +233,7 @@ careful: c → ca → car → care → caref → carefu → careful
 caring: c → ca → car → cari → carin → caring
 carries: c → ca → car → carr → carri → carrie → carries
 carved: c → ca → car → carv → carve → carved
+cash: c → ca → cas → cash
 catalog: c → ca → cat → cata → catal → catalo → catalog
 catalogs: c → ca → cat → cata → catal → catalo → catalog → catalogs
 catalogue: c → ca → cat → cata → catal → catalo → catalog → catalogu → catalogue
@@ -320,6 +324,7 @@ concept: c → co → con → conc → conce → concep → concept
 conditioned: c → co → con → cond → condi → condit → conditi → conditio → condition → conditione → conditioned
 confetti: c → co → con → conf → confe → confet → confett → confetti
 confirm: c → co → con → conf → confi → confir → confirm
+confirmed: c → co → con → conf → confi → confir → confirm → confirme → confirmed
 confusingly: c → co → con → conf → confu → confus → confusi → confusin → confusing → confusingl → confusingly
 connect: c → co → con → conn → conne → connec → connect
 connects: c → co → con → conn → conne → connec → connect → connects
@@ -837,7 +842,6 @@ layout: l → la → lay → layo → layou → layout
 le: l → le
 lead: l → le → lea → lead
 leadership: l → le → lea → lead → leade → leader → leaders → leadersh → leadershi → leadership
-leading: l → le → lea → lead → leadi → leadin → leading
 leads: l → le → lea → lead → leads
 leather: l → le → lea → leat → leath → leathe → leather
 leave: l → le → lea → leav → leave
@@ -1029,6 +1033,7 @@ nominate: n → no → nom → nomi → nomin → nomina → nominat → nominat
 non: n → no → non
 not: n → no → not
 notice: n → no → not → noti → notic → notice
+notify: n → no → not → noti → notif → notify
 november: n → no → nov → nove → novem → novemb → novembe → november
 number: n → nu → num → numb → numbe → number
 nursery: n → nu → nur → nurs → nurse → nurser → nursery
@@ -1110,6 +1115,8 @@ patterned: p → pa → pat → patt → patte → patter → pattern → patter
 pattu: p → pa → pat → patt → pattu
 pause: p → pa → pau → paus → pause
 pavadai: p → pa → pav → pava → pavad → pavada → pavadai
+payment: p → pa → pay → paym → payme → paymen → payment
+payments: p → pa → pay → paym → payme → paymen → payment → payments
 peaceful: p → pe → pea → peac → peace → peacef → peacefu → peaceful
 peacock: p → pe → pea → peac → peaco → peacoc → peacock
 peek: p → pe → pee → peek
@@ -1249,7 +1256,6 @@ rains: r → ra → rai → rain → rains
 ramalinga: r → ra → ram → rama → ramal → ramali → ramalin → ramaling → ramalinga
 range: r → ra → ran → rang → range
 ranjith: r → ra → ran → ranj → ranji → ranjit → ranjith
-rate: r → ra → rat → rate
 rated: r → ra → rat → rate → rated
 rather: r → ra → rat → rath → rathe → rather
 rating: r → ra → rat → rati → ratin → rating
@@ -1282,12 +1288,14 @@ related: r → re → rel → rela → relat → relate → related
 relative: r → re → rel → rela → relat → relati → relativ → relative
 relatives: r → re → rel → rela → relat → relati → relativ → relative → relatives
 relaxed: r → re → rel → rela → relax → relaxe → relaxed
+reliable: r → re → rel → reli → relia → reliab → reliabl → reliable
 remain: r → re → rem → rema → remai → remain
 request: r → re → req → requ → reque → reques → request
 required: r → re → req → requ → requi → requir → require → required
 requirements: r → re → req → requ → requi → requir → require → requirem → requireme → requiremen → requirement → requirements
 requires: r → re → req → requ → requi → requir → require → requires
 res: r → re → res
+rescheduling: r → re → res → resc → resch → resche → resched → reschedu → reschedul → rescheduli → reschedulin → rescheduling
 reservoir: r → re → res → rese → reser → reserv → reservo → reservoi → reservoir
 residency: r → re → res → resi → resid → reside → residen → residenc → residency
 resist: r → re → res → resi → resis → resist
@@ -1562,6 +1570,7 @@ tech: t → te → tec → tech
 technology: t → te → tec → tech → techn → techno → technol → technolo → technolog → technology
 tell: t → te → tel → tell
 temple: t → te → tem → temp → templ → temple
+terms: t → te → ter → term → terms
 test: t → te → tes → test
 testimonial: t → te → tes → test → testi → testim → testimo → testimon → testimoni → testimonia → testimonial
 testimonials: t → te → tes → test → testi → testim → testimo → testimon → testimoni → testimonia → testimonial → testimonials
@@ -1626,6 +1635,7 @@ trade: t → tr → tra → trad → trade
 traditional: t → tr → tra → trad → tradi → tradit → traditi → traditio → tradition → traditiona → traditional
 traditions: t → tr → tra → trad → tradi → tradit → traditi → traditio → tradition → traditions
 traffic: t → tr → tra → traf → traff → traffi → traffic
+transfer: t → tr → tra → tran → trans → transf → transfe → transfer
 transparent: t → tr → tra → tran → trans → transp → transpa → transpar → transpare → transparen → transparent
 travel: t → tr → tra → trav → trave → travel
 travels: t → tr → tra → trav → trave → travel → travels
@@ -1634,7 +1644,6 @@ tree: t → tr → tre → tree
 trees: t → tr → tre → tree → trees
 tricky: t → tr → tri → tric → trick → tricky
 true: t → tr → tru → true
-trust: t → tr → tru → trus → trust
 trusted: t → tr → tru → trus → trust → truste → trusted
 ts08: t → ts → ts0 → ts08
 tulle: t → tu → tul → tull → tulle
@@ -1668,6 +1677,7 @@ until: u → un → unt → unti → until
 up: u → up
 updated: u → up → upd → upda → updat → update → updated
 upfront: u → up → upf → upfr → upfro → upfron → upfront
+upi: u → up → upi
 ups: u → up → ups
 ur: u → ur
 urgent: u → ur → urg → urge → urgen → urgent

@@ -25,9 +25,9 @@ import { JsonLd } from "@/components/JsonLd";
 import { FaqAccordion } from "@/components/FaqAccordion";
 
 const home = {
-  title: "Avis Studio Tiruppur | Best Photo & Wedding Studio in Tirupur",
+  title: "Avis Studio Tiruppur | Photography Studio in Tiruppur",
   description:
-    "Rated 4.9★ on Google with 230+ reviews, Avis Studio is one of the best photo studios in Kumar Nagar, Tiruppur (Tirupur) for weddings, portraits, passport photos & albums across Tamil Nadu. Call +91 95979 73182.",
+    "Rated 4.9★ on Google (230+ reviews), Avis Studio is a wedding, portrait and commercial photography studio on 60 Feet Road, Kumar Nagar, Tiruppur (Tirupur). Browse genuine work and packages across Tamil Nadu.",
 };
 
 export const metadata = pageMetadata({
@@ -160,7 +160,7 @@ export default async function HomePage() {
               Clear View, Clear Click
             </h2>
             <p className="text-base text-[var(--ink-muted)] leading-relaxed max-w-xl">
-              <Link className="underline" href="/about#founder">{studio.brand.owner}</Link> founded Avis Studio in Tiruppur in {studio.brand.establishedYear}. Rated 4.9★ by 230+ families as a leading photo studio in Tiruppur (Tirupur), our team has photographed {studio.brand.clientsServed} weddings across Tamil Nadu.{" "}
+              <Link className="underline" href="/about#founder">{studio.brand.owner}</Link> founded Avis Studio in Tiruppur in {studio.brand.establishedYear}. Rated 4.9★ by 230+ families as a trusted photography studio in Tiruppur (Tirupur), our team has photographed {studio.brand.clientsServed} weddings across Tamil Nadu.{" "}
               See our <Link className="underline" href="/services/wedding-photography">wedding photography and films</Link>{" "}
               or visit our <Link className="underline" href="/areas/tiruppur">photo studio in Kumar Nagar, Tiruppur</Link> to compare album samples.{" "}
               We also offer <Link className="underline" href="/services/portrait-studio-sessions">portraits and passport photos</Link>,{" "}

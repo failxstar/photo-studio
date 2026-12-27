@@ -9,9 +9,9 @@ import { JsonLd } from "@/components/JsonLd";
 
 export const metadata = pageMetadata({
   path: "/services",
-  title: "Best Photo Studio Services in Tiruppur | Weddings, Passport & Framing | Avis Studio",
+  title: "Photography Studio Services in Tiruppur | Weddings, Passport & Framing | Avis Studio",
   description:
-    "Top-rated 4.9★ photo studio in Tiruppur (Tirupur) for wedding & candid photography, studio portraits, baby shoots, garment & industrial shoots, passport photos, framing, lamination & HD albums.",
+    "Photography studio in Tiruppur (Tirupur) for wedding & candid photography, studio portraits, baby shoots, garment & industrial shoots, passport photos, framing, lamination & HD albums.",
 });
 
 const SERVICE_EXTRAS: Record<
