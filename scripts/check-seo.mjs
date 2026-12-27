@@ -168,6 +168,16 @@ for (const url of urls) {
     assert.equal(schemas.find((s) => s["@type"] === "BreadcrumbList")?.itemListElement.at(-1).item, url);
     assert.ok(schemas.some((s) => s["@type"] === types[group]), path);
   }
+  if (group === "portfolio" && slug) {
+    const gallery = schemas.find((s) => s["@type"] === "ImageGallery");
+    for (const img of gallery.image) {
+      assert.equal(img["@type"], "ImageObject", `${path}: ImageObject type`);
+      assert.equal(img.creator?.["@type"], "Organization", `${path}: creator Organization type`);
+      assert.equal(img.license, `${site}/about#license`, `${path}: license URL`);
+      assert.equal(img.acquireLicensePage, `${site}/contact`, `${path}: acquireLicensePage URL`);
+      assert.ok(img.creditText && img.copyrightNotice, `${path}: creditText & copyrightNotice`);
+    }
+  }
   if (group === "films" && slug) {
     const video = one("main video");
     const data = schemas.filter((s) => s["@type"] === "VideoObject");

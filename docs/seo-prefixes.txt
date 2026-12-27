@@ -331,6 +331,7 @@ convention: c → co → con → conv → conve → conven → convent → conve
 cooperate: c → co → coo → coop → coope → cooper → coopera → cooperat → cooperate
 coordination: c → co → coo → coor → coord → coordi → coordin → coordina → coordinat → coordinati → coordinatio → coordination
 copy: c → co → cop → copy
+copyright: c → co → cop → copy → copyr → copyri → copyrig → copyrigh → copyright
 core: c → co → cor → core
 corporate: c → co → cor → corp → corpo → corpor → corpora → corporat → corporate
 correction: c → co → cor → corr → corre → correc → correct → correcti → correctio → correction
@@ -841,6 +842,7 @@ lenses: l → le → len → lens → lense → lenses
 less: l → le → les → less
 lettering: l → le → let → lett → lette → letter → letteri → letterin → lettering
 lg: l → lg
+licensing: l → li → lic → lice → licen → licens → licensi → licensin → licensing
 lifelong: l → li → lif → life → lifel → lifelo → lifelon → lifelong
 lifts: l → li → lif → lift → lifts
 light: l → li → lig → ligh → light
@@ -1105,6 +1107,7 @@ per: p → pe → per
 perfection: p → pe → per → perf → perfe → perfec → perfect → perfecti → perfectio → perfection
 perfume: p → pe → per → perf → perfu → perfum → perfume
 permission: p → pe → per → perm → permi → permis → permiss → permissi → permissio → permission
+permissions: p → pe → per → perm → permi → permis → permiss → permissi → permissio → permission → permissions
 permitted: p → pe → per → perm → permi → permit → permitt → permitte → permitted
 person: p → pe → per → pers → perso → person
 personalised: p → pe → per → pers → perso → person → persona → personal → personali → personalis → personalise → personalised
@@ -1263,6 +1266,7 @@ related: r → re → rel → rela → relat → relate → related
 relative: r → re → rel → rela → relat → relati → relativ → relative
 relatives: r → re → rel → rela → relat → relati → relativ → relative → relatives
 relaxed: r → re → rel → rela → relax → relaxe → relaxed
+remain: r → re → rem → rema → remai → remain
 request: r → re → req → requ → reque → reques → request
 required: r → re → req → requ → requi → requir → require → required
 requirements: r → re → req → requ → requi → requir → require → requirem → requireme → requiremen → requirement → requirements

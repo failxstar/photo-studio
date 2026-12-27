@@ -193,6 +193,10 @@ export default function AboutPage() {
             ))}
             <li>• Rated {studio.brand.googleRating}★ on Google Maps</li>
           </ul>
+          <p id="license" className="pt-2 border-t border-[var(--border-hairline)] text-xs text-[var(--ink-muted)] leading-relaxed">
+            © 2026 {studio.brand.legalName} ({studio.brand.address.city}). All portfolio photographs and films remain studio copyright; reach us on the{" "}
+            <Link href="/contact" className="underline">Contact page</Link> for commercial licensing or print permissions.
+          </p>
         </div>
 
         <div className="space-y-4">

@@ -28,6 +28,35 @@ export function buildWebsiteSchema(studio: StudioConfig) {
   };
 }
 
+export function buildImageObjectSchema({
+  contentUrl,
+  name,
+  caption,
+}: {
+  contentUrl: string;
+  name?: string;
+  caption?: string;
+}) {
+  const siteUrl = getSiteUrl();
+  return {
+    "@type": "ImageObject",
+    contentUrl,
+    url: contentUrl,
+    ...(name ? { name } : {}),
+    ...(caption ? { caption } : {}),
+    creator: {
+      "@type": "Organization",
+      "@id": `${siteUrl}/#business`,
+      name: siteName,
+      url: `${siteUrl}/`,
+    },
+    creditText: `${siteName} Tiruppur`,
+    copyrightNotice: "© 2026 AVIS STUDIO — AVIS Photography & Digital Studio",
+    license: `${siteUrl}/about#license`,
+    acquireLicensePage: `${siteUrl}/contact`,
+  };
+}
+
 export function buildHomePageSchema(page: { title: string; description: string }) {
   const url = `${getSiteUrl()}/`;
   return {
@@ -41,10 +70,10 @@ export function buildHomePageSchema(page: { title: string; description: string }
     isPartOf: { "@id": `${url}#website` },
     mainEntity: { "@id": `${url}#business` },
     about: { "@id": `${url}#business` },
-    primaryImageOfPage: {
-      "@type": "ImageObject",
+    primaryImageOfPage: buildImageObjectSchema({
       contentUrl: `${url}images/ig-extra-kerala-couple.webp`,
-    },
+      name: page.title,
+    }),
   };
 }
 
@@ -332,13 +361,13 @@ export function buildGallerySchema(gallery: GalleryItem) {
     url,
     name: gallery.title,
     description: gallery.storyIntro,
-    image: gallery.images.map((photo) => ({
-      "@type": "ImageObject",
-      contentUrl: `${getSiteUrl()}${photo.src}`,
-      name: photo.alt,
-      caption: photo.caption,
-      creator: { "@id": `${getSiteUrl()}/#business` },
-    })),
+    image: gallery.images.map((photo) =>
+      buildImageObjectSchema({
+        contentUrl: `${getSiteUrl()}${photo.src}`,
+        name: photo.alt,
+        caption: photo.caption,
+      })
+    ),
   };
 }
 
